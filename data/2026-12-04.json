@@ -1,5 +1,5 @@
 {
-  "last_updated": "Dec 05, 12:18 AM ET",
+  "last_updated": "Dec 05, 12:21 AM ET",
   "player_news": [],
   "espn_schedule": {
     "leagues": [
@@ -42,7 +42,7 @@
               "full",
               "dark"
             ],
-            "lastUpdated": "2026-12-04T10:42Z"
+            "lastUpdated": "2026-12-04T22:22Z"
           }
         ],
         "calendarType": "day",
@@ -1672,6 +1672,7 @@
                 "type": "team",
                 "order": 0,
                 "homeAway": "home",
+                "winner": false,
                 "team": {
                   "id": "6",
                   "uid": "s:40~l:46~t:6",
@@ -2004,13 +2005,13 @@
                     "abbreviation": "RAT",
                     "leaders": [
                       {
-                        "displayValue": "38 PTS, 7 REB, 8 AST",
-                        "value": 62.400001525878906,
+                        "displayValue": "32 PTS, 11 REB, 3 STL",
+                        "value": 62.04999923706055,
                         "athlete": {
-                          "id": "5041939",
-                          "fullName": "Cooper Flagg",
-                          "displayName": "Cooper Flagg",
-                          "shortName": "C. Flagg",
+                          "id": "4278049",
+                          "fullName": "Daniel Gafford",
+                          "displayName": "Daniel Gafford",
+                          "shortName": "D. Gafford",
                           "links": [
                             {
                               "rel": [
@@ -2018,11 +2019,11 @@
                                 "desktop",
                                 "athlete"
                               ],
-                              "href": "https://www.espn.com/nba/player/_/id/5041939/cooper-flagg"
+                              "href": "https://www.espn.com/nba/player/_/id/4278049/daniel-gafford"
                             }
                           ],
-                          "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5041939.png",
-                          "jersey": "32",
+                          "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4278049.png",
+                          "jersey": "21",
                           "position": {
                             "abbreviation": "F"
                           },
@@ -2041,14 +2042,14 @@
                 "records": [
                   {
                     "name": "overall",
-                    "abbreviation": "Total",
+                    "abbreviation": "Game",
                     "type": "total",
-                    "summary": "12-9"
+                    "summary": "12-10"
                   },
                   {
                     "name": "Home",
                     "type": "home",
-                    "summary": "7-4"
+                    "summary": "7-5"
                   },
                   {
                     "name": "Road",
@@ -2063,6 +2064,7 @@
                 "type": "team",
                 "order": 1,
                 "homeAway": "away",
+                "winner": true,
                 "team": {
                   "id": "24",
                   "uid": "s:40~l:46~t:24",
@@ -2395,8 +2397,8 @@
                     "abbreviation": "RAT",
                     "leaders": [
                       {
-                        "displayValue": "40 PTS, 6 REB, 3 BLK",
-                        "value": 61.849998474121094,
+                        "displayValue": "40 PTS, 6 REB",
+                        "value": 60.45000076293945,
                         "athlete": {
                           "id": "5104157",
                           "fullName": "Victor Wembanyama",
@@ -2432,9 +2434,9 @@
                 "records": [
                   {
                     "name": "overall",
-                    "abbreviation": "Total",
+                    "abbreviation": "Game",
                     "type": "total",
-                    "summary": "18-5"
+                    "summary": "19-5"
                   },
                   {
                     "name": "Home",
@@ -2444,7 +2446,7 @@
                   {
                     "name": "Road",
                     "type": "road",
-                    "summary": "8-2"
+                    "summary": "9-2"
                   }
                 ]
               }
@@ -2455,37 +2457,18 @@
                 "headline": "NBA Cup - Quarterfinals"
               }
             ],
-            "situation": {
-              "lastPlay": {
-                "id": "401909451712",
-                "type": {
-                  "id": "16",
-                  "text": "Full Timeout"
-                },
-                "text": "Mavericks Full timeout",
-                "scoreValue": 0,
-                "team": {
-                  "id": "6"
-                },
-                "probability": {
-                  "tiePercentage": 0.0,
-                  "homeWinPercentage": 0.014,
-                  "awayWinPercentage": 0.986
-                }
-              }
-            },
             "status": {
-              "clock": 5.5,
-              "displayClock": "5.5",
+              "clock": 0.0,
+              "displayClock": "0.0",
               "period": 4,
               "type": {
-                "id": "2",
-                "name": "STATUS_IN_PROGRESS",
-                "state": "in",
-                "completed": false,
-                "description": "In Progress",
-                "detail": "5.5 - 4th Quarter",
-                "shortDetail": "5.5 - 4th"
+                "id": "3",
+                "name": "STATUS_FINAL",
+                "state": "post",
+                "completed": true,
+                "description": "Final",
+                "detail": "Final",
+                "shortDetail": "Final"
               }
             },
             "broadcasts": [
@@ -2548,11 +2531,11 @@
           {
             "language": "en-US",
             "rel": [
-              "live",
+              "summary",
               "desktop",
               "event"
             ],
-            "href": "https://www.espn.com/nba/game?gameId=401909451",
+            "href": "https://www.espn.com/nba/game/_/gameId/401909451/spurs-mavericks",
             "text": "Gamecast",
             "shortText": "Gamecast",
             "isExternal": false,
@@ -2574,6 +2557,18 @@
           {
             "language": "en-US",
             "rel": [
+              "highlights",
+              "desktop"
+            ],
+            "href": "https://www.espn.com/nba/video?gameId=401909451",
+            "text": "Highlights",
+            "shortText": "Highlights",
+            "isExternal": false,
+            "isPremium": false
+          },
+          {
+            "language": "en-US",
+            "rel": [
               "pbp",
               "desktop",
               "event"
@@ -2586,17 +2581,17 @@
           }
         ],
         "status": {
-          "clock": 5.5,
-          "displayClock": "5.5",
+          "clock": 0.0,
+          "displayClock": "0.0",
           "period": 4,
           "type": {
-            "id": "2",
-            "name": "STATUS_IN_PROGRESS",
-            "state": "in",
-            "completed": false,
-            "description": "In Progress",
-            "detail": "5.5 - 4th Quarter",
-            "shortDetail": "5.5 - 4th"
+            "id": "3",
+            "name": "STATUS_FINAL",
+            "state": "post",
+            "completed": true,
+            "description": "Final",
+            "detail": "Final",
+            "shortDetail": "Final"
           }
         }
       }
