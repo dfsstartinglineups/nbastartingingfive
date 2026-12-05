@@ -1,5 +1,5 @@
 {
-  "last_updated": "Dec 04, 09:00 PM ET",
+  "last_updated": "Dec 04, 09:04 PM ET",
   "player_news": [],
   "espn_schedule": {
     "leagues": [
@@ -42,7 +42,7 @@
               "full",
               "dark"
             ],
-            "lastUpdated": "2026-12-04T10:42Z"
+            "lastUpdated": "2026-12-04T22:22Z"
           }
         ],
         "calendarType": "day",
@@ -388,6 +388,11 @@
                     "value": 26.0,
                     "displayValue": "26",
                     "period": 3
+                  },
+                  {
+                    "value": 0.0,
+                    "displayValue": "0",
+                    "period": 4
                   }
                 ],
                 "statistics": [
@@ -774,6 +779,11 @@
                     "value": 23.0,
                     "displayValue": "23",
                     "period": 3
+                  },
+                  {
+                    "value": 0.0,
+                    "displayValue": "0",
+                    "period": 4
                   }
                 ],
                 "statistics": [
@@ -1048,32 +1058,35 @@
             ],
             "situation": {
               "lastPlay": {
-                "id": "401909450484",
+                "id": "401909450496",
                 "type": {
-                  "id": "412",
-                  "text": "End Period"
+                  "id": "155",
+                  "text": "Defensive Rebound"
                 },
-                "text": "End of the 3rd Quarter",
+                "text": "76ers defensive team rebound",
                 "scoreValue": 0,
+                "team": {
+                  "id": "20"
+                },
                 "probability": {
                   "tiePercentage": 0.0,
-                  "homeWinPercentage": 0.267,
-                  "awayWinPercentage": 0.733
+                  "homeWinPercentage": 0.239,
+                  "awayWinPercentage": 0.761
                 }
               }
             },
             "status": {
-              "clock": 0.0,
-              "displayClock": "0.0",
-              "period": 3,
+              "clock": 706.0,
+              "displayClock": "11:46",
+              "period": 4,
               "type": {
-                "id": "22",
-                "name": "STATUS_END_PERIOD",
+                "id": "2",
+                "name": "STATUS_IN_PROGRESS",
                 "state": "in",
                 "completed": false,
-                "description": "End of Period",
-                "detail": "End of 3rd Quarter",
-                "shortDetail": "End of 3rd"
+                "description": "In Progress",
+                "detail": "11:46 - 4th Quarter",
+                "shortDetail": "11:46 - 4th"
               }
             },
             "broadcasts": [
@@ -1153,17 +1166,17 @@
           }
         ],
         "status": {
-          "clock": 0.0,
-          "displayClock": "0.0",
-          "period": 3,
+          "clock": 706.0,
+          "displayClock": "11:46",
+          "period": 4,
           "type": {
-            "id": "22",
-            "name": "STATUS_END_PERIOD",
+            "id": "2",
+            "name": "STATUS_IN_PROGRESS",
             "state": "in",
             "completed": false,
-            "description": "End of Period",
-            "detail": "End of 3rd Quarter",
-            "shortDetail": "End of 3rd"
+            "description": "In Progress",
+            "detail": "11:46 - 4th Quarter",
+            "shortDetail": "11:46 - 4th"
           }
         }
       },
@@ -2057,7 +2070,7 @@
               {
                 "provider": {
                   "id": "100",
-                  "name": "DraftKings",
+                  "name": "Draft Kings",
                   "priority": 1,
                   "logos": [
                     {
@@ -2073,7 +2086,7 @@
                       ]
                     }
                   ],
-                  "displayName": "DraftKings"
+                  "displayName": "Draft Kings"
                 },
                 "details": "SA -8.5",
                 "overUnder": 224.5,
@@ -2116,7 +2129,7 @@
                           "home",
                           "desktop",
                           "bets",
-                          "draftkings"
+                          "draft-kings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35102503%3Foutcomes%3D0ML87455271_1",
                         "text": "Home Bet",
@@ -2148,7 +2161,7 @@
                           "away",
                           "desktop",
                           "bets",
-                          "draftkings"
+                          "draft-kings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35102503%3Foutcomes%3D0ML87455271_3",
                         "text": "Away Bet",
@@ -2389,7 +2402,7 @@
     ],
     "provider": {
       "id": "100",
-      "name": "DraftKings",
+      "name": "Draft Kings",
       "priority": 1,
       "logos": [
         {
@@ -2405,7 +2418,7 @@
           ]
         }
       ],
-      "displayName": "DraftKings"
+      "displayName": "Draft Kings"
     }
   },
   "slates": {
