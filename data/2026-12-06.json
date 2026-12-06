@@ -1,5 +1,5 @@
 {
-  "last_updated": "Dec 06, 05:51 PM ET",
+  "last_updated": "Dec 06, 05:54 PM ET",
   "player_news": [],
   "espn_schedule": {
     "leagues": [
@@ -273,6 +273,7 @@
                 "type": "team",
                 "order": 0,
                 "homeAway": "home",
+                "winner": true,
                 "team": {
                   "id": "10",
                   "uid": "s:40~l:46~t:10",
@@ -642,14 +643,14 @@
                 "records": [
                   {
                     "name": "overall",
-                    "abbreviation": "Total",
+                    "abbreviation": "Game",
                     "type": "total",
-                    "summary": "17-5"
+                    "summary": "18-5"
                   },
                   {
                     "name": "Home",
                     "type": "home",
-                    "summary": "12-1"
+                    "summary": "13-1"
                   },
                   {
                     "name": "Road",
@@ -664,6 +665,7 @@
                 "type": "team",
                 "order": 1,
                 "homeAway": "away",
+                "winner": false,
                 "team": {
                   "id": "21",
                   "uid": "s:40~l:46~t:21",
@@ -800,22 +802,22 @@
                   {
                     "name": "assists",
                     "abbreviation": "AST",
-                    "displayValue": "23"
+                    "displayValue": "24"
                   },
                   {
                     "name": "fieldGoalsAttempted",
                     "abbreviation": "FGA",
-                    "displayValue": "84"
+                    "displayValue": "85"
                   },
                   {
                     "name": "fieldGoalsMade",
                     "abbreviation": "FGM",
-                    "displayValue": "39"
+                    "displayValue": "40"
                   },
                   {
                     "name": "fieldGoalPct",
                     "abbreviation": "FG%",
-                    "displayValue": "46.4"
+                    "displayValue": "47.1"
                   },
                   {
                     "name": "freeThrowPct",
@@ -835,7 +837,7 @@
                   {
                     "name": "points",
                     "abbreviation": "PTS",
-                    "displayValue": "108"
+                    "displayValue": "110"
                   },
                   {
                     "name": "threePointPct",
@@ -855,12 +857,12 @@
                   {
                     "name": "avgPoints",
                     "abbreviation": "PTS",
-                    "displayValue": "108.0"
+                    "displayValue": "110.0"
                   },
                   {
                     "name": "avgAssists",
                     "abbreviation": "AST",
-                    "displayValue": "23.0"
+                    "displayValue": "24.0"
                   },
                   {
                     "name": "threePointFieldGoalPct",
@@ -1033,9 +1035,9 @@
                 "records": [
                   {
                     "name": "overall",
-                    "abbreviation": "Total",
+                    "abbreviation": "Game",
                     "type": "total",
-                    "summary": "10-11"
+                    "summary": "10-12"
                   },
                   {
                     "name": "Home",
@@ -1045,67 +1047,24 @@
                   {
                     "name": "Road",
                     "type": "road",
-                    "summary": "4-5"
+                    "summary": "4-6"
                   }
                 ]
               }
             ],
             "notes": [],
-            "situation": {
-              "lastPlay": {
-                "id": "401937096686",
-                "type": {
-                  "id": "155",
-                  "text": "Defensive Rebound"
-                },
-                "text": "Jamaree Bouyea defensive rebound",
-                "scoreValue": 0,
-                "team": {
-                  "id": "21"
-                },
-                "probability": {
-                  "tiePercentage": 0.0,
-                  "homeWinPercentage": 0.999,
-                  "awayWinPercentage": 0.0010000000000000009
-                },
-                "athletesInvolved": [
-                  {
-                    "id": "4280245",
-                    "fullName": "Jamaree Bouyea",
-                    "displayName": "Jamaree Bouyea",
-                    "shortName": "J. Bouyea",
-                    "links": [
-                      {
-                        "rel": [
-                          "playercard",
-                          "desktop",
-                          "athlete"
-                        ],
-                        "href": "https://www.espn.com/nba/player/_/id/4280245/jamaree-bouyea"
-                      }
-                    ],
-                    "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4280245.png",
-                    "jersey": "17",
-                    "position": "G",
-                    "team": {
-                      "id": "21"
-                    }
-                  }
-                ]
-              }
-            },
             "status": {
-              "clock": 6.6,
-              "displayClock": "6.6",
+              "clock": 0.0,
+              "displayClock": "0.0",
               "period": 4,
               "type": {
-                "id": "2",
-                "name": "STATUS_IN_PROGRESS",
-                "state": "in",
-                "completed": false,
-                "description": "In Progress",
-                "detail": "6.6 - 4th Quarter",
-                "shortDetail": "6.6 - 4th"
+                "id": "3",
+                "name": "STATUS_FINAL",
+                "state": "post",
+                "completed": true,
+                "description": "Final",
+                "detail": "Final",
+                "shortDetail": "Final"
               }
             },
             "broadcasts": [
@@ -1163,11 +1122,11 @@
           {
             "language": "en-US",
             "rel": [
-              "live",
+              "summary",
               "desktop",
               "event"
             ],
-            "href": "https://www.espn.com/nba/game?gameId=401937096",
+            "href": "https://www.espn.com/nba/game/_/gameId/401937096/suns-rockets",
             "text": "Gamecast",
             "shortText": "Gamecast",
             "isExternal": false,
@@ -1213,17 +1172,17 @@
           }
         ],
         "status": {
-          "clock": 6.6,
-          "displayClock": "6.6",
+          "clock": 0.0,
+          "displayClock": "0.0",
           "period": 4,
           "type": {
-            "id": "2",
-            "name": "STATUS_IN_PROGRESS",
-            "state": "in",
-            "completed": false,
-            "description": "In Progress",
-            "detail": "6.6 - 4th Quarter",
-            "shortDetail": "6.6 - 4th"
+            "id": "3",
+            "name": "STATUS_FINAL",
+            "state": "post",
+            "completed": true,
+            "description": "Final",
+            "detail": "Final",
+            "shortDetail": "Final"
           }
         }
       },
@@ -1400,7 +1359,7 @@
                   {
                     "name": "fieldGoalsAttempted",
                     "abbreviation": "FGA",
-                    "displayValue": "35"
+                    "displayValue": "34"
                   },
                   {
                     "name": "fieldGoalsMade",
@@ -1410,7 +1369,7 @@
                   {
                     "name": "fieldGoalPct",
                     "abbreviation": "FG%",
-                    "displayValue": "48.6"
+                    "displayValue": "50.0"
                   },
                   {
                     "name": "freeThrowPct",
@@ -1766,17 +1725,17 @@
                   {
                     "name": "rebounds",
                     "abbreviation": "REB",
-                    "displayValue": "17"
+                    "displayValue": "16"
                   },
                   {
                     "name": "avgRebounds",
                     "abbreviation": "REB",
-                    "displayValue": "17.0"
+                    "displayValue": "16.0"
                   },
                   {
                     "name": "assists",
                     "abbreviation": "AST",
-                    "displayValue": "11"
+                    "displayValue": "10"
                   },
                   {
                     "name": "fieldGoalsAttempted",
@@ -1836,7 +1795,7 @@
                   {
                     "name": "avgAssists",
                     "abbreviation": "AST",
-                    "displayValue": "11.0"
+                    "displayValue": "10.0"
                   },
                   {
                     "name": "threePointFieldGoalPct",
@@ -1895,10 +1854,10 @@
                         "displayValue": "3",
                         "value": 3.0,
                         "athlete": {
-                          "id": "4395725",
-                          "fullName": "Tyler Herro",
-                          "displayName": "Tyler Herro",
-                          "shortName": "T. Herro",
+                          "id": "4997526",
+                          "fullName": "Ousmane Dieng",
+                          "displayName": "Ousmane Dieng",
+                          "shortName": "O. Dieng",
                           "links": [
                             {
                               "rel": [
@@ -1906,13 +1865,13 @@
                                 "desktop",
                                 "athlete"
                               ],
-                              "href": "https://www.espn.com/nba/player/_/id/4395725/tyler-herro"
+                              "href": "https://www.espn.com/nba/player/_/id/4997526/ousmane-dieng"
                             }
                           ],
-                          "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4395725.png",
-                          "jersey": "11",
+                          "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4997526.png",
+                          "jersey": "21",
                           "position": {
-                            "abbreviation": "G"
+                            "abbreviation": "F"
                           },
                           "team": {
                             "id": "15"
@@ -1973,7 +1932,7 @@
                     "leaders": [
                       {
                         "displayValue": "14 PTS",
-                        "value": 22.899999618530273,
+                        "value": 21.899999618530273,
                         "athlete": {
                           "id": "4395725",
                           "fullName": "Tyler Herro",
@@ -2029,21 +1988,45 @@
             "notes": [],
             "situation": {
               "lastPlay": {
-                "id": "401937097280",
+                "id": "401937097290",
                 "type": {
-                  "id": "156",
-                  "text": "Offensive Rebound"
+                  "id": "584",
+                  "text": "Substitution"
                 },
-                "text": "Bucks offensive team rebound",
+                "text": "Tyler Herro enters the game for AJ Green",
                 "scoreValue": 0,
                 "team": {
                   "id": "15"
                 },
                 "probability": {
                   "tiePercentage": 0.0,
-                  "homeWinPercentage": 0.481,
-                  "awayWinPercentage": 0.519
-                }
+                  "homeWinPercentage": 0.482,
+                  "awayWinPercentage": 0.518
+                },
+                "athletesInvolved": [
+                  {
+                    "id": "4395725",
+                    "fullName": "Tyler Herro",
+                    "displayName": "Tyler Herro",
+                    "shortName": "T. Herro",
+                    "links": [
+                      {
+                        "rel": [
+                          "playercard",
+                          "desktop",
+                          "athlete"
+                        ],
+                        "href": "https://www.espn.com/nba/player/_/id/4395725/tyler-herro"
+                      }
+                    ],
+                    "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4395725.png",
+                    "jersey": "11",
+                    "position": "G",
+                    "team": {
+                      "id": "15"
+                    }
+                  }
+                ]
               }
             },
             "status": {
@@ -3044,8 +3027,8 @@
             },
             "tickets": [
               {
-                "summary": "Tickets as low as $8",
-                "numberAvailable": 900,
+                "summary": "Tickets as low as $10",
+                "numberAvailable": 826,
                 "links": [
                   {
                     "href": "https://www.vividseats.com/cleveland-cavaliers-tickets-rocket-arena-12-6-2026--sports-nba-basketball/production/7942706?wsUser=717"
@@ -4237,8 +4220,8 @@
             },
             "tickets": [
               {
-                "summary": "Tickets as low as $196",
-                "numberAvailable": 597,
+                "summary": "Tickets as low as $185",
+                "numberAvailable": 88,
                 "links": [
                   {
                     "href": "https://www.vividseats.com/new-york-knicks-tickets-madison-square-garden-12-6-2026--sports-nba-basketball/production/7942064?wsUser=717"
@@ -7879,7 +7862,7 @@
             "tickets": [
               {
                 "summary": "Tickets as low as $8",
-                "numberAvailable": 3244,
+                "numberAvailable": 2517,
                 "links": [
                   {
                     "href": "https://www.vividseats.com/denver-nuggets-tickets-ball-arena-12-6-2026--sports-nba-basketball/production/7942720?wsUser=717"
