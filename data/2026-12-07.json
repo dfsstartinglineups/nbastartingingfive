@@ -1,5 +1,5 @@
 {
-  "last_updated": "Dec 07, 09:31 PM ET",
+  "last_updated": "Dec 07, 09:33 PM ET",
   "player_news": [],
   "espn_schedule": {
     "leagues": [
@@ -273,6 +273,7 @@
                 "type": "team",
                 "order": 0,
                 "homeAway": "home",
+                "winner": true,
                 "team": {
                   "id": "11",
                   "uid": "s:40~l:46~t:11",
@@ -642,14 +643,14 @@
                 "records": [
                   {
                     "name": "overall",
-                    "abbreviation": "Total",
+                    "abbreviation": "Game",
                     "type": "total",
-                    "summary": "8-14"
+                    "summary": "9-14"
                   },
                   {
                     "name": "Home",
                     "type": "home",
-                    "summary": "3-6"
+                    "summary": "4-7"
                   },
                   {
                     "name": "Road",
@@ -664,6 +665,7 @@
                 "type": "team",
                 "order": 1,
                 "homeAway": "away",
+                "winner": false,
                 "team": {
                   "id": "14",
                   "uid": "s:40~l:46~t:14",
@@ -763,7 +765,7 @@
                   "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
                   "logoDark": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/mia.png"
                 },
-                "score": "108",
+                "score": "110",
                 "linescores": [
                   {
                     "value": 34.0,
@@ -781,8 +783,8 @@
                     "period": 3
                   },
                   {
-                    "value": 14.0,
-                    "displayValue": "14",
+                    "value": 16.0,
+                    "displayValue": "16",
                     "period": 4
                   }
                 ],
@@ -805,17 +807,17 @@
                   {
                     "name": "fieldGoalsAttempted",
                     "abbreviation": "FGA",
-                    "displayValue": "88"
+                    "displayValue": "89"
                   },
                   {
                     "name": "fieldGoalsMade",
                     "abbreviation": "FGM",
-                    "displayValue": "38"
+                    "displayValue": "39"
                   },
                   {
                     "name": "fieldGoalPct",
                     "abbreviation": "FG%",
-                    "displayValue": "43.2"
+                    "displayValue": "43.8"
                   },
                   {
                     "name": "freeThrowPct",
@@ -835,7 +837,7 @@
                   {
                     "name": "points",
                     "abbreviation": "PTS",
-                    "displayValue": "108"
+                    "displayValue": "110"
                   },
                   {
                     "name": "threePointPct",
@@ -855,7 +857,7 @@
                   {
                     "name": "avgPoints",
                     "abbreviation": "PTS",
-                    "displayValue": "108.0"
+                    "displayValue": "110.0"
                   },
                   {
                     "name": "avgAssists",
@@ -1033,9 +1035,9 @@
                 "records": [
                   {
                     "name": "overall",
-                    "abbreviation": "Total",
+                    "abbreviation": "Game",
                     "type": "total",
-                    "summary": "14-7"
+                    "summary": "14-8"
                   },
                   {
                     "name": "Home",
@@ -1045,67 +1047,24 @@
                   {
                     "name": "Road",
                     "type": "road",
-                    "summary": "6-4"
+                    "summary": "6-5"
                   }
                 ]
               }
             ],
             "notes": [],
-            "situation": {
-              "lastPlay": {
-                "id": "401937103711",
-                "type": {
-                  "id": "114",
-                  "text": "Turnaround Jump Shot"
-                },
-                "text": "Nick Richards makes 4-foot turnaround jump shot (Simone Fontecchio assists)",
-                "scoreValue": 2,
-                "team": {
-                  "id": "14"
-                },
-                "probability": {
-                  "tiePercentage": 0.0,
-                  "homeWinPercentage": 0.999,
-                  "awayWinPercentage": 0.0010000000000000009
-                },
-                "athletesInvolved": [
-                  {
-                    "id": "4278076",
-                    "fullName": "Nick Richards",
-                    "displayName": "Nick Richards",
-                    "shortName": "N. Richards",
-                    "links": [
-                      {
-                        "rel": [
-                          "playercard",
-                          "desktop",
-                          "athlete"
-                        ],
-                        "href": "https://www.espn.com/nba/player/_/id/4278076/nick-richards"
-                      }
-                    ],
-                    "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4278076.png",
-                    "jersey": "8",
-                    "position": "C",
-                    "team": {
-                      "id": "14"
-                    }
-                  }
-                ]
-              }
-            },
             "status": {
-              "clock": 6.7,
-              "displayClock": "6.7",
+              "clock": 0.0,
+              "displayClock": "0.0",
               "period": 4,
               "type": {
-                "id": "2",
-                "name": "STATUS_IN_PROGRESS",
-                "state": "in",
-                "completed": false,
-                "description": "In Progress",
-                "detail": "6.7 - 4th Quarter",
-                "shortDetail": "6.7 - 4th"
+                "id": "3",
+                "name": "STATUS_FINAL",
+                "state": "post",
+                "completed": true,
+                "description": "Final",
+                "detail": "Final",
+                "shortDetail": "Final"
               }
             },
             "broadcasts": [
@@ -1184,11 +1143,11 @@
           {
             "language": "en-US",
             "rel": [
-              "live",
+              "summary",
               "desktop",
               "event"
             ],
-            "href": "https://www.espn.com/nba/game?gameId=401937103",
+            "href": "https://www.espn.com/nba/game/_/gameId/401937103/heat-pacers",
             "text": "Gamecast",
             "shortText": "Gamecast",
             "isExternal": false,
@@ -1222,17 +1181,17 @@
           }
         ],
         "status": {
-          "clock": 6.7,
-          "displayClock": "6.7",
+          "clock": 0.0,
+          "displayClock": "0.0",
           "period": 4,
           "type": {
-            "id": "2",
-            "name": "STATUS_IN_PROGRESS",
-            "state": "in",
-            "completed": false,
-            "description": "In Progress",
-            "detail": "6.7 - 4th Quarter",
-            "shortDetail": "6.7 - 4th"
+            "id": "3",
+            "name": "STATUS_FINAL",
+            "state": "post",
+            "completed": true,
+            "description": "Final",
+            "detail": "Final",
+            "shortDetail": "Final"
           }
         }
       },
@@ -1377,7 +1336,7 @@
                   "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
                   "logoDark": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/tor.png"
                 },
-                "score": "83",
+                "score": "85",
                 "linescores": [
                   {
                     "value": 26.0,
@@ -1393,6 +1352,11 @@
                     "value": 22.0,
                     "displayValue": "22",
                     "period": 3
+                  },
+                  {
+                    "value": 2.0,
+                    "displayValue": "2",
+                    "period": 4
                   }
                 ],
                 "statistics": [
@@ -1414,17 +1378,17 @@
                   {
                     "name": "fieldGoalsAttempted",
                     "abbreviation": "FGA",
-                    "displayValue": "64"
+                    "displayValue": "66"
                   },
                   {
                     "name": "fieldGoalsMade",
                     "abbreviation": "FGM",
-                    "displayValue": "34"
+                    "displayValue": "35"
                   },
                   {
                     "name": "fieldGoalPct",
                     "abbreviation": "FG%",
-                    "displayValue": "53.1"
+                    "displayValue": "53.0"
                   },
                   {
                     "name": "freeThrowPct",
@@ -1444,7 +1408,7 @@
                   {
                     "name": "points",
                     "abbreviation": "PTS",
-                    "displayValue": "83"
+                    "displayValue": "85"
                   },
                   {
                     "name": "threePointPct",
@@ -1464,7 +1428,7 @@
                   {
                     "name": "avgPoints",
                     "abbreviation": "PTS",
-                    "displayValue": "83.0"
+                    "displayValue": "85.0"
                   },
                   {
                     "name": "avgAssists",
@@ -1606,7 +1570,7 @@
                     "leaders": [
                       {
                         "displayValue": "38 PTS",
-                        "value": 56.45000076293945,
+                        "value": 55.650001525878906,
                         "athlete": {
                           "id": "4433134",
                           "fullName": "Scottie Barnes",
@@ -1763,7 +1727,7 @@
                   "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
                   "logoDark": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/cha.png"
                 },
-                "score": "83",
+                "score": "84",
                 "linescores": [
                   {
                     "value": 23.0,
@@ -1779,18 +1743,23 @@
                     "value": 30.0,
                     "displayValue": "30",
                     "period": 3
+                  },
+                  {
+                    "value": 1.0,
+                    "displayValue": "1",
+                    "period": 4
                   }
                 ],
                 "statistics": [
                   {
                     "name": "rebounds",
                     "abbreviation": "REB",
-                    "displayValue": "33"
+                    "displayValue": "34"
                   },
                   {
                     "name": "avgRebounds",
                     "abbreviation": "REB",
-                    "displayValue": "33.0"
+                    "displayValue": "34.0"
                   },
                   {
                     "name": "assists",
@@ -1800,7 +1769,7 @@
                   {
                     "name": "fieldGoalsAttempted",
                     "abbreviation": "FGA",
-                    "displayValue": "68"
+                    "displayValue": "67"
                   },
                   {
                     "name": "fieldGoalsMade",
@@ -1810,27 +1779,27 @@
                   {
                     "name": "fieldGoalPct",
                     "abbreviation": "FG%",
-                    "displayValue": "39.7"
+                    "displayValue": "40.3"
                   },
                   {
                     "name": "freeThrowPct",
                     "abbreviation": "FT%",
-                    "displayValue": "73.9"
+                    "displayValue": "75.0"
                   },
                   {
                     "name": "freeThrowsAttempted",
                     "abbreviation": "FTA",
-                    "displayValue": "23"
+                    "displayValue": "24"
                   },
                   {
                     "name": "freeThrowsMade",
                     "abbreviation": "FTM",
-                    "displayValue": "17"
+                    "displayValue": "18"
                   },
                   {
                     "name": "points",
                     "abbreviation": "PTS",
-                    "displayValue": "83"
+                    "displayValue": "84"
                   },
                   {
                     "name": "threePointPct",
@@ -1850,7 +1819,7 @@
                   {
                     "name": "avgPoints",
                     "abbreviation": "PTS",
-                    "displayValue": "83.0"
+                    "displayValue": "84.0"
                   },
                   {
                     "name": "avgAssists",
@@ -2048,32 +2017,59 @@
             "notes": [],
             "situation": {
               "lastPlay": {
-                "id": "401937104575",
+                "id": "401937104594",
                 "type": {
-                  "id": "412",
-                  "text": "End Period"
+                  "id": "44",
+                  "text": "Shooting Foul"
                 },
-                "text": "End of the 3rd Quarter",
+                "text": "Jakob Poeltl shooting foul",
                 "scoreValue": 0,
+                "team": {
+                  "id": "28"
+                },
                 "probability": {
                   "tiePercentage": 0.0,
-                  "homeWinPercentage": 0.588,
-                  "awayWinPercentage": 0.41200000000000003
-                }
+                  "homeWinPercentage": 0.655,
+                  "awayWinPercentage": 0.345
+                },
+                "athletesInvolved": [
+                  {
+                    "id": "3134908",
+                    "fullName": "Jakob Poeltl",
+                    "displayName": "Jakob Poeltl",
+                    "shortName": "J. Poeltl",
+                    "links": [
+                      {
+                        "rel": [
+                          "playercard",
+                          "desktop",
+                          "athlete"
+                        ],
+                        "href": "https://www.espn.com/nba/player/_/id/3134908/jakob-poeltl"
+                      }
+                    ],
+                    "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/3134908.png",
+                    "jersey": "19",
+                    "position": "C",
+                    "team": {
+                      "id": "28"
+                    }
+                  }
+                ]
               }
             },
             "status": {
-              "clock": 0.0,
-              "displayClock": "0.0",
-              "period": 3,
+              "clock": 674.0,
+              "displayClock": "11:14",
+              "period": 4,
               "type": {
-                "id": "22",
-                "name": "STATUS_END_PERIOD",
+                "id": "2",
+                "name": "STATUS_IN_PROGRESS",
                 "state": "in",
                 "completed": false,
-                "description": "End of Period",
-                "detail": "End of 3rd Quarter",
-                "shortDetail": "End of 3rd"
+                "description": "In Progress",
+                "detail": "11:14 - 4th Quarter",
+                "shortDetail": "11:14 - 4th"
               }
             },
             "broadcasts": [
@@ -2149,17 +2145,17 @@
           }
         ],
         "status": {
-          "clock": 0.0,
-          "displayClock": "0.0",
-          "period": 3,
+          "clock": 674.0,
+          "displayClock": "11:14",
+          "period": 4,
           "type": {
-            "id": "22",
-            "name": "STATUS_END_PERIOD",
+            "id": "2",
+            "name": "STATUS_IN_PROGRESS",
             "state": "in",
             "completed": false,
-            "description": "End of Period",
-            "detail": "End of 3rd Quarter",
-            "shortDetail": "End of 3rd"
+            "description": "In Progress",
+            "detail": "11:14 - 4th Quarter",
+            "shortDetail": "11:14 - 4th"
           }
         }
       },
@@ -2304,7 +2300,7 @@
                   "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png",
                   "logoDark": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/chi.png"
                 },
-                "score": "55",
+                "score": "57",
                 "linescores": [
                   {
                     "value": 27.0,
@@ -2317,8 +2313,8 @@
                     "period": 2
                   },
                   {
-                    "value": 2.0,
-                    "displayValue": "2",
+                    "value": 4.0,
+                    "displayValue": "4",
                     "period": 3
                   }
                 ],
@@ -2326,12 +2322,12 @@
                   {
                     "name": "rebounds",
                     "abbreviation": "REB",
-                    "displayValue": "21"
+                    "displayValue": "22"
                   },
                   {
                     "name": "avgRebounds",
                     "abbreviation": "REB",
-                    "displayValue": "21.0"
+                    "displayValue": "22.0"
                   },
                   {
                     "name": "assists",
@@ -2341,17 +2337,17 @@
                   {
                     "name": "fieldGoalsAttempted",
                     "abbreviation": "FGA",
-                    "displayValue": "50"
+                    "displayValue": "52"
                   },
                   {
                     "name": "fieldGoalsMade",
                     "abbreviation": "FGM",
-                    "displayValue": "20"
+                    "displayValue": "21"
                   },
                   {
                     "name": "fieldGoalPct",
                     "abbreviation": "FG%",
-                    "displayValue": "40.0"
+                    "displayValue": "40.4"
                   },
                   {
                     "name": "freeThrowPct",
@@ -2371,17 +2367,17 @@
                   {
                     "name": "points",
                     "abbreviation": "PTS",
-                    "displayValue": "55"
+                    "displayValue": "57"
                   },
                   {
                     "name": "threePointPct",
                     "abbreviation": "3P%",
-                    "displayValue": "38.1"
+                    "displayValue": "36.4"
                   },
                   {
                     "name": "threePointFieldGoalsAttempted",
                     "abbreviation": "3PA",
-                    "displayValue": "21"
+                    "displayValue": "22"
                   },
                   {
                     "name": "threePointFieldGoalsMade",
@@ -2391,7 +2387,7 @@
                   {
                     "name": "avgPoints",
                     "abbreviation": "PTS",
-                    "displayValue": "55.0"
+                    "displayValue": "57.0"
                   },
                   {
                     "name": "avgAssists",
@@ -2401,7 +2397,7 @@
                   {
                     "name": "threePointFieldGoalPct",
                     "abbreviation": "3P%",
-                    "displayValue": "38.1"
+                    "displayValue": "36.4"
                   }
                 ],
                 "leaders": [
@@ -2532,8 +2528,8 @@
                     "abbreviation": "RAT",
                     "leaders": [
                       {
-                        "displayValue": "8 PTS, 3 STL",
-                        "value": 21.700000762939453,
+                        "displayValue": "10 PTS, 3 STL",
+                        "value": 24.0,
                         "athlete": {
                           "id": "4395626",
                           "fullName": "Tre Jones",
@@ -2690,7 +2686,7 @@
                   "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
                   "logoDark": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/bkn.png"
                 },
-                "score": "74",
+                "score": "81",
                 "linescores": [
                   {
                     "value": 38.0,
@@ -2703,8 +2699,8 @@
                     "period": 2
                   },
                   {
-                    "value": 11.0,
-                    "displayValue": "11",
+                    "value": 18.0,
+                    "displayValue": "18",
                     "period": 3
                   }
                 ],
@@ -2712,12 +2708,12 @@
                   {
                     "name": "rebounds",
                     "abbreviation": "REB",
-                    "displayValue": "25"
+                    "displayValue": "27"
                   },
                   {
                     "name": "avgRebounds",
                     "abbreviation": "REB",
-                    "displayValue": "25.0"
+                    "displayValue": "27.0"
                   },
                   {
                     "name": "assists",
@@ -2727,37 +2723,37 @@
                   {
                     "name": "fieldGoalsAttempted",
                     "abbreviation": "FGA",
-                    "displayValue": "49"
+                    "displayValue": "52"
                   },
                   {
                     "name": "fieldGoalsMade",
                     "abbreviation": "FGM",
-                    "displayValue": "25"
+                    "displayValue": "26"
                   },
                   {
                     "name": "fieldGoalPct",
                     "abbreviation": "FG%",
-                    "displayValue": "51.0"
+                    "displayValue": "50.0"
                   },
                   {
                     "name": "freeThrowPct",
                     "abbreviation": "FT%",
-                    "displayValue": "84.6"
+                    "displayValue": "86.7"
                   },
                   {
                     "name": "freeThrowsAttempted",
                     "abbreviation": "FTA",
-                    "displayValue": "13"
+                    "displayValue": "15"
                   },
                   {
                     "name": "freeThrowsMade",
                     "abbreviation": "FTM",
-                    "displayValue": "11"
+                    "displayValue": "13"
                   },
                   {
                     "name": "points",
                     "abbreviation": "PTS",
-                    "displayValue": "74"
+                    "displayValue": "78"
                   },
                   {
                     "name": "threePointPct",
@@ -2777,7 +2773,7 @@
                   {
                     "name": "avgPoints",
                     "abbreviation": "PTS",
-                    "displayValue": "74.0"
+                    "displayValue": "78.0"
                   },
                   {
                     "name": "avgAssists",
@@ -2798,8 +2794,8 @@
                     "abbreviation": "Pts",
                     "leaders": [
                       {
-                        "displayValue": "17",
-                        "value": 17.0,
+                        "displayValue": "19",
+                        "value": 19.0,
                         "athlete": {
                           "id": "5107173",
                           "fullName": "Danny Wolf",
@@ -2841,10 +2837,10 @@
                         "displayValue": "7",
                         "value": 7.0,
                         "athlete": {
-                          "id": "4432194",
-                          "fullName": "Day'Ron Sharpe",
-                          "displayName": "Day'Ron Sharpe",
-                          "shortName": "D. Sharpe",
+                          "id": "5107173",
+                          "fullName": "Danny Wolf",
+                          "displayName": "Danny Wolf",
+                          "shortName": "D. Wolf",
                           "links": [
                             {
                               "rel": [
@@ -2852,13 +2848,13 @@
                                 "desktop",
                                 "athlete"
                               ],
-                              "href": "https://www.espn.com/nba/player/_/id/4432194/dayron-sharpe"
+                              "href": "https://www.espn.com/nba/player/_/id/5107173/danny-wolf"
                             }
                           ],
-                          "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4432194.png",
-                          "jersey": "20",
+                          "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5107173.png",
+                          "jersey": "2",
                           "position": {
-                            "abbreviation": "C"
+                            "abbreviation": "F"
                           },
                           "team": {
                             "id": "17"
@@ -2918,8 +2914,8 @@
                     "abbreviation": "RAT",
                     "leaders": [
                       {
-                        "displayValue": "17 PTS",
-                        "value": 34.5,
+                        "displayValue": "19 PTS, 7 REB",
+                        "value": 38.70000076293945,
                         "athlete": {
                           "id": "5107173",
                           "fullName": "Danny Wolf",
@@ -2975,26 +2971,50 @@
             "notes": [],
             "situation": {
               "lastPlay": {
-                "id": "401937105398",
+                "id": "401937105414",
                 "type": {
-                  "id": "156",
-                  "text": "Offensive Rebound"
+                  "id": "126",
+                  "text": "Layup Driving Reverse"
                 },
-                "text": "Nets offensive team rebound",
-                "scoreValue": 0,
+                "text": "Tre Jones makes two point shot",
+                "scoreValue": 2,
                 "team": {
-                  "id": "17"
+                  "id": "4"
                 },
                 "probability": {
                   "tiePercentage": 0.0,
-                  "homeWinPercentage": 0.042,
-                  "awayWinPercentage": 0.958
-                }
+                  "homeWinPercentage": 0.023,
+                  "awayWinPercentage": 0.977
+                },
+                "athletesInvolved": [
+                  {
+                    "id": "4395626",
+                    "fullName": "Tre Jones",
+                    "displayName": "Tre Jones",
+                    "shortName": "T. Jones",
+                    "links": [
+                      {
+                        "rel": [
+                          "playercard",
+                          "desktop",
+                          "athlete"
+                        ],
+                        "href": "https://www.espn.com/nba/player/_/id/4395626/tre-jones"
+                      }
+                    ],
+                    "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4395626.png",
+                    "jersey": "30",
+                    "position": "G",
+                    "team": {
+                      "id": "4"
+                    }
+                  }
+                ]
               }
             },
             "status": {
-              "clock": 547.0,
-              "displayClock": "9:07",
+              "clock": 452.0,
+              "displayClock": "7:32",
               "period": 3,
               "type": {
                 "id": "2",
@@ -3002,8 +3022,8 @@
                 "state": "in",
                 "completed": false,
                 "description": "In Progress",
-                "detail": "9:07 - 3rd Quarter",
-                "shortDetail": "9:07 - 3rd"
+                "detail": "7:32 - 3rd Quarter",
+                "shortDetail": "7:32 - 3rd"
               }
             },
             "broadcasts": [
@@ -3095,8 +3115,8 @@
           }
         ],
         "status": {
-          "clock": 547.0,
-          "displayClock": "9:07",
+          "clock": 452.0,
+          "displayClock": "7:32",
           "period": 3,
           "type": {
             "id": "2",
@@ -3104,8 +3124,8 @@
             "state": "in",
             "completed": false,
             "description": "In Progress",
-            "detail": "9:07 - 3rd Quarter",
-            "shortDetail": "9:07 - 3rd"
+            "detail": "7:32 - 3rd Quarter",
+            "shortDetail": "7:32 - 3rd"
           }
         }
       },
