@@ -1,5 +1,5 @@
 {
-  "last_updated": "Dec 11, 10:36 PM ET",
+  "last_updated": "Dec 11, 10:39 PM ET",
   "player_news": [],
   "espn_schedule": {
     "leagues": [
@@ -273,6 +273,7 @@
                 "type": "team",
                 "order": 0,
                 "homeAway": "home",
+                "winner": true,
                 "team": {
                   "id": "2",
                   "uid": "s:40~l:46~t:2",
@@ -646,6 +647,7 @@
                 "type": "team",
                 "order": 1,
                 "homeAway": "away",
+                "winner": false,
                 "team": {
                   "id": "24",
                   "uid": "s:40~l:46~t:24",
@@ -1020,34 +1022,18 @@
                 "headline": "NBA Cup Championship"
               }
             ],
-            "situation": {
-              "lastPlay": {
-                "id": "401909456686",
-                "type": {
-                  "id": "412",
-                  "text": "End Period"
-                },
-                "text": "End of the 4th Quarter",
-                "scoreValue": 0,
-                "probability": {
-                  "tiePercentage": 0.0,
-                  "homeWinPercentage": 1.0,
-                  "awayWinPercentage": 0.0
-                }
-              }
-            },
             "status": {
-              "clock": 0.1,
-              "displayClock": "0.1",
+              "clock": 0.0,
+              "displayClock": "0.0",
               "period": 4,
               "type": {
-                "id": "22",
-                "name": "STATUS_END_PERIOD",
-                "state": "in",
-                "completed": false,
-                "description": "End of Period",
-                "detail": "End of 4th Quarter",
-                "shortDetail": "End of 4th"
+                "id": "3",
+                "name": "STATUS_FINAL",
+                "state": "post",
+                "completed": true,
+                "description": "Final",
+                "detail": "Final",
+                "shortDetail": "Final"
               }
             },
             "broadcasts": [
@@ -1104,11 +1090,11 @@
           {
             "language": "en-US",
             "rel": [
-              "live",
+              "summary",
               "desktop",
               "event"
             ],
-            "href": "https://www.espn.com/nba/game?gameId=401909456",
+            "href": "https://www.espn.com/nba/game/_/gameId/401909456/spurs-celtics",
             "text": "Gamecast",
             "shortText": "Gamecast",
             "isExternal": false,
@@ -1130,6 +1116,18 @@
           {
             "language": "en-US",
             "rel": [
+              "highlights",
+              "desktop"
+            ],
+            "href": "https://www.espn.com/nba/video?gameId=401909456",
+            "text": "Highlights",
+            "shortText": "Highlights",
+            "isExternal": false,
+            "isPremium": false
+          },
+          {
+            "language": "en-US",
+            "rel": [
               "pbp",
               "desktop",
               "event"
@@ -1142,17 +1140,17 @@
           }
         ],
         "status": {
-          "clock": 0.1,
-          "displayClock": "0.1",
+          "clock": 0.0,
+          "displayClock": "0.0",
           "period": 4,
           "type": {
-            "id": "22",
-            "name": "STATUS_END_PERIOD",
-            "state": "in",
-            "completed": false,
-            "description": "End of Period",
-            "detail": "End of 4th Quarter",
-            "shortDetail": "End of 4th"
+            "id": "3",
+            "name": "STATUS_FINAL",
+            "state": "post",
+            "completed": true,
+            "description": "Final",
+            "detail": "Final",
+            "shortDetail": "Final"
           }
         }
       }
