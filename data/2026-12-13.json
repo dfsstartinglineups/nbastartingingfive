@@ -1,5 +1,5 @@
 {
-  "last_updated": "Dec 13, 04:21 PM ET",
+  "last_updated": "Dec 13, 04:24 PM ET",
   "player_news": [],
   "espn_schedule": {
     "leagues": [
@@ -383,6 +383,11 @@
                     "value": 26.0,
                     "displayValue": "26",
                     "period": 2
+                  },
+                  {
+                    "value": 0.0,
+                    "displayValue": "0",
+                    "period": 3
                   }
                 ],
                 "statistics": [
@@ -753,7 +758,7 @@
                   "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
                   "logoDark": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/bos.png"
                 },
-                "score": "47",
+                "score": "50",
                 "linescores": [
                   {
                     "value": 23.0,
@@ -764,6 +769,11 @@
                     "value": 24.0,
                     "displayValue": "24",
                     "period": 2
+                  },
+                  {
+                    "value": 3.0,
+                    "displayValue": "3",
+                    "period": 3
                   }
                 ],
                 "statistics": [
@@ -1033,32 +1043,59 @@
             "notes": [],
             "situation": {
               "lastPlay": {
-                "id": "401910098358",
+                "id": "401910098370",
                 "type": {
-                  "id": "412",
-                  "text": "End Period"
+                  "id": "584",
+                  "text": "Substitution"
                 },
-                "text": "End of the 2nd Quarter",
+                "text": "Jordan Walsh enters the game for Sam Hauser",
                 "scoreValue": 0,
+                "team": {
+                  "id": "2"
+                },
                 "probability": {
                   "tiePercentage": 0.0,
                   "homeWinPercentage": 0.538,
                   "awayWinPercentage": 0.46199999999999997
-                }
+                },
+                "athletesInvolved": [
+                  {
+                    "id": "4683689",
+                    "fullName": "Jordan Walsh",
+                    "displayName": "Jordan Walsh",
+                    "shortName": "J. Walsh",
+                    "links": [
+                      {
+                        "rel": [
+                          "playercard",
+                          "desktop",
+                          "athlete"
+                        ],
+                        "href": "https://www.espn.com/nba/player/_/id/4683689/jordan-walsh"
+                      }
+                    ],
+                    "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4683689.png",
+                    "jersey": "27",
+                    "position": "G",
+                    "team": {
+                      "id": "2"
+                    }
+                  }
+                ]
               }
             },
             "status": {
-              "clock": 0.0,
-              "displayClock": "0.0",
-              "period": 2,
+              "clock": 691.0,
+              "displayClock": "11:31",
+              "period": 3,
               "type": {
-                "id": "23",
-                "name": "STATUS_HALFTIME",
+                "id": "2",
+                "name": "STATUS_IN_PROGRESS",
                 "state": "in",
                 "completed": false,
-                "description": "Halftime",
-                "detail": "Halftime",
-                "shortDetail": "Halftime"
+                "description": "In Progress",
+                "detail": "11:31 - 3rd Quarter",
+                "shortDetail": "11:31 - 3rd"
               }
             },
             "broadcasts": [
@@ -1150,17 +1187,17 @@
           }
         ],
         "status": {
-          "clock": 0.0,
-          "displayClock": "0.0",
-          "period": 2,
+          "clock": 691.0,
+          "displayClock": "11:31",
+          "period": 3,
           "type": {
-            "id": "23",
-            "name": "STATUS_HALFTIME",
+            "id": "2",
+            "name": "STATUS_IN_PROGRESS",
             "state": "in",
             "completed": false,
-            "description": "Halftime",
-            "detail": "Halftime",
-            "shortDetail": "Halftime"
+            "description": "In Progress",
+            "detail": "11:31 - 3rd Quarter",
+            "shortDetail": "11:31 - 3rd"
           }
         }
       },
@@ -1966,45 +2003,21 @@
             "notes": [],
             "situation": {
               "lastPlay": {
-                "id": "401910099245",
+                "id": "401910099247",
                 "type": {
-                  "id": "155",
-                  "text": "Defensive Rebound"
+                  "id": "16",
+                  "text": "Full Timeout"
                 },
-                "text": "Kenrich Williams defensive rebound",
+                "text": "Raptors Full timeout",
                 "scoreValue": 0,
                 "team": {
-                  "id": "25"
+                  "id": "28"
                 },
                 "probability": {
                   "tiePercentage": 0.0,
-                  "homeWinPercentage": 0.887,
-                  "awayWinPercentage": 0.11299999999999999
-                },
-                "athletesInvolved": [
-                  {
-                    "id": "3133626",
-                    "fullName": "Kenrich Williams",
-                    "displayName": "Kenrich Williams",
-                    "shortName": "K. Williams",
-                    "links": [
-                      {
-                        "rel": [
-                          "playercard",
-                          "desktop",
-                          "athlete"
-                        ],
-                        "href": "https://www.espn.com/nba/player/_/id/3133626/kenrich-williams"
-                      }
-                    ],
-                    "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/3133626.png",
-                    "jersey": "34",
-                    "position": "G",
-                    "team": {
-                      "id": "25"
-                    }
-                  }
-                ]
+                  "homeWinPercentage": 0.901,
+                  "awayWinPercentage": 0.09899999999999998
+                }
               }
             },
             "status": {
