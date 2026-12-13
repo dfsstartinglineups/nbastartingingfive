@@ -1,5 +1,5 @@
 {
-  "last_updated": "Dec 13, 06:18 PM ET",
+  "last_updated": "Dec 13, 06:21 PM ET",
   "player_news": [],
   "espn_schedule": {
     "leagues": [
@@ -2735,6 +2735,11 @@
                     "value": 41.0,
                     "displayValue": "41",
                     "period": 2
+                  },
+                  {
+                    "value": 0.0,
+                    "displayValue": "0",
+                    "period": 3
                   }
                 ],
                 "statistics": [
@@ -2751,7 +2756,7 @@
                   {
                     "name": "assists",
                     "abbreviation": "AST",
-                    "displayValue": "14"
+                    "displayValue": "15"
                   },
                   {
                     "name": "fieldGoalsAttempted",
@@ -2811,7 +2816,7 @@
                   {
                     "name": "avgAssists",
                     "abbreviation": "AST",
-                    "displayValue": "14.0"
+                    "displayValue": "15.0"
                   },
                   {
                     "name": "threePointFieldGoalPct",
@@ -3105,7 +3110,7 @@
                   "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png",
                   "logoDark": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/det.png"
                 },
-                "score": "53",
+                "score": "56",
                 "linescores": [
                   {
                     "value": 24.0,
@@ -3116,6 +3121,11 @@
                     "value": 29.0,
                     "displayValue": "29",
                     "period": 2
+                  },
+                  {
+                    "value": 3.0,
+                    "displayValue": "3",
+                    "period": 3
                   }
                 ],
                 "statistics": [
@@ -3385,32 +3395,32 @@
             "notes": [],
             "situation": {
               "lastPlay": {
-                "id": "401910100373",
+                "id": "401910100388",
                 "type": {
-                  "id": "412",
-                  "text": "End Period"
+                  "id": "8",
+                  "text": "Delay of Game"
                 },
-                "text": "End of the 2nd Quarter",
+                "text": "delay of game violation",
                 "scoreValue": 0,
                 "probability": {
                   "tiePercentage": 0.0,
-                  "homeWinPercentage": 0.876,
-                  "awayWinPercentage": 0.124
+                  "homeWinPercentage": 0.873,
+                  "awayWinPercentage": 0.127
                 }
               }
             },
             "status": {
-              "clock": 0.4,
-              "displayClock": "0.4",
-              "period": 2,
+              "clock": 697.0,
+              "displayClock": "11:37",
+              "period": 3,
               "type": {
-                "id": "23",
-                "name": "STATUS_HALFTIME",
+                "id": "2",
+                "name": "STATUS_IN_PROGRESS",
                 "state": "in",
                 "completed": false,
-                "description": "Halftime",
-                "detail": "Halftime",
-                "shortDetail": "Halftime"
+                "description": "In Progress",
+                "detail": "11:37 - 3rd Quarter",
+                "shortDetail": "11:37 - 3rd"
               }
             },
             "broadcasts": [
@@ -3502,17 +3512,17 @@
           }
         ],
         "status": {
-          "clock": 0.4,
-          "displayClock": "0.4",
-          "period": 2,
+          "clock": 697.0,
+          "displayClock": "11:37",
+          "period": 3,
           "type": {
-            "id": "23",
-            "name": "STATUS_HALFTIME",
+            "id": "2",
+            "name": "STATUS_IN_PROGRESS",
             "state": "in",
             "completed": false,
-            "description": "Halftime",
-            "detail": "Halftime",
-            "shortDetail": "Halftime"
+            "description": "In Progress",
+            "detail": "11:37 - 3rd Quarter",
+            "shortDetail": "11:37 - 3rd"
           }
         }
       },
@@ -4033,11 +4043,11 @@
                   "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/hou.png",
                   "logoDark": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/hou.png"
                 },
-                "score": "12",
+                "score": "14",
                 "linescores": [
                   {
-                    "value": 12.0,
-                    "displayValue": "12",
+                    "value": 13.0,
+                    "displayValue": "13",
                     "period": 1
                   }
                 ],
@@ -4308,12 +4318,12 @@
             "notes": [],
             "situation": {
               "lastPlay": {
-                "id": "40191010165",
+                "id": "40191010167",
                 "type": {
-                  "id": "16",
-                  "text": "Full Timeout"
+                  "id": "584",
+                  "text": "Substitution"
                 },
-                "text": "Bulls Full timeout",
+                "text": "Nic Claxton enters the game for Jalen Smith",
                 "scoreValue": 0,
                 "team": {
                   "id": "4"
@@ -4322,12 +4332,36 @@
                   "tiePercentage": 0.0,
                   "homeWinPercentage": 0.165,
                   "awayWinPercentage": 0.835
-                }
+                },
+                "athletesInvolved": [
+                  {
+                    "id": "4278067",
+                    "fullName": "Nic Claxton",
+                    "displayName": "Nic Claxton",
+                    "shortName": "N. Claxton",
+                    "links": [
+                      {
+                        "rel": [
+                          "playercard",
+                          "desktop",
+                          "athlete"
+                        ],
+                        "href": "https://www.espn.com/nba/player/_/id/4278067/nic-claxton"
+                      }
+                    ],
+                    "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4278067.png",
+                    "jersey": "9",
+                    "position": "C",
+                    "team": {
+                      "id": "4"
+                    }
+                  }
+                ]
               }
             },
             "status": {
-              "clock": 371.0,
-              "displayClock": "6:11",
+              "clock": 369.0,
+              "displayClock": "6:09",
               "period": 1,
               "type": {
                 "id": "2",
@@ -4335,8 +4369,8 @@
                 "state": "in",
                 "completed": false,
                 "description": "In Progress",
-                "detail": "6:11 - 1st Quarter",
-                "shortDetail": "6:11 - 1st"
+                "detail": "6:09 - 1st Quarter",
+                "shortDetail": "6:09 - 1st"
               }
             },
             "broadcasts": [],
@@ -4393,8 +4427,8 @@
           }
         ],
         "status": {
-          "clock": 371.0,
-          "displayClock": "6:11",
+          "clock": 369.0,
+          "displayClock": "6:09",
           "period": 1,
           "type": {
             "id": "2",
@@ -4402,8 +4436,8 @@
             "state": "in",
             "completed": false,
             "description": "In Progress",
-            "detail": "6:11 - 1st Quarter",
-            "shortDetail": "6:11 - 1st"
+            "detail": "6:09 - 1st Quarter",
+            "shortDetail": "6:09 - 1st"
           }
         }
       },
