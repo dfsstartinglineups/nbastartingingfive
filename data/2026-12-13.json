@@ -1,5 +1,5 @@
 {
-  "last_updated": "Dec 13, 03:36 PM ET",
+  "last_updated": "Dec 13, 03:39 PM ET",
   "player_news": [],
   "espn_schedule": {
     "leagues": [
@@ -378,6 +378,11 @@
                     "value": 29.0,
                     "displayValue": "29",
                     "period": 1
+                  },
+                  {
+                    "value": 0.0,
+                    "displayValue": "0",
+                    "period": 2
                   }
                 ],
                 "statistics": [
@@ -399,7 +404,7 @@
                   {
                     "name": "fieldGoalsAttempted",
                     "abbreviation": "FGA",
-                    "displayValue": "23"
+                    "displayValue": "24"
                   },
                   {
                     "name": "fieldGoalsMade",
@@ -409,7 +414,7 @@
                   {
                     "name": "fieldGoalPct",
                     "abbreviation": "FG%",
-                    "displayValue": "47.8"
+                    "displayValue": "45.8"
                   },
                   {
                     "name": "freeThrowPct",
@@ -754,18 +759,23 @@
                     "value": 23.0,
                     "displayValue": "23",
                     "period": 1
+                  },
+                  {
+                    "value": 0.0,
+                    "displayValue": "0",
+                    "period": 2
                   }
                 ],
                 "statistics": [
                   {
                     "name": "rebounds",
                     "abbreviation": "REB",
-                    "displayValue": "11"
+                    "displayValue": "12"
                   },
                   {
                     "name": "avgRebounds",
                     "abbreviation": "REB",
-                    "displayValue": "11.0"
+                    "displayValue": "12.0"
                   },
                   {
                     "name": "assists",
@@ -775,7 +785,7 @@
                   {
                     "name": "fieldGoalsAttempted",
                     "abbreviation": "FGA",
-                    "displayValue": "20"
+                    "displayValue": "19"
                   },
                   {
                     "name": "fieldGoalsMade",
@@ -785,7 +795,7 @@
                   {
                     "name": "fieldGoalPct",
                     "abbreviation": "FG%",
-                    "displayValue": "40.0"
+                    "displayValue": "42.1"
                   },
                   {
                     "name": "freeThrowPct",
@@ -967,7 +977,7 @@
                     "leaders": [
                       {
                         "displayValue": "7 PTS",
-                        "value": 12.350000381469727,
+                        "value": 13.149999618530273,
                         "athlete": {
                           "id": "4065648",
                           "fullName": "Jayson Tatum",
@@ -1023,32 +1033,59 @@
             "notes": [],
             "situation": {
               "lastPlay": {
-                "id": "401910098160",
+                "id": "401910098172",
                 "type": {
-                  "id": "412",
-                  "text": "End Period"
+                  "id": "63",
+                  "text": "Lost Ball Turnover"
                 },
-                "text": "End of the 1st Quarter",
+                "text": "Mitchell Robinson lost ball turnover (Day'Ron Sharpe steals)",
                 "scoreValue": 0,
+                "team": {
+                  "id": "2"
+                },
                 "probability": {
                   "tiePercentage": 0.0,
-                  "homeWinPercentage": 0.371,
-                  "awayWinPercentage": 0.629
-                }
+                  "homeWinPercentage": 0.388,
+                  "awayWinPercentage": 0.612
+                },
+                "athletesInvolved": [
+                  {
+                    "id": "4351852",
+                    "fullName": "Mitchell Robinson",
+                    "displayName": "Mitchell Robinson",
+                    "shortName": "M. Robinson",
+                    "links": [
+                      {
+                        "rel": [
+                          "playercard",
+                          "desktop",
+                          "athlete"
+                        ],
+                        "href": "https://www.espn.com/nba/player/_/id/4351852/mitchell-robinson"
+                      }
+                    ],
+                    "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4351852.png",
+                    "jersey": "4",
+                    "position": "C",
+                    "team": {
+                      "id": "2"
+                    }
+                  }
+                ]
               }
             },
             "status": {
-              "clock": 0.0,
-              "displayClock": "0.0",
-              "period": 1,
+              "clock": 681.0,
+              "displayClock": "11:21",
+              "period": 2,
               "type": {
-                "id": "22",
-                "name": "STATUS_END_PERIOD",
+                "id": "2",
+                "name": "STATUS_IN_PROGRESS",
                 "state": "in",
                 "completed": false,
-                "description": "End of Period",
-                "detail": "End of 1st Quarter",
-                "shortDetail": "End of 1st"
+                "description": "In Progress",
+                "detail": "11:21 - 2nd Quarter",
+                "shortDetail": "11:21 - 2nd"
               }
             },
             "broadcasts": [
@@ -1140,17 +1177,17 @@
           }
         ],
         "status": {
-          "clock": 0.0,
-          "displayClock": "0.0",
-          "period": 1,
+          "clock": 681.0,
+          "displayClock": "11:21",
+          "period": 2,
           "type": {
-            "id": "22",
-            "name": "STATUS_END_PERIOD",
+            "id": "2",
+            "name": "STATUS_IN_PROGRESS",
             "state": "in",
             "completed": false,
-            "description": "End of Period",
-            "detail": "End of 1st Quarter",
-            "shortDetail": "End of 1st"
+            "description": "In Progress",
+            "detail": "11:21 - 2nd Quarter",
+            "shortDetail": "11:21 - 2nd"
           }
         }
       },
