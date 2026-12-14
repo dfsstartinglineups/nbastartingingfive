@@ -1,5 +1,5 @@
 {
-  "last_updated": "Dec 13, 10:51 PM ET",
+  "last_updated": "Dec 13, 10:54 PM ET",
   "player_news": [],
   "espn_schedule": {
     "leagues": [
@@ -42,7 +42,7 @@
               "full",
               "dark"
             ],
-            "lastUpdated": "2026-12-13T05:11Z"
+            "lastUpdated": "2026-12-13T22:03Z"
           }
         ],
         "calendarType": "day",
@@ -7393,6 +7393,11 @@
                     "value": 24.0,
                     "displayValue": "24",
                     "period": 3
+                  },
+                  {
+                    "value": 0.0,
+                    "displayValue": "0",
+                    "period": 4
                   }
                 ],
                 "statistics": [
@@ -7414,7 +7419,7 @@
                   {
                     "name": "fieldGoalsAttempted",
                     "abbreviation": "FGA",
-                    "displayValue": "65"
+                    "displayValue": "66"
                   },
                   {
                     "name": "fieldGoalsMade",
@@ -7424,7 +7429,7 @@
                   {
                     "name": "fieldGoalPct",
                     "abbreviation": "FG%",
-                    "displayValue": "40.0"
+                    "displayValue": "39.4"
                   },
                   {
                     "name": "freeThrowPct",
@@ -7779,18 +7784,23 @@
                     "value": 24.0,
                     "displayValue": "24",
                     "period": 3
+                  },
+                  {
+                    "value": 0.0,
+                    "displayValue": "0",
+                    "period": 4
                   }
                 ],
                 "statistics": [
                   {
                     "name": "rebounds",
                     "abbreviation": "REB",
-                    "displayValue": "40"
+                    "displayValue": "41"
                   },
                   {
                     "name": "avgRebounds",
                     "abbreviation": "REB",
-                    "displayValue": "40.0"
+                    "displayValue": "41.0"
                   },
                   {
                     "name": "assists",
@@ -8048,32 +8058,59 @@
             "notes": [],
             "situation": {
               "lastPlay": {
-                "id": "401910103553",
+                "id": "401910103562",
                 "type": {
-                  "id": "412",
-                  "text": "End Period"
+                  "id": "155",
+                  "text": "Defensive Rebound"
                 },
-                "text": "End of the 3rd Quarter",
+                "text": "Bryce McGowens defensive rebound",
                 "scoreValue": 0,
+                "team": {
+                  "id": "3"
+                },
                 "probability": {
                   "tiePercentage": 0.0,
-                  "homeWinPercentage": 0.034,
-                  "awayWinPercentage": 0.966
-                }
+                  "homeWinPercentage": 0.026,
+                  "awayWinPercentage": 0.974
+                },
+                "athletesInvolved": [
+                  {
+                    "id": "4576086",
+                    "fullName": "Bryce McGowens",
+                    "displayName": "Bryce McGowens",
+                    "shortName": "B. McGowens",
+                    "links": [
+                      {
+                        "rel": [
+                          "playercard",
+                          "desktop",
+                          "athlete"
+                        ],
+                        "href": "https://www.espn.com/nba/player/_/id/4576086/bryce-mcgowens"
+                      }
+                    ],
+                    "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4576086.png",
+                    "jersey": "11",
+                    "position": "G",
+                    "team": {
+                      "id": "3"
+                    }
+                  }
+                ]
               }
             },
             "status": {
-              "clock": 0.1,
-              "displayClock": "0.1",
-              "period": 3,
+              "clock": 693.0,
+              "displayClock": "11:33",
+              "period": 4,
               "type": {
-                "id": "22",
-                "name": "STATUS_END_PERIOD",
+                "id": "2",
+                "name": "STATUS_IN_PROGRESS",
                 "state": "in",
                 "completed": false,
-                "description": "End of Period",
-                "detail": "End of 3rd Quarter",
-                "shortDetail": "End of 3rd"
+                "description": "In Progress",
+                "detail": "11:33 - 4th Quarter",
+                "shortDetail": "11:33 - 4th"
               }
             },
             "broadcasts": [
@@ -8181,17 +8218,17 @@
           }
         ],
         "status": {
-          "clock": 0.1,
-          "displayClock": "0.1",
-          "period": 3,
+          "clock": 693.0,
+          "displayClock": "11:33",
+          "period": 4,
           "type": {
-            "id": "22",
-            "name": "STATUS_END_PERIOD",
+            "id": "2",
+            "name": "STATUS_IN_PROGRESS",
             "state": "in",
             "completed": false,
-            "description": "End of Period",
-            "detail": "End of 3rd Quarter",
-            "shortDetail": "End of 3rd"
+            "description": "In Progress",
+            "detail": "11:33 - 4th Quarter",
+            "shortDetail": "11:33 - 4th"
           }
         }
       }
