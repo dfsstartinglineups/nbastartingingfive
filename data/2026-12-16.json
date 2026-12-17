@@ -1,5 +1,5 @@
 {
-  "last_updated": "Dec 16, 10:51 PM ET",
+  "last_updated": "Dec 16, 10:54 PM ET",
   "player_news": [],
   "espn_schedule": {
     "leagues": [
@@ -12233,6 +12233,7 @@
                 "type": "team",
                 "order": 0,
                 "homeAway": "home",
+                "winner": false,
                 "team": {
                   "id": "3",
                   "uid": "s:40~l:46~t:3",
@@ -12602,14 +12603,14 @@
                 "records": [
                   {
                     "name": "overall",
-                    "abbreviation": "Total",
+                    "abbreviation": "Game",
                     "type": "total",
-                    "summary": "8-19"
+                    "summary": "8-20"
                   },
                   {
                     "name": "Home",
                     "type": "home",
-                    "summary": "4-10"
+                    "summary": "4-11"
                   },
                   {
                     "name": "Road",
@@ -12624,6 +12625,7 @@
                 "type": "team",
                 "order": 1,
                 "homeAway": "away",
+                "winner": true,
                 "team": {
                   "id": "18",
                   "uid": "s:40~l:46~t:18",
@@ -12993,9 +12995,9 @@
                 "records": [
                   {
                     "name": "overall",
-                    "abbreviation": "Total",
+                    "abbreviation": "Game",
                     "type": "total",
-                    "summary": "14-12"
+                    "summary": "15-12"
                   },
                   {
                     "name": "Home",
@@ -13005,43 +13007,24 @@
                   {
                     "name": "Road",
                     "type": "road",
-                    "summary": "7-6"
+                    "summary": "8-6"
                   }
                 ]
               }
             ],
             "notes": [],
-            "situation": {
-              "lastPlay": {
-                "id": "401910126732",
-                "type": {
-                  "id": "156",
-                  "text": "Offensive Rebound"
-                },
-                "text": "Pelicans offensive team rebound",
-                "scoreValue": 0,
-                "team": {
-                  "id": "3"
-                },
-                "probability": {
-                  "tiePercentage": 0.0,
-                  "homeWinPercentage": 0.049,
-                  "awayWinPercentage": 0.951
-                }
-              }
-            },
             "status": {
-              "clock": 0.1,
-              "displayClock": "0.1",
+              "clock": 0.0,
+              "displayClock": "0.0",
               "period": 4,
               "type": {
-                "id": "2",
-                "name": "STATUS_IN_PROGRESS",
-                "state": "in",
-                "completed": false,
-                "description": "In Progress",
-                "detail": "0.1 - 4th Quarter",
-                "shortDetail": "0.1 - 4th"
+                "id": "3",
+                "name": "STATUS_FINAL",
+                "state": "post",
+                "completed": true,
+                "description": "Final",
+                "detail": "Final",
+                "shortDetail": "Final"
               }
             },
             "broadcasts": [
@@ -13099,11 +13082,11 @@
           {
             "language": "en-US",
             "rel": [
-              "live",
+              "summary",
               "desktop",
               "event"
             ],
-            "href": "https://www.espn.com/nba/game?gameId=401910126",
+            "href": "https://www.espn.com/nba/game/_/gameId/401910126/knicks-pelicans",
             "text": "Gamecast",
             "shortText": "Gamecast",
             "isExternal": false,
@@ -13149,17 +13132,17 @@
           }
         ],
         "status": {
-          "clock": 0.1,
-          "displayClock": "0.1",
+          "clock": 0.0,
+          "displayClock": "0.0",
           "period": 4,
           "type": {
-            "id": "2",
-            "name": "STATUS_IN_PROGRESS",
-            "state": "in",
-            "completed": false,
-            "description": "In Progress",
-            "detail": "0.1 - 4th Quarter",
-            "shortDetail": "0.1 - 4th"
+            "id": "3",
+            "name": "STATUS_FINAL",
+            "state": "post",
+            "completed": true,
+            "description": "Final",
+            "detail": "Final",
+            "shortDetail": "Final"
           }
         }
       },
@@ -14717,7 +14700,7 @@
                   "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/hou.png",
                   "logoDark": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/hou.png"
                 },
-                "score": "109",
+                "score": "112",
                 "linescores": [
                   {
                     "value": 35.0,
@@ -14735,8 +14718,8 @@
                     "period": 3
                   },
                   {
-                    "value": 7.0,
-                    "displayValue": "7",
+                    "value": 10.0,
+                    "displayValue": "10",
                     "period": 4
                   }
                 ],
@@ -14744,32 +14727,32 @@
                   {
                     "name": "rebounds",
                     "abbreviation": "REB",
-                    "displayValue": "43"
+                    "displayValue": "45"
                   },
                   {
                     "name": "avgRebounds",
                     "abbreviation": "REB",
-                    "displayValue": "43.0"
+                    "displayValue": "45.0"
                   },
                   {
                     "name": "assists",
                     "abbreviation": "AST",
-                    "displayValue": "30"
+                    "displayValue": "31"
                   },
                   {
                     "name": "fieldGoalsAttempted",
                     "abbreviation": "FGA",
-                    "displayValue": "78"
+                    "displayValue": "82"
                   },
                   {
                     "name": "fieldGoalsMade",
                     "abbreviation": "FGM",
-                    "displayValue": "41"
+                    "displayValue": "42"
                   },
                   {
                     "name": "fieldGoalPct",
                     "abbreviation": "FG%",
-                    "displayValue": "52.6"
+                    "displayValue": "51.2"
                   },
                   {
                     "name": "freeThrowPct",
@@ -14789,37 +14772,37 @@
                   {
                     "name": "points",
                     "abbreviation": "PTS",
-                    "displayValue": "109"
+                    "displayValue": "112"
                   },
                   {
                     "name": "threePointPct",
                     "abbreviation": "3P%",
-                    "displayValue": "33.3"
+                    "displayValue": "35.7"
                   },
                   {
                     "name": "threePointFieldGoalsAttempted",
                     "abbreviation": "3PA",
-                    "displayValue": "27"
+                    "displayValue": "28"
                   },
                   {
                     "name": "threePointFieldGoalsMade",
                     "abbreviation": "3PM",
-                    "displayValue": "9"
+                    "displayValue": "10"
                   },
                   {
                     "name": "avgPoints",
                     "abbreviation": "PTS",
-                    "displayValue": "109.0"
+                    "displayValue": "112.0"
                   },
                   {
                     "name": "avgAssists",
                     "abbreviation": "AST",
-                    "displayValue": "30.0"
+                    "displayValue": "31.0"
                   },
                   {
                     "name": "threePointFieldGoalPct",
                     "abbreviation": "3P%",
-                    "displayValue": "33.3"
+                    "displayValue": "35.7"
                   }
                 ],
                 "leaders": [
@@ -15108,7 +15091,7 @@
                   "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
                   "logoDark": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/mil.png"
                 },
-                "score": "90",
+                "score": "97",
                 "linescores": [
                   {
                     "value": 18.0,
@@ -15126,8 +15109,8 @@
                     "period": 3
                   },
                   {
-                    "value": 24.0,
-                    "displayValue": "24",
+                    "value": 31.0,
+                    "displayValue": "31",
                     "period": 4
                   }
                 ],
@@ -15135,32 +15118,32 @@
                   {
                     "name": "rebounds",
                     "abbreviation": "REB",
-                    "displayValue": "40"
+                    "displayValue": "41"
                   },
                   {
                     "name": "avgRebounds",
                     "abbreviation": "REB",
-                    "displayValue": "40.0"
+                    "displayValue": "41.0"
                   },
                   {
                     "name": "assists",
                     "abbreviation": "AST",
-                    "displayValue": "19"
+                    "displayValue": "21"
                   },
                   {
                     "name": "fieldGoalsAttempted",
                     "abbreviation": "FGA",
-                    "displayValue": "84"
+                    "displayValue": "87"
                   },
                   {
                     "name": "fieldGoalsMade",
                     "abbreviation": "FGM",
-                    "displayValue": "28"
+                    "displayValue": "31"
                   },
                   {
                     "name": "fieldGoalPct",
                     "abbreviation": "FG%",
-                    "displayValue": "33.3"
+                    "displayValue": "35.6"
                   },
                   {
                     "name": "freeThrowPct",
@@ -15180,37 +15163,37 @@
                   {
                     "name": "points",
                     "abbreviation": "PTS",
-                    "displayValue": "90"
+                    "displayValue": "97"
                   },
                   {
                     "name": "threePointPct",
                     "abbreviation": "3P%",
-                    "displayValue": "30.0"
+                    "displayValue": "31.7"
                   },
                   {
                     "name": "threePointFieldGoalsAttempted",
                     "abbreviation": "3PA",
-                    "displayValue": "40"
+                    "displayValue": "41"
                   },
                   {
                     "name": "threePointFieldGoalsMade",
                     "abbreviation": "3PM",
-                    "displayValue": "12"
+                    "displayValue": "13"
                   },
                   {
                     "name": "avgPoints",
                     "abbreviation": "PTS",
-                    "displayValue": "90.0"
+                    "displayValue": "97.0"
                   },
                   {
                     "name": "avgAssists",
                     "abbreviation": "AST",
-                    "displayValue": "19.0"
+                    "displayValue": "21.0"
                   },
                   {
                     "name": "threePointFieldGoalPct",
                     "abbreviation": "3P%",
-                    "displayValue": "30.0"
+                    "displayValue": "31.7"
                   }
                 ],
                 "leaders": [
@@ -15398,15 +15381,15 @@
             "notes": [],
             "situation": {
               "lastPlay": {
-                "id": "401910128671",
+                "id": "401910128692",
                 "type": {
                   "id": "156",
                   "text": "Offensive Rebound"
                 },
-                "text": "Pete Nance offensive rebound",
+                "text": "Tari Eason offensive rebound",
                 "scoreValue": 0,
                 "team": {
-                  "id": "15"
+                  "id": "10"
                 },
                 "probability": {
                   "tiePercentage": 0.0,
@@ -15415,10 +15398,10 @@
                 },
                 "athletesInvolved": [
                   {
-                    "id": "4397233",
-                    "fullName": "Pete Nance",
-                    "displayName": "Pete Nance",
-                    "shortName": "P. Nance",
+                    "id": "4433192",
+                    "fullName": "Tari Eason",
+                    "displayName": "Tari Eason",
+                    "shortName": "T. Eason",
                     "links": [
                       {
                         "rel": [
@@ -15426,22 +15409,22 @@
                           "desktop",
                           "athlete"
                         ],
-                        "href": "https://www.espn.com/nba/player/_/id/4397233/pete-nance"
+                        "href": "https://www.espn.com/nba/player/_/id/4433192/tari-eason"
                       }
                     ],
-                    "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4397233.png",
-                    "jersey": "35",
+                    "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4433192.png",
+                    "jersey": "17",
                     "position": "F",
                     "team": {
-                      "id": "15"
+                      "id": "10"
                     }
                   }
                 ]
               }
             },
             "status": {
-              "clock": 227.0,
-              "displayClock": "3:47",
+              "clock": 114.0,
+              "displayClock": "1:54",
               "period": 4,
               "type": {
                 "id": "2",
@@ -15449,8 +15432,8 @@
                 "state": "in",
                 "completed": false,
                 "description": "In Progress",
-                "detail": "3:47 - 4th Quarter",
-                "shortDetail": "3:47 - 4th"
+                "detail": "1:54 - 4th Quarter",
+                "shortDetail": "1:54 - 4th"
               }
             },
             "broadcasts": [
@@ -15558,8 +15541,8 @@
           }
         ],
         "status": {
-          "clock": 227.0,
-          "displayClock": "3:47",
+          "clock": 114.0,
+          "displayClock": "1:54",
           "period": 4,
           "type": {
             "id": "2",
@@ -15567,8 +15550,8 @@
             "state": "in",
             "completed": false,
             "description": "In Progress",
-            "detail": "3:47 - 4th Quarter",
-            "shortDetail": "3:47 - 4th"
+            "detail": "1:54 - 4th Quarter",
+            "shortDetail": "1:54 - 4th"
           }
         }
       },
