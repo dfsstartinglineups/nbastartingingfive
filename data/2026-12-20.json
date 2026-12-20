@@ -1,5 +1,5 @@
 {
-  "last_updated": "Dec 20, 06:06 PM ET",
+  "last_updated": "Dec 20, 06:09 PM ET",
   "player_news": [],
   "espn_schedule": {
     "leagues": [
@@ -42,7 +42,7 @@
               "full",
               "dark"
             ],
-            "lastUpdated": "2026-12-20T09:24Z"
+            "lastUpdated": "2026-12-20T02:28Z"
           }
         ],
         "calendarType": "day",
@@ -1254,6 +1254,7 @@
                 "type": "team",
                 "order": 0,
                 "homeAway": "home",
+                "winner": true,
                 "team": {
                   "id": "28",
                   "uid": "s:40~l:46~t:28",
@@ -1623,14 +1624,14 @@
                 "records": [
                   {
                     "name": "overall",
-                    "abbreviation": "Total",
+                    "abbreviation": "Game",
                     "type": "total",
-                    "summary": "11-16"
+                    "summary": "12-16"
                   },
                   {
                     "name": "Home",
                     "type": "home",
-                    "summary": "6-8"
+                    "summary": "7-8"
                   },
                   {
                     "name": "Road",
@@ -1645,6 +1646,7 @@
                 "type": "team",
                 "order": 1,
                 "homeAway": "away",
+                "winner": false,
                 "team": {
                   "id": "10",
                   "uid": "s:40~l:46~t:10",
@@ -2014,9 +2016,9 @@
                 "records": [
                   {
                     "name": "overall",
-                    "abbreviation": "Total",
+                    "abbreviation": "Game",
                     "type": "total",
-                    "summary": "21-7"
+                    "summary": "21-8"
                   },
                   {
                     "name": "Home",
@@ -2026,40 +2028,24 @@
                   {
                     "name": "Road",
                     "type": "road",
-                    "summary": "7-5"
+                    "summary": "7-6"
                   }
                 ]
               }
             ],
             "notes": [],
-            "situation": {
-              "lastPlay": {
-                "id": "401910150734",
-                "type": {
-                  "id": "412",
-                  "text": "End Period"
-                },
-                "text": "End of the 4th Quarter",
-                "scoreValue": 0,
-                "probability": {
-                  "tiePercentage": 0.0,
-                  "homeWinPercentage": 1.0,
-                  "awayWinPercentage": 0.0
-                }
-              }
-            },
             "status": {
-              "clock": 0.1,
-              "displayClock": "0.1",
+              "clock": 0.0,
+              "displayClock": "0.0",
               "period": 4,
               "type": {
-                "id": "22",
-                "name": "STATUS_END_PERIOD",
-                "state": "in",
-                "completed": false,
-                "description": "End of Period",
-                "detail": "End of 4th Quarter",
-                "shortDetail": "End of 4th"
+                "id": "3",
+                "name": "STATUS_FINAL",
+                "state": "post",
+                "completed": true,
+                "description": "Final",
+                "detail": "Final",
+                "shortDetail": "Final"
               }
             },
             "broadcasts": [
@@ -2085,11 +2071,11 @@
           {
             "language": "en-US",
             "rel": [
-              "live",
+              "summary",
               "desktop",
               "event"
             ],
-            "href": "https://www.espn.com/nba/game?gameId=401910150",
+            "href": "https://www.espn.com/nba/game/_/gameId/401910150/rockets-raptors",
             "text": "Gamecast",
             "shortText": "Gamecast",
             "isExternal": false,
@@ -2135,17 +2121,17 @@
           }
         ],
         "status": {
-          "clock": 0.1,
-          "displayClock": "0.1",
+          "clock": 0.0,
+          "displayClock": "0.0",
           "period": 4,
           "type": {
-            "id": "22",
-            "name": "STATUS_END_PERIOD",
-            "state": "in",
-            "completed": false,
-            "description": "End of Period",
-            "detail": "End of 4th Quarter",
-            "shortDetail": "End of 4th"
+            "id": "3",
+            "name": "STATUS_FINAL",
+            "state": "post",
+            "completed": true,
+            "description": "Final",
+            "detail": "Final",
+            "shortDetail": "Final"
           }
         }
       },
@@ -2327,22 +2313,22 @@
                   {
                     "name": "assists",
                     "abbreviation": "AST",
-                    "displayValue": "15"
+                    "displayValue": "16"
                   },
                   {
                     "name": "fieldGoalsAttempted",
                     "abbreviation": "FGA",
-                    "displayValue": "75"
+                    "displayValue": "76"
                   },
                   {
                     "name": "fieldGoalsMade",
                     "abbreviation": "FGM",
-                    "displayValue": "30"
+                    "displayValue": "31"
                   },
                   {
                     "name": "fieldGoalPct",
                     "abbreviation": "FG%",
-                    "displayValue": "40.0"
+                    "displayValue": "40.8"
                   },
                   {
                     "name": "freeThrowPct",
@@ -2362,37 +2348,37 @@
                   {
                     "name": "points",
                     "abbreviation": "PTS",
-                    "displayValue": "86"
+                    "displayValue": "89"
                   },
                   {
                     "name": "threePointPct",
                     "abbreviation": "3P%",
-                    "displayValue": "36.4"
+                    "displayValue": "38.2"
                   },
                   {
                     "name": "threePointFieldGoalsAttempted",
                     "abbreviation": "3PA",
-                    "displayValue": "33"
+                    "displayValue": "34"
                   },
                   {
                     "name": "threePointFieldGoalsMade",
                     "abbreviation": "3PM",
-                    "displayValue": "12"
+                    "displayValue": "13"
                   },
                   {
                     "name": "avgPoints",
                     "abbreviation": "PTS",
-                    "displayValue": "86.0"
+                    "displayValue": "89.0"
                   },
                   {
                     "name": "avgAssists",
                     "abbreviation": "AST",
-                    "displayValue": "15.0"
+                    "displayValue": "16.0"
                   },
                   {
                     "name": "threePointFieldGoalPct",
                     "abbreviation": "3P%",
-                    "displayValue": "36.4"
+                    "displayValue": "38.2"
                   }
                 ],
                 "leaders": [
@@ -2483,8 +2469,8 @@
                     "abbreviation": "Ast",
                     "leaders": [
                       {
-                        "displayValue": "5",
-                        "value": 5.0,
+                        "displayValue": "6",
+                        "value": 6.0,
                         "athlete": {
                           "id": "4433083",
                           "fullName": "Cam Spencer",
@@ -2681,7 +2667,7 @@
                   "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phx.png",
                   "logoDark": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/phx.png"
                 },
-                "score": "99",
+                "score": "101",
                 "linescores": [
                   {
                     "value": 22.0,
@@ -2699,8 +2685,8 @@
                     "period": 3
                   },
                   {
-                    "value": 17.0,
-                    "displayValue": "17",
+                    "value": 19.0,
+                    "displayValue": "19",
                     "period": 4
                   }
                 ],
@@ -2708,12 +2694,12 @@
                   {
                     "name": "rebounds",
                     "abbreviation": "REB",
-                    "displayValue": "41"
+                    "displayValue": "42"
                   },
                   {
                     "name": "avgRebounds",
                     "abbreviation": "REB",
-                    "displayValue": "41.0"
+                    "displayValue": "42.0"
                   },
                   {
                     "name": "assists",
@@ -2723,17 +2709,17 @@
                   {
                     "name": "fieldGoalsAttempted",
                     "abbreviation": "FGA",
-                    "displayValue": "84"
+                    "displayValue": "86"
                   },
                   {
                     "name": "fieldGoalsMade",
                     "abbreviation": "FGM",
-                    "displayValue": "38"
+                    "displayValue": "39"
                   },
                   {
                     "name": "fieldGoalPct",
                     "abbreviation": "FG%",
-                    "displayValue": "45.2"
+                    "displayValue": "45.3"
                   },
                   {
                     "name": "freeThrowPct",
@@ -2753,7 +2739,7 @@
                   {
                     "name": "points",
                     "abbreviation": "PTS",
-                    "displayValue": "99"
+                    "displayValue": "101"
                   },
                   {
                     "name": "threePointPct",
@@ -2773,7 +2759,7 @@
                   {
                     "name": "avgPoints",
                     "abbreviation": "PTS",
-                    "displayValue": "99.0"
+                    "displayValue": "101.0"
                   },
                   {
                     "name": "avgAssists",
@@ -2915,7 +2901,7 @@
                     "leaders": [
                       {
                         "displayValue": "33 PTS, 9 REB, 3 STL",
-                        "value": 56.400001525878906,
+                        "value": 55.599998474121094,
                         "athlete": {
                           "id": "3136193",
                           "fullName": "Devin Booker",
@@ -2971,50 +2957,26 @@
             "notes": [],
             "situation": {
               "lastPlay": {
-                "id": "401910151617",
+                "id": "401910151623",
                 "type": {
-                  "id": "144",
-                  "text": "Driving Floating Jump Shot"
+                  "id": "16",
+                  "text": "Full Timeout"
                 },
-                "text": "Devin Booker makes 7-foot driving floating jump shot",
-                "scoreValue": 2,
+                "text": "Grizzlies Full timeout",
+                "scoreValue": 0,
                 "team": {
-                  "id": "21"
+                  "id": "29"
                 },
                 "probability": {
                   "tiePercentage": 0.0,
                   "homeWinPercentage": 0.011,
                   "awayWinPercentage": 0.989
-                },
-                "athletesInvolved": [
-                  {
-                    "id": "3136193",
-                    "fullName": "Devin Booker",
-                    "displayName": "Devin Booker",
-                    "shortName": "D. Booker",
-                    "links": [
-                      {
-                        "rel": [
-                          "playercard",
-                          "desktop",
-                          "athlete"
-                        ],
-                        "href": "https://www.espn.com/nba/player/_/id/3136193/devin-booker"
-                      }
-                    ],
-                    "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/3136193.png",
-                    "jersey": "15",
-                    "position": "G",
-                    "team": {
-                      "id": "21"
-                    }
-                  }
-                ]
+                }
               }
             },
             "status": {
-              "clock": 224.0,
-              "displayClock": "3:44",
+              "clock": 199.0,
+              "displayClock": "3:19",
               "period": 4,
               "type": {
                 "id": "2",
@@ -3022,8 +2984,8 @@
                 "state": "in",
                 "completed": false,
                 "description": "In Progress",
-                "detail": "3:44 - 4th Quarter",
-                "shortDetail": "3:44 - 4th"
+                "detail": "3:19 - 4th Quarter",
+                "shortDetail": "3:19 - 4th"
               }
             },
             "broadcasts": [
@@ -3153,8 +3115,8 @@
           }
         ],
         "status": {
-          "clock": 224.0,
-          "displayClock": "3:44",
+          "clock": 199.0,
+          "displayClock": "3:19",
           "period": 4,
           "type": {
             "id": "2",
@@ -3162,8 +3124,8 @@
             "state": "in",
             "completed": false,
             "description": "In Progress",
-            "detail": "3:44 - 4th Quarter",
-            "shortDetail": "3:44 - 4th"
+            "detail": "3:19 - 4th Quarter",
+            "shortDetail": "3:19 - 4th"
           }
         }
       },
@@ -4069,7 +4031,7 @@
               {
                 "provider": {
                   "id": "100",
-                  "name": "Draft Kings",
+                  "name": "DraftKings",
                   "priority": 1,
                   "logos": [
                     {
@@ -4085,10 +4047,10 @@
                       ]
                     }
                   ],
-                  "displayName": "Draft Kings"
+                  "displayName": "DraftKings"
                 },
                 "details": "CLE -8.5",
-                "overUnder": 236.5,
+                "overUnder": 237.5,
                 "spread": -8.5,
                 "awayTeamOdds": {
                   "favorite": false,
@@ -4128,7 +4090,7 @@
                           "home",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35217282%3Foutcomes%3D0ML87739804_1",
                         "text": "Home Bet",
@@ -4160,7 +4122,7 @@
                           "away",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35217282%3Foutcomes%3D0ML87739804_3",
                         "text": "Away Bet",
@@ -4261,8 +4223,8 @@
                   "shortDisplayName": "Total",
                   "over": {
                     "close": {
-                      "line": "o236.5",
-                      "odds": "-115",
+                      "line": "o237.5",
+                      "odds": "-106",
                       "link": {
                         "language": "en-US",
                         "rel": [
@@ -4270,7 +4232,7 @@
                           "desktop",
                           "bets"
                         ],
-                        "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35217282%3Foutcomes%3D0OU87739804O23650_1",
+                        "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35217282%3Foutcomes%3D0OU87739804O23750_1",
                         "text": "Over Odds",
                         "shortText": "Over Odds",
                         "isExternal": true,
@@ -4283,7 +4245,7 @@
                             "gameId": 401910152,
                             "betSide": "over",
                             "betType": "straight",
-                            "betDetails": "Over:236.5"
+                            "betDetails": "Over:237.5"
                           }
                         }
                       }
@@ -4295,8 +4257,8 @@
                   },
                   "under": {
                     "close": {
-                      "line": "u236.5",
-                      "odds": "-105",
+                      "line": "u237.5",
+                      "odds": "-114",
                       "link": {
                         "language": "en-US",
                         "rel": [
@@ -4304,7 +4266,7 @@
                           "desktop",
                           "bets"
                         ],
-                        "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35217282%3Foutcomes%3D0OU87739804U23650_3",
+                        "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35217282%3Foutcomes%3D0OU87739804U23750_3",
                         "text": "Under Odds",
                         "shortText": "Under Odds",
                         "isExternal": true,
@@ -4317,7 +4279,7 @@
                             "gameId": 401910152,
                             "betSide": "under",
                             "betType": "straight",
-                            "betDetails": "Under:236.5"
+                            "betDetails": "Under:237.5"
                           }
                         }
                       }
@@ -5246,7 +5208,7 @@
               {
                 "provider": {
                   "id": "100",
-                  "name": "Draft Kings",
+                  "name": "DraftKings",
                   "priority": 1,
                   "logos": [
                     {
@@ -5304,7 +5266,7 @@
                           "home",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35217283%3Foutcomes%3D0ML87739805_1",
                         "text": "Home Bet",
@@ -5336,7 +5298,7 @@
                           "away",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35217283%3Foutcomes%3D0ML87739805_3",
                         "text": "Away Bet",
@@ -6455,7 +6417,7 @@
               {
                 "provider": {
                   "id": "100",
-                  "name": "Draft Kings",
+                  "name": "DraftKings",
                   "priority": 1,
                   "logos": [
                     {
@@ -6513,7 +6475,7 @@
                           "home",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35217284%3Foutcomes%3D0ML87739806_1",
                         "text": "Home Bet",
@@ -6545,7 +6507,7 @@
                           "away",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35217284%3Foutcomes%3D0ML87739806_3",
                         "text": "Away Bet",
@@ -7401,24 +7363,6 @@
                     "rankDisplayValue": "1st"
                   }
                 ],
-                "records": [
-                  {
-                    "name": "overall",
-                    "abbreviation": "Total",
-                    "type": "total",
-                    "summary": "23-6"
-                  },
-                  {
-                    "name": "Home",
-                    "type": "home",
-                    "summary": "11-4"
-                  },
-                  {
-                    "name": "Road",
-                    "type": "road",
-                    "summary": "12-2"
-                  }
-                ],
                 "leaders": [
                   {
                     "name": "pointsPerGame",
@@ -7580,6 +7524,24 @@
                       }
                     ]
                   }
+                ],
+                "records": [
+                  {
+                    "name": "overall",
+                    "abbreviation": "Total",
+                    "type": "total",
+                    "summary": "23-6"
+                  },
+                  {
+                    "name": "Home",
+                    "type": "home",
+                    "summary": "11-4"
+                  },
+                  {
+                    "name": "Road",
+                    "type": "road",
+                    "summary": "12-2"
+                  }
                 ]
               }
             ],
@@ -7621,8 +7583,8 @@
             },
             "tickets": [
               {
-                "summary": "Tickets as low as $25",
-                "numberAvailable": 344,
+                "summary": "Tickets as low as $29",
+                "numberAvailable": 317,
                 "links": [
                   {
                     "href": "https://www.vividseats.com/new-orleans-pelicans-tickets-smoothie-king-center-12-20-2026/production/7430930?wsUser=717"
@@ -7686,7 +7648,7 @@
               {
                 "provider": {
                   "id": "100",
-                  "name": "Draft Kings",
+                  "name": "DraftKings",
                   "priority": 1,
                   "logos": [
                     {
@@ -7744,7 +7706,7 @@
                           "home",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35217286%3Foutcomes%3D0ML87739814_1",
                         "text": "Home Bet",
@@ -7776,7 +7738,7 @@
                           "away",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35217286%3Foutcomes%3D0ML87739814_3",
                         "text": "Away Bet",
@@ -8863,7 +8825,7 @@
               {
                 "provider": {
                   "id": "100",
-                  "name": "Draft Kings",
+                  "name": "DraftKings",
                   "priority": 1,
                   "logos": [
                     {
@@ -8921,7 +8883,7 @@
                           "home",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35217287%3Foutcomes%3D0ML87739815_1",
                         "text": "Home Bet",
@@ -8953,7 +8915,7 @@
                           "away",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35217287%3Foutcomes%3D0ML87739815_3",
                         "text": "Away Bet",
@@ -10028,8 +9990,8 @@
             },
             "tickets": [
               {
-                "summary": "Tickets as low as $26",
-                "numberAvailable": 138,
+                "summary": "Tickets as low as $22",
+                "numberAvailable": 198,
                 "links": [
                   {
                     "href": "https://www.vividseats.com/milwaukee-bucks-tickets-fiserv-forum-12-20-2026/production/7431236?wsUser=717"
@@ -10078,7 +10040,7 @@
               {
                 "provider": {
                   "id": "100",
-                  "name": "Draft Kings",
+                  "name": "DraftKings",
                   "priority": 1,
                   "logos": [
                     {
@@ -10136,7 +10098,7 @@
                           "home",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35217288%3Foutcomes%3D0ML87739816_1",
                         "text": "Home Bet",
@@ -10168,7 +10130,7 @@
                           "away",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35217288%3Foutcomes%3D0ML87739816_3",
                         "text": "Away Bet",
@@ -11244,7 +11206,7 @@
             "tickets": [
               {
                 "summary": "Tickets as low as $18",
-                "numberAvailable": 561,
+                "numberAvailable": 553,
                 "links": [
                   {
                     "href": "https://www.vividseats.com/la-clippers-tickets-intuit-dome-12-20-2026/production/7432322?wsUser=717"
@@ -11293,7 +11255,7 @@
               {
                 "provider": {
                   "id": "100",
-                  "name": "Draft Kings",
+                  "name": "DraftKings",
                   "priority": 1,
                   "logos": [
                     {
@@ -11351,7 +11313,7 @@
                           "home",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35217290%3Foutcomes%3D0ML87739821_1",
                         "text": "Home Bet",
@@ -11383,7 +11345,7 @@
                           "away",
                           "desktop",
                           "bets",
-                          "draft-kings"
+                          "draftkings"
                         ],
                         "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35217290%3Foutcomes%3D0ML87739821_3",
                         "text": "Away Bet",
@@ -11625,7 +11587,7 @@
     ],
     "provider": {
       "id": "100",
-      "name": "Draft Kings",
+      "name": "DraftKings",
       "priority": 1,
       "logos": [
         {
@@ -11641,7 +11603,7 @@
           ]
         }
       ],
-      "displayName": "Draft Kings"
+      "displayName": "DraftKings"
     }
   },
   "slates": {
@@ -12253,7 +12215,7 @@
       ],
       "meta": {
         "spread": "CLE -8.5",
-        "total": "236.5",
+        "total": "237.5",
         "time": "6:00 PM"
       },
       "rosters": {
