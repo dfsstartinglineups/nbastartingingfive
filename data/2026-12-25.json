@@ -1,5 +1,5 @@
 {
-  "last_updated": "Dec 25, 05:01 PM ET",
+  "last_updated": "Dec 25, 05:03 PM ET",
   "player_news": [],
   "espn_schedule": {
     "leagues": [
@@ -1705,6 +1705,7 @@
                 "type": "team",
                 "order": 0,
                 "homeAway": "home",
+                "winner": true,
                 "team": {
                   "id": "2",
                   "uid": "s:40~l:46~t:2",
@@ -2074,14 +2075,14 @@
                 "records": [
                   {
                     "name": "overall",
-                    "abbreviation": "Total",
+                    "abbreviation": "Game",
                     "type": "total",
-                    "summary": "22-8"
+                    "summary": "23-8"
                   },
                   {
                     "name": "Home",
                     "type": "home",
-                    "summary": "12-2"
+                    "summary": "13-2"
                   },
                   {
                     "name": "Road",
@@ -2096,6 +2097,7 @@
                 "type": "team",
                 "order": 1,
                 "homeAway": "away",
+                "winner": false,
                 "team": {
                   "id": "14",
                   "uid": "s:40~l:46~t:14",
@@ -2465,9 +2467,9 @@
                 "records": [
                   {
                     "name": "overall",
-                    "abbreviation": "Total",
+                    "abbreviation": "Game",
                     "type": "total",
-                    "summary": "20-10"
+                    "summary": "20-11"
                   },
                   {
                     "name": "Home",
@@ -2477,43 +2479,24 @@
                   {
                     "name": "Road",
                     "type": "road",
-                    "summary": "7-6"
+                    "summary": "7-7"
                   }
                 ]
               }
             ],
             "notes": [],
-            "situation": {
-              "lastPlay": {
-                "id": "401909098655",
-                "type": {
-                  "id": "61",
-                  "text": "No Turnover"
-                },
-                "text": "turnover",
-                "scoreValue": 0,
-                "team": {
-                  "id": "2"
-                },
-                "probability": {
-                  "tiePercentage": 0.0,
-                  "homeWinPercentage": 0.999,
-                  "awayWinPercentage": 0.0010000000000000009
-                }
-              }
-            },
             "status": {
-              "clock": 7.4,
-              "displayClock": "7.4",
+              "clock": 0.0,
+              "displayClock": "0.0",
               "period": 4,
               "type": {
-                "id": "2",
-                "name": "STATUS_IN_PROGRESS",
-                "state": "in",
-                "completed": false,
-                "description": "In Progress",
-                "detail": "7.4 - 4th Quarter",
-                "shortDetail": "7.4 - 4th"
+                "id": "3",
+                "name": "STATUS_FINAL",
+                "state": "post",
+                "completed": true,
+                "description": "Final",
+                "detail": "Final",
+                "shortDetail": "Final"
               }
             },
             "broadcasts": [
@@ -2590,11 +2573,11 @@
           {
             "language": "en-US",
             "rel": [
-              "live",
+              "summary",
               "desktop",
               "event"
             ],
-            "href": "https://www.espn.com/nba/game?gameId=401909098",
+            "href": "https://www.espn.com/nba/game/_/gameId/401909098/heat-celtics",
             "text": "Gamecast",
             "shortText": "Gamecast",
             "isExternal": false,
@@ -2640,17 +2623,17 @@
           }
         ],
         "status": {
-          "clock": 7.4,
-          "displayClock": "7.4",
+          "clock": 0.0,
+          "displayClock": "0.0",
           "period": 4,
           "type": {
-            "id": "2",
-            "name": "STATUS_IN_PROGRESS",
-            "state": "in",
-            "completed": false,
-            "description": "In Progress",
-            "detail": "7.4 - 4th Quarter",
-            "shortDetail": "7.4 - 4th"
+            "id": "3",
+            "name": "STATUS_FINAL",
+            "state": "post",
+            "completed": true,
+            "description": "Final",
+            "detail": "Final",
+            "shortDetail": "Final"
           }
         }
       },
