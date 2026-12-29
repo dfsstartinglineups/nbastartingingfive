@@ -15,15 +15,15 @@ from bs4 import BeautifulSoup
 # 1. PATHS & CONFIGURATION
 # ==========================================================
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-V2_ROOT = os.path.dirname(SCRIPT_DIR)
-DATA_DIR = os.path.join(V2_ROOT, "data")
-TEAMS_DIR = os.path.join(V2_ROOT, "teams")
-PLAYERS_DIR = os.path.join(V2_ROOT, "players")
+ROOT_DIR = os.path.dirname(SCRIPT_DIR)
+DATA_DIR = os.path.join(ROOT_DIR, "data")
+TEAMS_DIR = os.path.join(ROOT_DIR, "teams")
+PLAYERS_DIR = os.path.join(ROOT_DIR, "players")
 
 MASTER_PLAYERS_PATH = os.path.join(DATA_DIR, "player_master_data.json")
 BOT_PLAYERS_PATH = os.path.join(DATA_DIR, "players.json")
 STATE_PATH = os.path.join(DATA_DIR, "build_state.json")
-SITEMAP_PATH = os.path.join(V2_ROOT, "sitemap.xml")
+SITEMAP_PATH = os.path.join(ROOT_DIR, "sitemap.xml")
 
 DOMAIN = "https://nbastartingfive.com"
 FIREBASE_DB_URL = "https://nbastartingfive-8b420-default-rtdb.firebaseio.com/"
@@ -206,7 +206,6 @@ def get_nba_slate_datetime():
     return now
 
 def get_current_nba_season_year(dt):
-    # NBA season 2026-27 is labeled "2027" in ESPN's API
     return dt.year + 1 if dt.month >= 10 else dt.year
 
 # ==========================================================
@@ -472,7 +471,7 @@ def aggregate_3yr_h2h(h2h_history, season_years):
     return agg
 
 def fetch_single_player_deep(session, pid, base_info, existing_player, season_year):
-    time.sleep(0.06)  # Gentle pacing to stay well under ESPN rate limits
+    time.sleep(0.06)
     cur_season = existing_player.get("season") or {}
     last_season = existing_player.get("last_season") or {}
     home_split = existing_player.get("home_split") or {}
@@ -501,7 +500,6 @@ def fetch_single_player_deep(session, pid, base_info, existing_player, season_ye
     years_to_keep = [season_year, season_year - 1, season_year - 2]
     for yr in years_to_keep:
         yr_str = str(yr)
-        # Always refresh current season; only fetch prior seasons if not already cached
         if yr != season_year and yr_str in h2h_history:
             continue
         try:
@@ -518,11 +516,10 @@ def fetch_single_player_deep(session, pid, base_info, existing_player, season_ye
                         away_split = a_sp
                 h2h_history[yr_str] = opp_sp
             elif yr != season_year:
-                h2h_history[yr_str] = {}  # Cache empty so we don't retry rookies daily
+                h2h_history[yr_str] = {}
         except Exception:
             pass
 
-    # Prune seasons older than 3 years
     h2h_history = {str(y): h2h_history.get(str(y), {}) for y in years_to_keep}
     h2h_3yr = aggregate_3yr_h2h(h2h_history, years_to_keep)
 
@@ -874,7 +871,7 @@ def render_page_shell(title, description, canonical_url, body_html, schema_dict=
 </html>"""
 
 # ==========================================================
-# 8. COURT GRAPHIC RENDERERS (MINI & FULL)
+# 8. PLAYER MATCHER & COURT GRAPHIC RENDERERS (MINI & FULL)
 # ==========================================================
 def build_player_lookup(master_data):
     lookup = {}
@@ -882,7 +879,30 @@ def build_player_lookup(master_data):
         lookup[normalize_player_name(p.get("name", ""))] = p
     return lookup
 
-def render_mini_court_html(team_abbr, players, is_official, player_lookup):
+def find_player_match(raw_name, team_abbr, player_lookup, master_data):
+    norm = normalize_player_name(raw_name)
+    if not norm:
+        return None
+
+    # Pass 1: Exact normalized name match
+    if norm in player_lookup:
+        return player_lookup[norm]
+
+    # Pass 2: Same team + same last name + same first initial (catches Nic/Nicolas, Lu/Luguentz, Cam/Cameron, etc.)
+    parts = norm.split()
+    if len(parts) >= 2:
+        first_init = parts[0][0]
+        last_name = parts[-1]
+        for p in master_data.values():
+            if team_abbr and p.get("team_abbr") != team_abbr:
+                continue
+            p_parts = normalize_player_name(p.get("name", "")).split()
+            if len(p_parts) >= 2 and p_parts[-1] == last_name and p_parts[0][0] == first_init:
+                return p
+
+    return None
+
+def render_mini_court_html(team_abbr, players, is_official, player_lookup, master_data):
     t_info = NBA_TEAMS.get(team_abbr, {"primary": "#17408B", "secondary": "#C9082A"})
     primary = t_info["secondary"] if t_info["primary"].lower() == "#ffffff" else t_info["primary"]
     secondary = t_info["secondary"]
@@ -895,7 +915,7 @@ def render_mini_court_html(team_abbr, players, is_official, player_lookup):
         x, y = MINI_COURT_COORDS[idx]
         full_name = p.get("name", "TBD")
         pos = p.get("pos") or POSITIONS[idx]
-        matched = player_lookup.get(normalize_player_name(full_name))
+        matched = find_player_match(full_name, team_abbr, player_lookup, master_data)
 
         short_lbl = "TBD" if full_name == "Waiting for Lineup" else full_name
         photo_url = matched.get("photo", FALLBACK_SVG) if matched else FALLBACK_SVG
@@ -926,7 +946,7 @@ def render_mini_court_html(team_abbr, players, is_official, player_lookup):
         f'</div>'
     )
 
-def render_full_court_card_html(team_abbr, players, is_official, matchup_text, player_lookup):
+def render_full_court_card_html(team_abbr, players, is_official, matchup_text, player_lookup, master_data):
     t_info = NBA_TEAMS.get(team_abbr, {"name": team_abbr, "primary": "#17408B", "secondary": "#C9082A"})
     primary = t_info["secondary"] if t_info["primary"].lower() == "#ffffff" else t_info["primary"]
     secondary = t_info["secondary"]
@@ -940,7 +960,7 @@ def render_full_court_card_html(team_abbr, players, is_official, matchup_text, p
         x, y = FULL_COURT_COORDS[idx]
         full_name = p.get("name", "TBD")
         pos = p.get("pos") or POSITIONS[idx]
-        matched = player_lookup.get(normalize_player_name(full_name))
+        matched = find_player_match(full_name, team_abbr, player_lookup, master_data)
 
         display_name = full_name if len(full_name) <= 18 else full_name[:16] + "..."
         photo_url = matched.get("photo", FALLBACK_SVG) if matched else FALLBACK_SVG
@@ -991,7 +1011,7 @@ def render_full_court_card_html(team_abbr, players, is_official, matchup_text, p
 # ==========================================================
 # 9. STATIC HTML GENERATORS (HOME, TEAMS, LIVE, PLAYERS)
 # ==========================================================
-def generate_home_page(daily_data, player_lookup):
+def generate_home_page(daily_data, player_lookup, master_data):
     games = daily_data.get("games") or []
     news = (daily_data.get("player_news") or [])[:15]
 
@@ -1031,8 +1051,8 @@ def generate_home_page(daily_data, player_lookup):
                     </div>
                 </div>
                 <div class="row g-0">
-                    <div class="col-6 border-end">{render_mini_court_html(away_abbr, away_r.get('players', []), away_r.get('is_official', False), player_lookup)}</div>
-                    <div class="col-6">{render_mini_court_html(home_abbr, home_r.get('players', []), home_r.get('is_official', False), player_lookup)}</div>
+                    <div class="col-6 border-end">{render_mini_court_html(away_abbr, away_r.get('players', []), away_r.get('is_official', False), player_lookup, master_data)}</div>
+                    <div class="col-6">{render_mini_court_html(home_abbr, home_r.get('players', []), home_r.get('is_official', False), player_lookup, master_data)}</div>
                 </div>
                 <div class="p-2 bg-light border-top d-flex justify-content-between">
                     <a href="/teams/{away_info['slug']}/live/" class="btn btn-sm btn-outline-success fw-bold" style="font-size:0.7rem;">🟢 {away_abbr} Live</a>
@@ -1070,7 +1090,7 @@ def generate_home_page(daily_data, player_lookup):
         body_html=body,
         schema_dict=schema,
     )
-    write_if_changed(os.path.join(V2_ROOT, "index.html"), html)
+    write_if_changed(os.path.join(ROOT_DIR, "index.html"), html)
 
 def generate_team_pages(daily_data, master_data, player_lookup):
     team_game_map = {}
@@ -1127,7 +1147,7 @@ def generate_team_pages(daily_data, master_data, player_lookup):
             card_matchup = f"{'VS' if is_home else '@'} {opp_short}  |  {today_str}"
             matchup_note = f"{'vs' if is_home else '@'} {opp_full} • {game.get('meta', {}).get('time', 'TBD')} • {game.get('venue', '')}"
             lineup_block = render_full_court_card_html(
-                abbr, r_node.get("players", []), r_node.get("is_official", False), card_matchup, player_lookup
+                abbr, r_node.get("players", []), r_node.get("is_official", False), card_matchup, player_lookup, master_data
             )
             schema = {
                 "@context": "https://schema.org",
@@ -1259,25 +1279,33 @@ def format_stat_tr(label, s):
         f'</tr>'
     )
 
-def generate_player_pages(daily_data, master_data):
+def generate_player_pages(daily_data, master_data, player_lookup):
     team_game_map = {}
-    starter_status = {}
+    starter_status_by_id = {}
+    starter_status_by_name = {}
+
     for g in daily_data.get("games") or []:
         for abbr in g.get("teams") or []:
             team_game_map[abbr] = g
         for abbr, r_node in (g.get("rosters") or {}).items():
             for p in r_node.get("players") or []:
-                starter_status[normalize_player_name(p.get("name", ""))] = {
-                    "verified": p.get("verified") is True,
-                    "game": g,
-                    "team": abbr,
-                }
+                info = {"verified": p.get("verified") is True, "game": g, "team": abbr}
+                matched = find_player_match(p.get("name", ""), abbr, player_lookup, master_data)
+                if matched:
+                    starter_status_by_id[matched["id"]] = info
+                starter_status_by_name[normalize_player_name(p.get("name", ""))] = info
 
-    news_map = {}
+    news_by_id = {}
+    news_by_name = {}
     for n in daily_data.get("player_news") or []:
-        k = normalize_player_name(n.get("player_name", ""))
-        if k and k not in news_map:
-            news_map[k] = n
+        raw_p = n.get("player_name", "")
+        tm = n.get("team", "")
+        matched = find_player_match(raw_p, tm, player_lookup, master_data)
+        if matched and matched["id"] not in news_by_id:
+            news_by_id[matched["id"]] = n
+        k = normalize_player_name(raw_p)
+        if k and k not in news_by_name:
+            news_by_name[k] = n
 
     today_str = daily_data.get("date", "")
     urls = []
@@ -1294,12 +1322,11 @@ def generate_player_pages(daily_data, master_data):
         team_slug = p.get("team_slug", team_info["slug"])
 
         game = team_game_map.get(team_abbr)
-        st = starter_status.get(norm_name)
-        inj = news_map.get(norm_name) or {}
+        st = starter_status_by_id.get(pid) or starter_status_by_name.get(norm_name)
+        inj = news_by_id.get(pid) or news_by_name.get(norm_name) or {}
         inj_badge = (inj.get("status_badge") or "").upper()
         inj_desc = inj.get("description") or ""
 
-        # Determine matchup context
         opp_abbr, opp_name, is_home, local_game_id = "", "", False, ""
         if game:
             local_game_id = game.get("id", "")
@@ -1310,7 +1337,7 @@ def generate_player_pages(daily_data, master_data):
         else:
             matchup_phrase = ""
 
-        # Build Dynamic Blurb & Badge
+        # Dynamic Blurb & Badge
         if inj_badge == "OUT":
             badge = '<span class="badge bg-danger">❌ OUT</span>'
             blurb = f"<strong>{name}</strong> has been ruled <strong>OUT</strong> for today's game{(' ' + matchup_phrase) if matchup_phrase else ''}{(' (' + inj_desc + ')') if inj_desc else ''}."
@@ -1336,7 +1363,6 @@ def generate_player_pages(daily_data, master_data):
             badge = '<span class="badge bg-secondary">OFF-SLATE</span>'
             blurb = f"The {team_name} do not have a game scheduled for {today_str}. Review {name}'s season averages and recent form below."
 
-        # Build Stats Comparison Rows
         cur_s = p.get("season") or {}
         last_s = p.get("last_season") or {}
         home_s = p.get("home_split") or {}
@@ -1354,7 +1380,6 @@ def generate_player_pages(daily_data, master_data):
             split_rows.append(format_stat_tr("Home Splits", home_s))
             split_rows.append(format_stat_tr("Away Splits", away_s))
 
-        # Build Last 10 Games Table
         last10 = p.get("last10") or []
         l10_rows = "".join([
             f'<tr>'
@@ -1512,7 +1537,7 @@ def main():
     today_str = slate_dt.strftime("%Y-%m-%d")
     espn_date_str = slate_dt.strftime("%Y%m%d")
 
-    print(f"🏀 Building NBA Starting Five V2 for {today_str}...")
+    print(f"🏀 Building NBA Starting Five for {today_str}...")
 
     state_data = load_json_safe(STATE_PATH, {})
     existing_daily = load_json_safe(os.path.join(DATA_DIR, f"{today_str}.json"), {})
@@ -1539,12 +1564,12 @@ def main():
     daily_data = build_daily_slate(today_str, espn_data, existing_daily, bbm_starters, bbm_news)
     player_lookup = build_player_lookup(master_data)
 
-    generate_home_page(daily_data, player_lookup)
+    generate_home_page(daily_data, player_lookup, master_data)
     team_urls = generate_team_pages(daily_data, master_data, player_lookup)
-    player_urls = generate_player_pages(daily_data, master_data)
+    player_urls = generate_player_pages(daily_data, master_data, player_lookup)
 
     generate_sitemap([f"{DOMAIN}/"] + team_urls + player_urls)
-    print(f"✅ V2 Build Complete! ({len(team_urls)} team URLs, {len(player_urls)} player URLs)")
+    print(f"✅ Build Complete! ({len(team_urls)} team URLs, {len(player_urls)} player URLs)")
 
 if __name__ == "__main__":
     main()
