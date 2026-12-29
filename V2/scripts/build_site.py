@@ -379,7 +379,7 @@ def sync_master_players():
             pos = (ath.get("position") or {}).get("abbreviation", "G")
             jersey = str(ath.get("jersey", ""))
             headshot = (ath.get("headshot") or {}).get("href") or f"https://a.espncdn.com/i/headshots/nba/players/full/{pid}.png"
-            p_slug = slugify(full_name)
+            p_slug = f"{slugify(full_name)}-{pid}"
 
             # Pull season averages from ESPN overview/statistics
             season_stats = master_data.get(pid, {}).get("season", {})
@@ -880,7 +880,7 @@ def generate_player_pages(daily_data, master_data):
 
     urls = []
     for pid, p in master_data.items():
-        slug = p.get("slug") or slugify(p.get("name", "player"))
+        slug = p.get("slug") or f"{slugify(p.get('name', 'player'))}-{pid}"
         name = p.get("name", "Unknown")
         team_abbr = p.get("team_abbr", "")
         team_name = p.get("team_name", "NBA")
