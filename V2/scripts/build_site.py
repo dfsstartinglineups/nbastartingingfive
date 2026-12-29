@@ -1,0 +1,989 @@
+import os
+import json
+import re
+import time
+import unicodedata
+import zoneinfo
+import requests
+import xml.etree.ElementTree as ET
+from xml.dom import minidom
+from datetime import datetime, timedelta, timezone
+from bs4 import BeautifulSoup
+
+# ==========================================================
+# 1. PATHS & CONFIGURATION
+# ==========================================================
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+V2_ROOT = os.path.dirname(SCRIPT_DIR)
+DATA_DIR = os.path.join(V2_ROOT, "data")
+TEAMS_DIR = os.path.join(V2_ROOT, "teams")
+PLAYERS_DIR = os.path.join(V2_ROOT, "players")
+
+MASTER_PLAYERS_PATH = os.path.join(DATA_DIR, "player_master_data.json")
+BOT_PLAYERS_PATH = os.path.join(DATA_DIR, "players.json")
+STATE_PATH = os.path.join(DATA_DIR, "build_state.json")
+SITEMAP_PATH = os.path.join(V2_ROOT, "sitemap.xml")
+
+DOMAIN = "https://nbastartingfive.com"
+FIREBASE_DB_URL = "https://nbastartingfive-8b420-default-rtdb.firebaseio.com/"
+GA_ID = "G-F4SLE2MPN2"
+
+BBM_LINEUPS_URL = "https://basketballmonster.com/nbalineups.aspx"
+BBM_NEWS_URL = "https://basketballmonster.com/playernews.aspx"
+
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+}
+
+os.makedirs(DATA_DIR, exist_ok=True)
+os.makedirs(TEAMS_DIR, exist_ok=True)
+os.makedirs(PLAYERS_DIR, exist_ok=True)
+
+NBA_TEAMS = {
+    "ATL": {"name": "Hawks", "full_name": "Atlanta Hawks", "slug": "atlanta-hawks", "espn_id": "1", "primary": "#e03a3e", "secondary": "#c1d32f"},
+    "BOS": {"name": "Celtics", "full_name": "Boston Celtics", "slug": "boston-celtics", "espn_id": "2", "primary": "#007A33", "secondary": "#ba9653"},
+    "BKN": {"name": "Nets", "full_name": "Brooklyn Nets", "slug": "brooklyn-nets", "espn_id": "17", "primary": "#000000", "secondary": "#707271"},
+    "CHA": {"name": "Hornets", "full_name": "Charlotte Hornets", "slug": "charlotte-hornets", "espn_id": "30", "primary": "#1d1160", "secondary": "#00788c"},
+    "CHI": {"name": "Bulls", "full_name": "Chicago Bulls", "slug": "chicago-bulls", "espn_id": "4", "primary": "#ce1141", "secondary": "#000000"},
+    "CLE": {"name": "Cavaliers", "full_name": "Cleveland Cavaliers", "slug": "cleveland-cavaliers", "espn_id": "5", "primary": "#860038", "secondary": "#041e42"},
+    "DAL": {"name": "Mavericks", "full_name": "Dallas Mavericks", "slug": "dallas-mavericks", "espn_id": "6", "primary": "#00538c", "secondary": "#002b5e"},
+    "DEN": {"name": "Nuggets", "full_name": "Denver Nuggets", "slug": "denver-nuggets", "espn_id": "7", "primary": "#0e2240", "secondary": "#fec524"},
+    "DET": {"name": "Pistons", "full_name": "Detroit Pistons", "slug": "detroit-pistons", "espn_id": "8", "primary": "#c8102e", "secondary": "#1d42ba"},
+    "GSW": {"name": "Warriors", "full_name": "Golden State Warriors", "slug": "golden-state-warriors", "espn_id": "9", "primary": "#1d428a", "secondary": "#ffc72c"},
+    "HOU": {"name": "Rockets", "full_name": "Houston Rockets", "slug": "houston-rockets", "espn_id": "10", "primary": "#ce1141", "secondary": "#000000"},
+    "IND": {"name": "Pacers", "full_name": "Indiana Pacers", "slug": "indiana-pacers", "espn_id": "11", "primary": "#002d62", "secondary": "#fdbb30"},
+    "LAC": {"name": "Clippers", "full_name": "LA Clippers", "slug": "la-clippers", "espn_id": "12", "primary": "#c8102e", "secondary": "#1d428a"},
+    "LAL": {"name": "Lakers", "full_name": "Los Angeles Lakers", "slug": "los-angeles-lakers", "espn_id": "13", "primary": "#552583", "secondary": "#fdb927"},
+    "MEM": {"name": "Grizzlies", "full_name": "Memphis Grizzlies", "slug": "memphis-grizzlies", "espn_id": "29", "primary": "#5d76a9", "secondary": "#12173f"},
+    "MIA": {"name": "Heat", "full_name": "Miami Heat", "slug": "miami-heat", "espn_id": "14", "primary": "#98002e", "secondary": "#f9a01b"},
+    "MIL": {"name": "Bucks", "full_name": "Milwaukee Bucks", "slug": "milwaukee-bucks", "espn_id": "15", "primary": "#00471b", "secondary": "#eee1c6"},
+    "MIN": {"name": "Timberwolves", "full_name": "Minnesota Timberwolves", "slug": "minnesota-timberwolves", "espn_id": "16", "primary": "#0c2340", "secondary": "#236192"},
+    "NOP": {"name": "Pelicans", "full_name": "New Orleans Pelicans", "slug": "new-orleans-pelicans", "espn_id": "3", "primary": "#0c2340", "secondary": "#c8102e"},
+    "NYK": {"name": "Knicks", "full_name": "New York Knicks", "slug": "new-york-knicks", "espn_id": "18", "primary": "#006bb6", "secondary": "#f58426"},
+    "OKC": {"name": "Thunder", "full_name": "Oklahoma City Thunder", "slug": "oklahoma-city-thunder", "espn_id": "25", "primary": "#007ac1", "secondary": "#ef3b24"},
+    "ORL": {"name": "Magic", "full_name": "Orlando Magic", "slug": "orlando-magic", "espn_id": "19", "primary": "#0077c0", "secondary": "#c4ced4"},
+    "PHI": {"name": "76ers", "full_name": "Philadelphia 76ers", "slug": "philadelphia-76ers", "espn_id": "20", "primary": "#006bb6", "secondary": "#ed174c"},
+    "PHX": {"name": "Suns", "full_name": "Phoenix Suns", "slug": "phoenix-suns", "espn_id": "21", "primary": "#1d1160", "secondary": "#e56020"},
+    "POR": {"name": "Trail Blazers", "full_name": "Portland Trail Blazers", "slug": "portland-trail-blazers", "espn_id": "22", "primary": "#e03a3e", "secondary": "#000000"},
+    "SAC": {"name": "Kings", "full_name": "Sacramento Kings", "slug": "sacramento-kings", "espn_id": "23", "primary": "#5a2d81", "secondary": "#63727a"},
+    "SAS": {"name": "Spurs", "full_name": "San Antonio Spurs", "slug": "san-antonio-spurs", "espn_id": "24", "primary": "#000000", "secondary": "#c4ced4"},
+    "TOR": {"name": "Raptors", "full_name": "Toronto Raptors", "slug": "toronto-raptors", "espn_id": "28", "primary": "#ce1141", "secondary": "#000000"},
+    "UTA": {"name": "Jazz", "full_name": "Utah Jazz", "slug": "utah-jazz", "espn_id": "26", "primary": "#002b5c", "secondary": "#00471b"},
+    "WAS": {"name": "Wizards", "full_name": "Washington Wizards", "slug": "washington-wizards", "espn_id": "27", "primary": "#002b5c", "secondary": "#e31837"},
+}
+
+TEAM_MAP = {
+    "GS": "GSW", "GOLDEN STATE": "GSW", "GSW": "GSW",
+    "NO": "NOP", "NEW ORLEANS": "NOP", "NOP": "NOP", "NOH": "NOP", "NOR": "NOP",
+    "NY": "NYK", "NEW YORK": "NYK", "NYK": "NYK",
+    "SA": "SAS", "SAN ANTONIO": "SAS", "SAS": "SAS",
+    "PHO": "PHX", "PHOENIX": "PHX", "PHX": "PHX",
+    "UT": "UTA", "UTAH": "UTA", "UTA": "UTA",
+    "WSH": "WAS", "WASHINGTON": "WAS", "WAS": "WAS",
+    "BKO": "BKN", "BROOKLYN": "BKN", "BKN": "BKN",
+    "CHO": "CHA", "CHA": "CHA", "CHARLOTTE": "CHA",
+}
+
+POSITIONS = ["PG", "SG", "SF", "PF", "C"]
+
+# ==========================================================
+# 2. UTILITIES
+# ==========================================================
+def normalize_team(team_name):
+    if not team_name:
+        return ""
+    clean = re.sub(r"[\r\n\t\d\xa0]", "", str(team_name)).strip().upper()
+    return TEAM_MAP.get(clean, clean)
+
+def slugify(text):
+    if not text:
+        return "unknown"
+    text = unicodedata.normalize("NFKD", str(text).lower()).encode("ascii", "ignore").decode("utf-8")
+    text = re.sub(r"[^\w\s-]", "", text)
+    return re.sub(r"[\s-]+", "-", text).strip("-")
+
+def normalize_player_name(name):
+    if not name:
+        return ""
+    name = unicodedata.normalize("NFKD", str(name).lower()).encode("ascii", "ignore").decode("utf-8")
+    name = re.sub(r"[.,']", "", name).replace("-", " ")
+    name = re.sub(r"\s+(jr|sr|ii|iii|iv)$", "", name).strip()
+    return re.sub(r"\s+", " ", name)
+
+def load_json_safe(path, default=None):
+    if default is None:
+        default = {}
+    if os.path.exists(path):
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            pass
+    return default
+
+def save_json(path, data):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2)
+
+def write_if_changed(file_path, new_content):
+    os.makedirs(os.path.dirname(file_path), exist_ok=True)
+    if os.path.exists(file_path):
+        try:
+            with open(file_path, "r", encoding="utf-8") as f:
+                if f.read() == new_content:
+                    return False
+        except Exception:
+            pass
+    with open(file_path, "w", encoding="utf-8") as f:
+        f.write(new_content)
+    return True
+
+def get_nba_slate_datetime():
+    ny_tz = zoneinfo.ZoneInfo("America/New_York")
+    now = datetime.now(ny_tz)
+    # Rollover at 4:00 AM ET so late West Coast games stay on the active slate
+    if now.hour < 4:
+        now = now - timedelta(days=1)
+    return now
+
+# ==========================================================
+# 3. ESPN SCOREBOARD & SMART GATES
+# ==========================================================
+def fetch_espn_scoreboard(espn_date_str):
+    url = f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates={espn_date_str}"
+    try:
+        res = requests.get(url, headers=HEADERS, timeout=12)
+        if res.status_code == 200:
+            return res.json()
+    except Exception as e:
+        print(f"⚠️ ESPN Scoreboard Error ({espn_date_str}): {e}")
+    return {"events": []}
+
+def should_scrape_bbm(espn_events, existing_daily_data, now_est):
+    """
+    Only hit Basketball Monster if:
+    1. Any game today is missing projected/confirmed starters (< 5 players for either team), OR
+    2. At least one game's tip-off is <= 60 minutes away (or currently in-progress) AND not yet verified for both teams.
+    """
+    if not espn_events:
+        return False, "No NBA games scheduled today."
+
+    existing_games = {g.get("id"): g for g in (existing_daily_data or {}).get("games", []) if g.get("id")}
+    slate_date = get_nba_slate_datetime().strftime("%Y-%m-%d")
+
+    missing_projections = False
+    within_window_unverified = False
+
+    for ev in espn_events:
+        comp = (ev.get("competitions") or [{}])[0]
+        competitors = comp.get("competitors") or []
+        home_c = next((c for c in competitors if c.get("homeAway") == "home"), {})
+        away_c = next((c for c in competitors if c.get("homeAway") == "away"), {})
+
+        away_abbr = normalize_team((away_c.get("team") or {}).get("abbreviation", ""))
+        home_abbr = normalize_team((home_c.get("team") or {}).get("abbreviation", ""))
+        game_id = f"{away_abbr}-{home_abbr}-{slate_date}"
+        state = ((ev.get("status") or {}).get("type") or {}).get("state", "pre")
+
+        # Check cached rosters for this game
+        cached_game = existing_games.get(game_id) or {}
+        cached_rosters = cached_game.get("rosters") or {}
+        away_players = (cached_rosters.get(away_abbr) or {}).get("players") or []
+        home_players = (cached_rosters.get(home_abbr) or {}).get("players") or []
+
+        has_away_proj = len(away_players) >= 5 and away_players[0].get("name") != "Waiting for Lineup"
+        has_home_proj = len(home_players) >= 5 and home_players[0].get("name") != "Waiting for Lineup"
+
+        if not (has_away_proj and has_home_proj):
+            missing_projections = True
+
+        both_verified = (
+            has_away_proj and all(p.get("verified") is True for p in away_players[:5])
+            and has_home_proj and all(p.get("verified") is True for p in home_players[:5])
+        )
+
+        if state == "post" or both_verified:
+            continue
+
+        # Check tip-off window (within 60 minutes)
+        try:
+            tip_utc = datetime.fromisoformat(ev["date"].replace("Z", "+00:00"))
+            tip_est = tip_utc.astimezone(zoneinfo.ZoneInfo("America/New_York"))
+            mins_to_tip = (tip_est - now_est).total_seconds() / 60.0
+            if mins_to_tip <= 60:
+                within_window_unverified = True
+        except Exception:
+            within_window_unverified = True
+
+    if missing_projections:
+        return True, "Missing projected lineups for today's slate."
+    if within_window_unverified:
+        return True, "At least one unverified game is within 60 minutes of tip-off."
+
+    return False, "All projected lineups are filled and all unstarted games are > 60 mins away."
+
+def should_update_season_stats(espn_events, state_data, today_str):
+    """
+    Runs once per day AFTER all games are finished (state == 'post'),
+    or immediately if player_master_data.json does not exist yet.
+    """
+    if not os.path.exists(MASTER_PLAYERS_PATH):
+        return True, "Initial build: player_master_data.json does not exist yet."
+
+    if state_data.get("last_stats_date") == today_str:
+        return False, f"Season stats already updated for {today_str}."
+
+    if not espn_events:
+        return True, "No games today — safe to run daily season stats sync."
+
+    all_final = all(((ev.get("status") or {}).get("type") or {}).get("state") == "post" for ev in espn_events)
+    if all_final:
+        return True, "All games are final — running once-daily season stats sync."
+
+    return False, "Games are still pending or in progress; waiting until all games finish."
+
+# ==========================================================
+# 4. BASKETBALL MONSTER SCRAPERS (STARTERS + NEWS)
+# ==========================================================
+def scrape_bbm_starters():
+    print(f"📡 Scraping Basketball Monster lineups: {BBM_LINEUPS_URL}")
+    try:
+        res = requests.get(BBM_LINEUPS_URL, headers=HEADERS, timeout=15)
+        soup = BeautifulSoup(res.text, "html.parser")
+        rows = soup.find_all("tr")
+    except Exception as e:
+        print(f"⚠️ BBM Lineups Error: {e}")
+        return {}
+
+    starters_map = {}
+    for row in rows:
+        cells = row.find_all(["td", "th"])
+        cols_text = [c.get_text(strip=True) for c in cells]
+        if not cols_text:
+            continue
+
+        is_header = False
+        raw_away, raw_home = "", ""
+        if len(cols_text) >= 3:
+            if "@" in cols_text[2]:
+                raw_away, raw_home = cols_text[1], cols_text[2]
+                is_header = True
+            elif "@" in cols_text[1]:
+                raw_away, raw_home = cols_text[0], cols_text[1]
+                is_header = True
+
+        if is_header:
+            t_away = normalize_team(raw_away.replace("@", ""))
+            t_home = normalize_team(raw_home.replace("@", ""))
+            if t_away not in starters_map:
+                starters_map[t_away] = []
+            if t_home not in starters_map:
+                starters_map[t_home] = []
+            continue
+
+        if len(cols_text) >= 3 and cols_text[0] in POSITIONS and starters_map:
+            active_teams = list(starters_map.keys())[-2:]
+            if len(active_teams) < 2:
+                continue
+            tm_away, tm_home = active_teams[0], active_teams[1]
+
+            def extract_player(cell, pos_label):
+                link = cell.find("a", href=True)
+                if link and "playerinfo.aspx" in link["href"]:
+                    name = link.get_text(strip=True)
+                    is_verified = "verified" in (cell.get("class") or [])
+                    return {"pos": pos_label, "name": name, "verified": is_verified}
+                return None
+
+            if len(starters_map[tm_away]) < 5:
+                p_info = extract_player(cells[1], cols_text[0])
+                if p_info:
+                    starters_map[tm_away].append(p_info)
+            if len(starters_map[tm_home]) < 5:
+                p_info = extract_player(cells[2], cols_text[0])
+                if p_info:
+                    starters_map[tm_home].append(p_info)
+
+    print(f"✅ Scraped starters for {len(starters_map)} teams from BBM.")
+    return starters_map
+
+def scrape_bbm_player_news():
+    print(f"📡 Scraping Basketball Monster player news: {BBM_NEWS_URL}")
+    try:
+        res = requests.get(BBM_NEWS_URL, headers=HEADERS, timeout=15)
+        if res.status_code != 200:
+            return []
+        soup = BeautifulSoup(res.text, "html.parser")
+    except Exception as e:
+        print(f"⚠️ BBM News Error: {e}")
+        return []
+
+    extracted = []
+    for item in soup.find_all("div", class_="q-su-item"):
+        news_data = {}
+        title_span = item.find("span", class_="q-title")
+        if title_span and title_span.a:
+            news_data["player_name"] = title_span.a.text.strip()
+        else:
+            continue
+
+        info_spans = item.find_all("span", class_="q-player-info")
+        if len(info_spans) >= 2:
+            news_data["team"] = normalize_team(info_spans[0].text.strip())
+            news_data["position"] = info_spans[1].text.strip()
+
+        status_sq = item.find("span", class_="status-square")
+        badge_val = status_sq.get_text(strip=True).upper() if status_sq else ""
+        news_data["status_badge"] = badge_val
+
+        status_div = item.find("div", class_="status-update-player-status")
+        if status_div:
+            raw_text = status_div.get_text(separator=" ", strip=True)
+            clean_desc = raw_text.replace(badge_val, "").strip()
+            clean_desc = re.sub(r"(high|medium|low|monster)\s+level", "", clean_desc, flags=re.IGNORECASE).strip()
+            news_data["description"] = clean_desc.lstrip("- ").strip()
+
+        time_div = item.find("div", class_="q-date")
+        news_data["time_elapsed"] = time_div.text.strip() if time_div else "0m"
+        news_data["local_timestamp"] = time.time()
+        extracted.append(news_data)
+
+    return extracted
+
+# ==========================================================
+# 5. ONCE-DAILY ESPN MASTER PLAYER & SEASON STATS SYNC
+# ==========================================================
+def sync_master_players():
+    print("🔄 Running once-daily ESPN roster & season stats sync...")
+    master_data = load_json_safe(MASTER_PLAYERS_PATH, {})
+    bot_players = load_json_safe(BOT_PLAYERS_PATH, {})
+
+    for abbr, t_info in NBA_TEAMS.items():
+        espn_id = t_info["espn_id"]
+        roster_url = f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/{espn_id}/roster"
+        try:
+            res = requests.get(roster_url, headers=HEADERS, timeout=10)
+            if res.status_code != 200:
+                continue
+            athletes = res.json().get("athletes") or []
+        except Exception as e:
+            print(f"⚠️ Roster fetch failed for {abbr}: {e}")
+            continue
+
+        for ath in athletes:
+            pid = str(ath.get("id", ""))
+            if not pid:
+                continue
+            full_name = ath.get("fullName") or ath.get("displayName") or "Unknown"
+            pos = (ath.get("position") or {}).get("abbreviation", "G")
+            jersey = str(ath.get("jersey", ""))
+            headshot = (ath.get("headshot") or {}).get("href") or f"https://a.espncdn.com/i/headshots/nba/players/full/{pid}.png"
+            p_slug = slugify(full_name)
+
+            # Pull season averages from ESPN overview/statistics
+            season_stats = master_data.get(pid, {}).get("season", {})
+            try:
+                stat_url = f"https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/{pid}/overview"
+                s_res = requests.get(stat_url, headers=HEADERS, timeout=6)
+                if s_res.status_code == 200:
+                    s_json = s_res.json()
+                    stats_block = (s_json.get("statistics") or {})
+                    names = stats_block.get("names") or []
+                    splits = stats_block.get("splits") or []
+                    if names and splits:
+                        vals = splits[0].get("stats") or []
+                        mapped = dict(zip(names, vals))
+                        season_stats = {
+                            "gp": mapped.get("gamesPlayed", "-"),
+                            "min": mapped.get("avgMinutes", "-"),
+                            "pts": mapped.get("avgPoints", "-"),
+                            "reb": mapped.get("avgRebounds", "-"),
+                            "ast": mapped.get("avgAssists", "-"),
+                            "stl": mapped.get("avgSteals", "-"),
+                            "blk": mapped.get("avgBlocks", "-"),
+                            "fg_pct": mapped.get("fieldGoalPct", "-"),
+                            "tp_pct": mapped.get("threePointFieldGoalPct", "-"),
+                        }
+            except Exception:
+                pass
+
+            master_data[pid] = {
+                "id": pid,
+                "name": full_name,
+                "slug": p_slug,
+                "team_abbr": abbr,
+                "team_name": t_info["full_name"],
+                "team_slug": t_info["slug"],
+                "pos": pos,
+                "jersey": jersey,
+                "photo": headshot,
+                "season": season_stats,
+            }
+
+            # Keep nba_card.html compatible players.json updated
+            bot_players[pid] = {
+                "name": full_name,
+                "short_name": ath.get("shortName", full_name),
+                "team": abbr,
+                "pos": pos,
+                "jersey": jersey,
+                "photo": headshot,
+            }
+
+    save_json(MASTER_PLAYERS_PATH, master_data)
+    save_json(BOT_PLAYERS_PATH, bot_players)
+    print(f"✅ Synced {len(master_data)} NBA players to master data.")
+    return master_data
+
+# ==========================================================
+# 6. BUILD DAILY JSON (COMPATIBLE WITH BOTS & GRAPHICS)
+# ==========================================================
+def build_daily_slate(today_str, espn_data, existing_daily, bbm_starters, bbm_news):
+    ny_tz = zoneinfo.ZoneInfo("America/New_York")
+    formatted_time = datetime.now(ny_tz).strftime("%b %d, %I:%M %p ET")
+
+    existing_games = {g.get("id"): g for g in (existing_daily or {}).get("games", []) if g.get("id")}
+    games_list = []
+
+    for ev in espn_data.get("events") or []:
+        comp = (ev.get("competitions") or [{}])[0]
+        competitors = comp.get("competitors") or []
+        home_c = next((c for c in competitors if c.get("homeAway") == "home"), {})
+        away_c = next((c for c in competitors if c.get("homeAway") == "away"), {})
+
+        away_abbr = normalize_team((away_c.get("team") or {}).get("abbreviation", ""))
+        home_abbr = normalize_team((home_c.get("team") or {}).get("abbreviation", ""))
+        if not away_abbr or not home_abbr:
+            continue
+
+        game_id = f"{away_abbr}-{home_abbr}-{today_str}"
+        old_game = existing_games.get(game_id) or {}
+        old_meta = old_game.get("meta") or {}
+
+        # Tip-off time in ET
+        try:
+            dt_utc = datetime.fromisoformat(ev["date"].replace("Z", "+00:00"))
+            dt_est = dt_utc.astimezone(ny_tz)
+            game_time = dt_est.strftime("%I:%M %p ET").lstrip("0")
+            iso_date = dt_est.isoformat()
+        except Exception:
+            game_time = "TBD"
+            iso_date = today_str
+
+        # Odds Shield (keeps cached odds if ESPN drops them at tip-off)
+        fresh_spread, fresh_total = "TBD", "TBD"
+        if comp.get("odds"):
+            o0 = comp["odds"][0]
+            fresh_spread = str(o0.get("details") or "TBD")
+            fresh_total = str(o0.get("overUnder") or "TBD")
+
+        spread_str = old_meta.get("spread", "TBD") if (fresh_spread == "TBD" and old_meta.get("spread", "TBD") != "TBD") else fresh_spread
+        total_str = old_meta.get("total", "TBD") if (fresh_total == "TBD" and old_meta.get("total", "TBD") != "TBD") else fresh_total
+
+        status_type = (ev.get("status") or {}).get("type") or {}
+        venue_name = (comp.get("venue") or {}).get("fullName", "TBD")
+
+        rosters = {}
+        for abbr in [away_abbr, home_abbr]:
+            if bbm_starters and abbr in bbm_starters and len(bbm_starters[abbr]) >= 5:
+                players = bbm_starters[abbr][:5]
+            else:
+                players = ((old_game.get("rosters") or {}).get(abbr) or {}).get("players") or []
+
+            if not players:
+                players = [{"pos": p, "name": "Waiting for Lineup", "verified": False} for p in POSITIONS]
+
+            is_official = len(players) >= 5 and all(p.get("verified") is True for p in players[:5])
+            rosters[abbr] = {
+                "logo": f"/logos/{abbr}.svg",
+                "is_official": is_official,
+                "players": players,
+            }
+
+        games_list.append({
+            "id": game_id,
+            "espn_id": str(ev.get("id", "")),
+            "date": today_str,
+            "iso_date": iso_date,
+            "teams": [away_abbr, home_abbr],
+            "status_state": status_type.get("state", "pre"),
+            "status_detail": status_type.get("shortDetail", game_time),
+            "venue": venue_name,
+            "meta": {"spread": spread_str, "total": total_str, "time": game_time},
+            "rosters": rosters,
+        })
+
+    daily_payload = {
+        "last_updated": formatted_time,
+        "date": today_str,
+        "player_news": bbm_news if bbm_news else (existing_daily or {}).get("player_news", []),
+        "games": games_list,
+    }
+    save_json(os.path.join(DATA_DIR, f"{today_str}.json"), daily_payload)
+    return daily_payload
+
+# ==========================================================
+# 7. SHARED HTML SHELL (NAVBAR, FOOTER, HEAD)
+# ==========================================================
+def render_page_shell(title, description, canonical_url, body_html, schema_dict=None, extra_scripts=""):
+    schema_html = ""
+    if schema_dict:
+        schema_html = f'<script type="application/ld+json">\n{json.dumps(schema_dict, indent=2)}\n</script>'
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){{dataLayer.push(arguments);}}
+      gtag('js', new Date());
+      gtag('config', '{GA_ID}');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{title}</title>
+    <meta name="description" content="{description}">
+    <link rel="canonical" href="{canonical_url}">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    {schema_html}
+    <style>
+        body {{ background-color: #f4f6f9; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; }}
+        .header-brand {{ font-weight: 900; letter-spacing: -1px; font-size: 1.9rem; color: #fff; font-style: italic; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }}
+        .header-brand a {{ color: inherit; text-decoration: none; }}
+        .header-brand span {{ background: linear-gradient(to bottom, #ff6b6b 0%, #dc3545 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; padding-right: 3px; display: inline-block; }}
+        .lineup-card {{ background: #fff; border-radius: 10px; border: 1px solid #dee2e6; box-shadow: 0 2px 6px rgba(0,0,0,0.05); overflow: hidden; }}
+        .status-official {{ background-color: #198754; color: #fff; }}
+        .status-projected {{ background-color: #ffecb5; color: #212529; }}
+    </style>
+</head>
+<body>
+<nav class="navbar shadow-sm py-3 mb-4" style="background-color: #212529;">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap">
+        <div class="header-brand mb-0"><a href="/">NBA Starting <span>Five</span></a></div>
+        <div class="d-flex gap-2">
+            <a href="/" class="btn btn-sm btn-outline-light fw-bold">Today's Slate</a>
+        </div>
+    </div>
+</nav>
+<main class="container">
+    {body_html}
+</main>
+<footer class="mt-5 py-4 bg-light border-top">
+    <div class="container text-center">
+        <p class="text-muted mb-1 fw-semibold" style="font-size: 0.85rem;">© {datetime.now().year} NBA Starting Five</p>
+        <p class="text-muted mb-0" style="font-size: 0.72rem; max-width: 620px; margin: 0 auto;">
+            NBA Starting Five is an independent sports information site and is not affiliated with or endorsed by the NBA or its teams.
+        </p>
+    </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+{extra_scripts}
+</body>
+</html>"""
+
+# ==========================================================
+# 8. STATIC HTML GENERATORS (HOME, TEAMS, LIVE, PLAYERS)
+# ==========================================================
+def build_player_lookup(master_data):
+    lookup = {}
+    for pid, p in master_data.items():
+        lookup[normalize_player_name(p.get("name", ""))] = p
+    return lookup
+
+def render_lineup_list_html(players, is_official, player_lookup):
+    badge_cls = "status-official" if is_official else "status-projected"
+    badge_lbl = "✅ OFFICIAL" if is_official else "⚠️ PROJECTED"
+    rows = []
+    for p in players[:5]:
+        name = p.get("name", "TBD")
+        pos = p.get("pos", "-")
+        matched = player_lookup.get(normalize_player_name(name))
+        if matched:
+            name_html = f'<a href="/players/{matched["slug"]}/" class="text-dark fw-bold text-decoration-none">{name}</a>'
+        else:
+            name_html = f'<span class="fw-bold text-dark">{name}</span>'
+        rows.append(
+            f'<li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between">'
+            f'<span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">{pos}</span>'
+            f'<span class="flex-grow-1 text-truncate" style="font-size:0.82rem;">{name_html}</span>'
+            f'</li>'
+        )
+    return (
+        f'<div class="text-center py-1 fw-bold border-bottom {badge_cls}" style="font-size:0.65rem;">{badge_lbl}</div>'
+        f'<ul class="list-unstyled m-0">{"".join(rows)}</ul>'
+    )
+
+def generate_home_page(daily_data, player_lookup):
+    games = daily_data.get("games") or []
+    news = (daily_data.get("player_news") or [])[:15]
+
+    cards_html = []
+    for g in games:
+        away_abbr, home_abbr = g["teams"][0], g["teams"][1]
+        away_info = NBA_TEAMS.get(away_abbr, {"name": away_abbr, "slug": away_abbr.lower()})
+        home_info = NBA_TEAMS.get(home_abbr, {"name": home_abbr, "slug": home_abbr.lower()})
+        meta = g.get("meta") or {}
+
+        away_r = (g.get("rosters") or {}).get(away_abbr) or {}
+        home_r = (g.get("rosters") or {}).get(home_abbr) or {}
+
+        cards_html.append(f"""
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+            <div class="lineup-card h-100" id="game-{g['id']}">
+                <div class="p-2 border-bottom bg-light d-flex justify-content-between align-items-center">
+                    <span class="badge bg-dark">{g.get('status_detail', meta.get('time', 'TBD'))}</span>
+                    <span class="text-muted fw-bold text-uppercase" style="font-size:0.65rem;">{g.get('venue', '')}</span>
+                </div>
+                <div class="p-2 d-flex align-items-center justify-content-between text-center border-bottom">
+                    <div style="width:32%;">
+                        <a href="/teams/{away_info['slug']}/lineup/" class="text-decoration-none text-dark">
+                            <img src="/logos/{away_abbr}.svg" style="width:42px; height:42px; object-fit:contain;" alt="{away_info['name']}">
+                            <div class="fw-bold mt-1" style="font-size:0.78rem;">{away_info['name']}</div>
+                        </a>
+                    </div>
+                    <div style="width:36%;">
+                        <div class="badge bg-light text-dark border w-100 mb-1">{meta.get('spread', 'TBD')}</div>
+                        <div class="badge bg-secondary w-100">O/U {meta.get('total', 'TBD')}</div>
+                    </div>
+                    <div style="width:32%;">
+                        <a href="/teams/{home_info['slug']}/lineup/" class="text-decoration-none text-dark">
+                            <img src="/logos/{home_abbr}.svg" style="width:42px; height:42px; object-fit:contain;" alt="{home_info['name']}">
+                            <div class="fw-bold mt-1" style="font-size:0.78rem;">{home_info['name']}</div>
+                        </a>
+                    </div>
+                </div>
+                <div class="row g-0">
+                    <div class="col-6 border-end">{render_lineup_list_html(away_r.get('players', []), away_r.get('is_official', False), player_lookup)}</div>
+                    <div class="col-6">{render_lineup_list_html(home_r.get('players', []), home_r.get('is_official', False), player_lookup)}</div>
+                </div>
+                <div class="p-2 bg-light border-top d-flex justify-content-between">
+                    <a href="/teams/{away_info['slug']}/live/" class="btn btn-sm btn-outline-success fw-bold" style="font-size:0.7rem;">🟢 {away_abbr} Live</a>
+                    <a href="/teams/{home_info['slug']}/live/" class="btn btn-sm btn-outline-success fw-bold" style="font-size:0.7rem;">🟢 {home_abbr} Live</a>
+                </div>
+            </div>
+        </div>""")
+
+    if not cards_html:
+        cards_html.append('<div class="col-12"><div class="alert alert-light border text-center py-4">No NBA games scheduled for today.</div></div>')
+
+    news_html = "".join([
+        f'<div class="py-2 border-bottom"><span class="badge bg-dark me-1">{n.get("team", "")}</span>'
+        f'<span class="badge bg-danger me-1">{n.get("status_badge", "")}</span>'
+        f'<strong>{n.get("player_name", "")}</strong> — {n.get("description", "")}</div>'
+        for n in news
+    ]) or '<div class="text-muted small py-2">No recent injury updates.</div>'
+
+    body = f"""
+    <div class="text-center mb-4">
+        <h1 class="h4 fw-bold text-dark mb-1">NBA Starting Lineups &amp; Live Matchups ({daily_data.get('date')})</h1>
+        <p class="text-muted mb-0" style="font-size:0.85rem;">Confirmed NBA starting 5s, real-time injury news, and live box scores. Updated {daily_data.get('last_updated')}.</p>
+    </div>
+    <div class="row">{"".join(cards_html)}</div>
+    <div class="card shadow-sm border mt-4">
+        <div class="card-header bg-dark text-white fw-bold">📰 Latest NBA Lineup &amp; Injury News</div>
+        <div class="card-body py-2">{news_html}</div>
+    </div>"""
+
+    schema = {"@context": "https://schema.org", "@type": "WebSite", "name": "NBA Starting Five", "url": f"{DOMAIN}/"}
+    html = render_page_shell(
+        title="NBA Starting Five | Today's NBA Lineups, Injury News & Live Scores",
+        description="Confirmed NBA starting lineups, real-time injury updates, odds, and live box scores for every NBA team.",
+        canonical_url=f"{DOMAIN}/",
+        body_html=body,
+        schema_dict=schema,
+    )
+    write_if_changed(os.path.join(V2_ROOT, "index.html"), html)
+
+def generate_team_pages(daily_data, master_data, player_lookup):
+    team_game_map = {}
+    for g in daily_data.get("games") or []:
+        for abbr in g.get("teams") or []:
+            team_game_map[abbr] = g
+
+    urls = []
+    today_str = daily_data.get("date", "")
+
+    for abbr, t_info in NBA_TEAMS.items():
+        slug = t_info["slug"]
+        full_name = t_info["full_name"]
+        game = team_game_map.get(abbr)
+
+        # 1. /teams/{slug}/index.html (Team Hub)
+        team_players = [p for p in master_data.values() if p.get("team_abbr") == abbr]
+        team_players.sort(key=lambda x: x.get("name", ""))
+        roster_links = "".join([
+            f'<a href="/players/{p["slug"]}/" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">'
+            f'<span><strong>{p["name"]}</strong> <span class="text-muted small">({p["pos"]})</span></span>'
+            f'<span class="badge bg-light text-dark border">#{p.get("jersey", "-")}</span></a>'
+            for p in team_players
+        ]) or '<div class="p-3 text-muted">Roster syncing...</div>'
+
+        hub_body = f"""
+        <div class="d-flex align-items-center gap-3 mb-4">
+            <img src="/logos/{abbr}.svg" style="width:64px; height:64px; object-fit:contain;" alt="{full_name}">
+            <div>
+                <h1 class="h3 fw-bold mb-1">{full_name}</h1>
+                <div class="d-flex gap-2">
+                    <a href="/teams/{slug}/lineup/" class="btn btn-sm btn-primary fw-bold">📋 Starting Lineup</a>
+                    <a href="/teams/{slug}/live/" class="btn btn-sm btn-success fw-bold">🟢 Live Game &amp; Box Score</a>
+                </div>
+            </div>
+        </div>
+        <div class="card shadow-sm"><div class="card-header bg-dark text-white fw-bold">Active Roster</div>
+        <div class="list-group list-group-flush">{roster_links}</div></div>"""
+
+        hub_url = f"{DOMAIN}/teams/{slug}/"
+        write_if_changed(
+            os.path.join(TEAMS_DIR, slug, "index.html"),
+            render_page_shell(f"{full_name} Hub | Lineup, Roster & Live Scores", f"{full_name} starting lineup, active roster, and live game tracker.", hub_url, hub_body),
+        )
+        urls.append(hub_url)
+
+        # 2. /teams/{slug}/lineup/index.html
+        if game:
+            r_node = (game.get("rosters") or {}).get(abbr) or {}
+            opp_abbr = game["teams"][1] if game["teams"][0] == abbr else game["teams"][0]
+            opp_name = NBA_TEAMS.get(opp_abbr, {}).get("full_name", opp_abbr)
+            lineup_block = render_lineup_list_html(r_node.get("players", []), r_node.get("is_official", False), player_lookup)
+            matchup_note = f"vs {opp_name} • {game.get('meta', {}).get('time', 'TBD')} • {game.get('venue', '')}"
+            schema = {
+                "@context": "https://schema.org",
+                "@type": "SportsEvent",
+                "name": f"{full_name} vs {opp_name}",
+                "startDate": game.get("iso_date", today_str),
+                "location": {"@type": "Place", "name": game.get("venue", "NBA Arena")},
+            }
+        else:
+            lineup_block = '<div class="p-4 text-center text-muted fw-bold">No game scheduled for today.</div>'
+            matchup_note = f"Off-Slate ({today_str})"
+            schema = None
+
+        lineup_body = f"""
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <div class="d-flex align-items-center gap-3">
+                <img src="/logos/{abbr}.svg" style="width:54px; height:54px; object-fit:contain;" alt="{full_name}">
+                <div>
+                    <h1 class="h4 fw-bold mb-0">{full_name} Starting Lineup</h1>
+                    <div class="text-muted small">{matchup_note}</div>
+                </div>
+            </div>
+            <a href="/teams/{slug}/live/" class="btn btn-sm btn-success fw-bold">🟢 Go to Live Stats</a>
+        </div>
+        <div class="lineup-card mb-4">{lineup_block}</div>"""
+
+        lineup_url = f"{DOMAIN}/teams/{slug}/lineup/"
+        write_if_changed(
+            os.path.join(TEAMS_DIR, slug, "lineup", "index.html"),
+            render_page_shell(f"{full_name} Starting Lineup Today | NBA Starting Five", f"Confirmed and projected {full_name} starting 5 for {today_str}.", lineup_url, lineup_body, schema_dict=schema),
+        )
+        urls.append(lineup_url)
+
+        # 3. /teams/{slug}/live/index.html (Firebase RTDB Hydrated)
+        local_game_id = game["id"] if game else ""
+        live_body = f"""
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <div class="d-flex align-items-center gap-3">
+                <img src="/logos/{abbr}.svg" style="width:54px; height:54px; object-fit:contain;" alt="{full_name}">
+                <div>
+                    <h1 class="h4 fw-bold mb-0">{full_name} Live Stats &amp; Box Score</h1>
+                    <div class="text-muted small" id="live-status-sub">{matchup_note}</div>
+                </div>
+            </div>
+            <a href="/teams/{slug}/lineup/" class="btn btn-sm btn-outline-primary fw-bold">📋 Starting Lineup</a>
+        </div>
+        <div id="live-root" class="lineup-card p-4 text-center text-muted fw-bold">
+            Connecting to live game stream...
+        </div>"""
+
+        live_scripts = f"""
+        <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+        <script>
+          const GAME_ID = "{local_game_id}";
+          const TEAM_ABBR = "{abbr}";
+          const SLATE_DATE = "{today_str}";
+          const root = document.getElementById("live-root");
+
+          function renderLiveBox(game) {{
+            if (!game) {{
+              root.innerHTML = '<div class="py-3 text-muted">No active live stats for this game yet. Check back at tip-off.</div>';
+              return;
+            }}
+            const players = (game.players && game.players[TEAM_ABBR]) ? Object.entries(game.players[TEAM_ABBR]) : [];
+            const rows = players.map(([name, s]) => `
+              <tr>
+                <td class="text-start fw-bold">${{s.is_on_court ? '🟢 ' : ''}}${{name}}</td>
+                <td>${{s.MIN ?? 0}}</td><td><strong>${{s.PTS ?? 0}}</strong></td>
+                <td>${{s.REB ?? 0}}</td><td>${{s.AST ?? 0}}</td>
+                <td>${{s.STL ?? 0}}</td><td>${{s.BLK ?? 0}}</td><td>${{s.TO ?? 0}}</td>
+              </tr>`).join('');
+            root.className = "lineup-card overflow-hidden";
+            root.innerHTML = `
+              <div class="p-3 bg-dark text-white d-flex justify-content-between align-items-center">
+                <span class="fw-bold fs-5">Score: ${{game.away_score ?? 0}} - ${{game.home_score ?? 0}}</span>
+                <span class="badge bg-success">${{game.clock || game.status}}</span>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-sm table-striped text-center mb-0">
+                  <thead class="table-light"><tr><th class="text-start">Player</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>TO</th></tr></thead>
+                  <tbody>${{rows || '<tr><td colspan="8" class="py-3 text-muted">Waiting for box score...</td></tr>'}}</tbody>
+                </table>
+              </div>`;
+          }}
+
+          if (!GAME_ID) {{
+            renderLiveBox(null);
+          }} else {{
+            firebase.initializeApp({{ databaseURL: "{FIREBASE_DB_URL}" }});
+            firebase.database().ref("live_games/" + GAME_ID).on("value", async (snap) => {{
+              const val = snap.val();
+              if (val) {{
+                renderLiveBox(val);
+              }} else {{
+                try {{
+                  const res = await fetch(`/data/LIVE/live_${{SLATE_DATE}}.json?v=${{Date.now()}}`);
+                  if (res.ok) {{
+                    const arch = await res.json();
+                    renderLiveBox(arch[GAME_ID] || null);
+                    return;
+                  }}
+                }} catch (e) {{}}
+                renderLiveBox(null);
+              }}
+            }});
+          }}
+        </script>"""
+
+        live_url = f"{DOMAIN}/teams/{slug}/live/"
+        write_if_changed(
+            os.path.join(TEAMS_DIR, slug, "live", "index.html"),
+            render_page_shell(f"{full_name} Live Box Score & Stats | NBA Starting Five", f"Real-time {full_name} live score, on-court tracker, and player box score.", live_url, live_body, schema_dict=schema, extra_scripts=live_scripts),
+        )
+        urls.append(live_url)
+
+    return urls
+
+def generate_player_pages(daily_data, master_data):
+    # Map normalized starter names to status for today's slate
+    starter_status = {}
+    for g in daily_data.get("games") or []:
+        for abbr, r_node in (g.get("rosters") or {}).items():
+            for p in r_node.get("players") or []:
+                starter_status[normalize_player_name(p.get("name", ""))] = {
+                    "verified": p.get("verified") is True,
+                    "game": g,
+                    "team": abbr,
+                }
+
+    urls = []
+    for pid, p in master_data.items():
+        slug = p.get("slug") or slugify(p.get("name", "player"))
+        name = p.get("name", "Unknown")
+        team_abbr = p.get("team_abbr", "")
+        team_name = p.get("team_name", "NBA")
+        team_slug = p.get("team_slug", "")
+        season = p.get("season") or {}
+
+        st = starter_status.get(normalize_player_name(name))
+        if st:
+            badge = '<span class="badge bg-success">✅ CONFIRMED STARTER</span>' if st["verified"] else '<span class="badge bg-warning text-dark">⚠️ PROJECTED STARTER</span>'
+        else:
+            badge = '<span class="badge bg-secondary">ROTATION / BENCH</span>'
+
+        body = f"""
+        <div class="lineup-card p-4 mb-4">
+            <div class="d-flex align-items-center flex-wrap gap-3 mb-3">
+                <img src="{p.get('photo', '')}" style="width:96px; height:96px; border-radius:50%; object-fit:cover; border:2px solid #dee2e6;" alt="{name}">
+                <div>
+                    <h1 class="h3 fw-bold mb-1">{name}</h1>
+                    <div class="text-muted mb-2">{p.get('pos', '')} • #{p.get('jersey', '-')} • <a href="/teams/{team_slug}/lineup/" class="text-decoration-none fw-bold">{team_name}</a></div>
+                    {badge}
+                </div>
+            </div>
+            <h2 class="h6 fw-bold border-bottom pb-2 mt-3">Season Averages</h2>
+            <div class="row text-center g-2">
+                <div class="col-4 col-md-2"><div class="p-2 bg-light rounded"><div class="small text-muted">PTS</div><strong>{season.get('pts', '-')}</strong></div></div>
+                <div class="col-4 col-md-2"><div class="p-2 bg-light rounded"><div class="small text-muted">REB</div><strong>{season.get('reb', '-')}</strong></div></div>
+                <div class="col-4 col-md-2"><div class="p-2 bg-light rounded"><div class="small text-muted">AST</div><strong>{season.get('ast', '-')}</strong></div></div>
+                <div class="col-4 col-md-2"><div class="p-2 bg-light rounded"><div class="small text-muted">STL</div><strong>{season.get('stl', '-')}</strong></div></div>
+                <div class="col-4 col-md-2"><div class="p-2 bg-light rounded"><div class="small text-muted">BLK</div><strong>{season.get('blk', '-')}</strong></div></div>
+                <div class="col-4 col-md-2"><div class="p-2 bg-light rounded"><div class="small text-muted">FG%</div><strong>{season.get('fg_pct', '-')}</strong></div></div>
+            </div>
+        </div>"""
+
+        p_url = f"{DOMAIN}/players/{slug}/"
+        schema = {
+            "@context": "https://schema.org",
+            "@type": "Athlete",
+            "name": name,
+            "url": p_url,
+            "image": p.get("photo", ""),
+            "memberOf": {"@type": "SportsTeam", "name": team_name},
+        }
+        write_if_changed(
+            os.path.join(PLAYERS_DIR, slug, "index.html"),
+            render_page_shell(f"Is {name} Starting Today? | {team_name} Lineup & Stats", f"Real-time starting lineup status and season stats for {name} ({team_name}).", p_url, body, schema_dict=schema),
+        )
+        urls.append(p_url)
+
+    return urls
+
+def generate_sitemap(all_urls):
+    today_iso = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    root = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
+    for url in sorted(set(all_urls)):
+        u = ET.SubElement(root, "url")
+        ET.SubElement(u, "loc").text = url
+        ET.SubElement(u, "lastmod").text = today_iso
+    pretty = minidom.parseString(ET.tostring(root, "utf-8")).toprettyxml(indent="  ")
+    write_if_changed(SITEMAP_PATH, "\n".join([l for l in pretty.splitlines() if l.strip()]))
+
+# ==========================================================
+# 9. MAIN ORCHESTRATOR
+# ==========================================================
+def main():
+    ny_tz = zoneinfo.ZoneInfo("America/New_York")
+    now_est = datetime.now(ny_tz)
+    slate_dt = get_nba_slate_datetime()
+    today_str = slate_dt.strftime("%Y-%m-%d")
+    espn_date_str = slate_dt.strftime("%Y%m%d")
+
+    print(f"🏀 Building NBA Starting Five V2 for {today_str}...")
+
+    state_data = load_json_safe(STATE_PATH, {})
+    existing_daily = load_json_safe(os.path.join(DATA_DIR, f"{today_str}.json"), {})
+    espn_data = fetch_espn_scoreboard(espn_date_str)
+    espn_events = espn_data.get("events") or []
+
+    # GATE 1: Basketball Monster Lineups (Only within 60m of tip or if projections are missing)
+    run_bbm, bbm_reason = should_scrape_bbm(espn_events, existing_daily, now_est)
+    print(f"🔍 BBM Gate: {'RUN' if run_bbm else 'SKIP'} ({bbm_reason})")
+    bbm_starters = scrape_bbm_starters() if run_bbm else {}
+    bbm_news = scrape_bbm_player_news() if run_bbm else []
+
+    # GATE 2: Season Stats (Once daily after all games are final)
+    run_stats, stats_reason = should_update_season_stats(espn_events, state_data, today_str)
+    print(f"🔍 Stats Gate: {'RUN' if run_stats else 'SKIP'} ({stats_reason})")
+    if run_stats:
+        master_data = sync_master_players()
+        state_data["last_stats_date"] = today_str
+        save_json(STATE_PATH, state_data)
+    else:
+        master_data = load_json_safe(MASTER_PLAYERS_PATH, {})
+
+    # Build Daily JSON & Static HTML
+    daily_data = build_daily_slate(today_str, espn_data, existing_daily, bbm_starters, bbm_news)
+    player_lookup = build_player_lookup(master_data)
+
+    generate_home_page(daily_data, player_lookup)
+    team_urls = generate_team_pages(daily_data, master_data, player_lookup)
+    player_urls = generate_player_pages(daily_data, master_data)
+
+    generate_sitemap([f"{DOMAIN}/"] + team_urls + player_urls)
+    print(f"✅ V2 Build Complete! ({len(team_urls)} team URLs, {len(player_urls)} player URLs)")
+
+if __name__ == "__main__":
+    main()
