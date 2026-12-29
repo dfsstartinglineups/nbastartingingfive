@@ -1,0 +1,44 @@
+name: Build NBA Starting Five
+
+on:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [v2-trigger-update]
+
+permissions:
+  contents: write
+
+jobs:
+  build-site:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Install libraries
+        run: |
+          pip install requests beautifulsoup4
+
+      - name: Run Build Script
+        run: python scripts/build_site.py
+
+      - name: Commit and Push changes
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+
+          git add index.html teams/ players/ data/ sitemap.xml
+
+          if ! git diff --quiet --staged; then
+            git commit -m "🏀 Auto-built NBA static site [skip ci]"
+            git pull origin main --rebase --strategy-option=theirs
+            git push origin main
+          else
+            echo "No changes detected. Skipping commit."
+          fi
