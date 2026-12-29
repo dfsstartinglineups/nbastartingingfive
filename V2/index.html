@@ -14,6 +14,9 @@
     <meta name="description" content="Confirmed NBA starting lineups, real-time injury updates, odds, and live box scores for every NBA team.">
     <link rel="canonical" href="https://nbastartingfive.com/">
     <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@600&family=Oswald:wght@500;700&family=Montserrat:ital,wght@0,800;1,900&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <script type="application/ld+json">
 {
@@ -31,6 +34,61 @@
         .lineup-card { background: #fff; border-radius: 10px; border: 1px solid #dee2e6; box-shadow: 0 2px 6px rgba(0,0,0,0.05); overflow: hidden; }
         .status-official { background-color: #198754; color: #fff; }
         .status-projected { background-color: #ffecb5; color: #212529; }
+
+        /* --- MINI HALF-COURT (HOME PAGE CARDS) --- */
+        .mini-court-wrap {
+            position: relative; width: 100%; height: 215px;
+            background-color: #eacc98;
+            background-image: repeating-linear-gradient(to right, rgba(0,0,0,0.04) 0px, rgba(0,0,0,0.04) 14px, rgba(255,255,255,0.04) 14px, rgba(255,255,255,0.04) 28px);
+            overflow: hidden; border-bottom: 3px solid var(--team-primary, #17408B);
+        }
+        .mini-court-lines { position: absolute; inset: 6px 6px 0 6px; border: 1.5px solid var(--team-primary, #17408B); border-bottom: none; border-radius: 4px 4px 0 0; pointer-events: none; }
+        .mini-paint { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 36%; height: 42%; border: 1.5px solid var(--team-primary, #17408B); border-bottom: none; background: rgba(0,0,0,0.04); }
+        .mini-3pt { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 86%; height: 68%; border: 1.5px solid var(--team-primary, #17408B); border-bottom: none; border-radius: 50% 50% 0 0; }
+        .mini-watermark { position: absolute; top: 46%; left: 50%; transform: translate(-50%, -50%); width: 58%; height: 58%; object-fit: contain; opacity: 0.22; filter: grayscale(40%); pointer-events: none; }
+        .mini-player-node { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; text-decoration: none; z-index: 5; max-width: 46%; }
+        .mini-photo-wrap { position: relative; width: 38px; height: 38px; }
+        .mini-photo-ring { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--team-secondary, #C9082A); background: #2b2b2b; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.35); }
+        .mini-photo-ring img { width: 112%; height: 112%; object-fit: cover; object-position: center 2px; }
+        .mini-pos-badge { position: absolute; top: -4px; left: -5px; background: var(--team-primary, #17408B); color: #fff; border: 1.5px solid var(--team-secondary, #C9082A); font-size: 0.48rem; font-weight: 800; width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 6; }
+        .mini-nameplate { margin-top: -5px; background: #fff; color: #111; font-size: 0.56rem; font-weight: 800; text-transform: uppercase; padding: 1px 5px; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 78px; z-index: 7; }
+
+        /* --- FULL TACTICAL COURT CARD (TEAM LINEUP PAGE) --- */
+        .full-court-card {
+            container-type: inline-size;
+            width: 100%; max-width: 680px; aspect-ratio: 1 / 1;
+            margin: 0 auto; position: relative; overflow: hidden;
+            background-color: #eacc98;
+            background-image: repeating-linear-gradient(to right, rgba(0,0,0,0.05) 0px, rgba(0,0,0,0.05) 4.6cqw, rgba(255,255,255,0.05) 4.6cqw, rgba(255,255,255,0.05) 9.2cqw);
+            border-top: 1.4cqw solid var(--team-primary, #17408B);
+            border-bottom: 1.4cqw solid var(--team-primary, #17408B);
+            border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+            display: flex; flex-direction: column; align-items: center; color: #111;
+        }
+        .fc-glow { position: absolute; top: 0; left: 0; width: 100%; height: 32%; background: radial-gradient(ellipse at top, var(--team-primary, #17408B) 0%, transparent 70%); opacity: 0.15; z-index: 1; pointer-events: none; }
+        .fc-header { width: 100%; padding: 2.8cqw 4.6cqw 1cqw; display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 10; }
+        .fc-starting-tag { font-family: 'Teko', sans-serif; font-size: 3.7cqw; text-transform: uppercase; letter-spacing: 0.25cqw; line-height: 1; }
+        .fc-team-title { font-family: 'Montserrat', sans-serif; font-weight: 900; font-style: italic; font-size: 6.8cqw; margin: 0; line-height: 0.92; text-transform: uppercase; color: var(--team-primary, #17408B); position: relative; z-index: 1; }
+        .fc-team-title::before { content: attr(data-text); position: absolute; left: 0; top: 0; z-index: -1; -webkit-text-stroke: 0.55cqw #fff; text-shadow: 0.35cqw 0.35cqw 0 var(--team-secondary, #C9082A); }
+        .fc-matchup { font-family: 'Oswald', sans-serif; font-size: 2.2cqw; color: #444; margin-top: 0.9cqw; text-transform: uppercase; letter-spacing: 0.18cqw; font-weight: 700; }
+        .fc-logo { width: 13cqw; height: 13cqw; object-fit: contain; filter: drop-shadow(0 0.8cqw 1.6cqw rgba(0,0,0,0.3)); }
+        .fc-court-scene { width: 100%; height: 78.5%; position: absolute; bottom: 0; display: flex; justify-content: center; align-items: flex-end; }
+        .fc-court { width: 89%; height: 94%; position: relative; border: 0.38cqw solid var(--team-primary, #17408B); border-bottom: none; border-radius: 1cqw 1cqw 0 0; box-shadow: inset 0 0 4cqw rgba(0,0,0,0.1); }
+        .fc-half-circle { position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%); width: 26%; height: 31%; border: 0.38cqw solid var(--team-primary, #17408B); border-radius: 50%; }
+        .fc-3pt { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 83%; height: 69%; border: 0.38cqw solid var(--team-primary, #17408B); border-bottom: none; border-radius: 50% 50% 0 0; clip-path: inset(0 0 10% 0); }
+        .fc-corner-l { position: absolute; bottom: 0; left: 8.3%; width: 0.38cqw; height: 10%; background: var(--team-primary, #17408B); }
+        .fc-corner-r { position: absolute; bottom: 0; right: 8.3%; width: 0.38cqw; height: 10%; background: var(--team-primary, #17408B); }
+        .fc-ft-circle { position: absolute; bottom: 43.7%; left: 50%; transform: translateX(-50%); width: 12.5%; height: 7.5%; border: 0.38cqw solid var(--team-primary, #17408B); border-bottom: none; border-radius: 50% 50% 0 0; }
+        .fc-paint { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 33.3%; height: 43.7%; border: 0.38cqw solid var(--team-primary, #17408B); border-bottom: none; background: rgba(0,0,0,0.05); }
+        .fc-watermark { position: absolute; top: 45%; left: 50%; transform: translate(-50%, -50%); width: 52%; height: 52%; object-fit: contain; opacity: 0.32; filter: grayscale(50%) brightness(85%); pointer-events: none; }
+        .fc-player-node { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; text-decoration: none; z-index: 10; transition: transform 0.15s ease; }
+        .fc-player-node:hover { transform: translate(-50%, -53%) scale(1.04); }
+        .fc-photo-wrap { position: relative; display: flex; justify-content: center; }
+        .fc-photo-ring { width: 17.5cqw; height: 17.5cqw; border-radius: 50%; border: 0.55cqw solid var(--team-secondary, #C9082A); background: #222; overflow: hidden; box-shadow: 0 0.9cqw 2cqw rgba(0,0,0,0.4); }
+        .fc-photo-ring img { width: 115%; height: 115%; object-fit: cover; object-position: center 0.4cqw; }
+        .fc-pos-badge { position: absolute; top: -0.7cqw; left: -0.7cqw; width: 5.3cqw; height: 5.3cqw; border-radius: 50%; background: var(--team-primary, #17408B); color: #fff; border: 0.35cqw solid var(--team-secondary, #C9082A); display: flex; align-items: center; justify-content: center; font-family: 'Teko', sans-serif; font-size: 2.6cqw; font-weight: 700; z-index: 15; }
+        .fc-num-badge { position: absolute; top: -0.7cqw; right: -0.7cqw; width: 5.3cqw; height: 5.3cqw; border-radius: 50%; background: #fff; color: #111; border: 0.35cqw solid var(--team-secondary, #C9082A); display: flex; align-items: center; justify-content: center; font-family: 'Teko', sans-serif; font-size: 2.8cqw; font-weight: 700; z-index: 15; }
+        .fc-nameplate { margin-top: -2.2cqw; background: #fff; color: #111; padding: 0.7cqw 2cqw; border-radius: 0.7cqw; font-family: 'Montserrat', sans-serif; font-size: 2.1cqw; font-weight: 900; font-style: italic; text-transform: uppercase; white-space: nowrap; box-shadow: 0 0.4cqw 0.9cqw rgba(0,0,0,0.3); z-index: 14; }
     </style>
 </head>
 <body>
@@ -46,7 +104,7 @@
     
     <div class="text-center mb-4">
         <h1 class="h4 fw-bold text-dark mb-1">NBA Starting Lineups &amp; Live Matchups (2026-12-29)</h1>
-        <p class="text-muted mb-0" style="font-size:0.85rem;">Confirmed NBA starting 5s, real-time injury news, and live box scores. Updated Dec 29, 02:52 PM ET.</p>
+        <p class="text-muted mb-0" style="font-size:0.85rem;">Confirmed NBA starting 5s, real-time injury news, and live box scores. Updated Dec 29, 03:17 PM ET.</p>
     </div>
     <div class="row">
         <div class="col-12 col-md-6 col-lg-4 mb-3">
@@ -74,8 +132,98 @@
                     </div>
                 </div>
                 <div class="row g-0">
-                    <div class="col-6 border-end"><div class="text-center py-1 fw-bold border-bottom status-projected" style="font-size:0.65rem;">⚠️ PROJECTED</div><ul class="list-unstyled m-0"><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">PG</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/josh-giddey/" class="text-dark fw-bold text-decoration-none">Josh Giddey</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">SG</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/norman-powell/" class="text-dark fw-bold text-decoration-none">Norman Powell</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">SF</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/matas-buzelis/" class="text-dark fw-bold text-decoration-none">Matas Buzelis</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">PF</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/caleb-wilson/" class="text-dark fw-bold text-decoration-none">Caleb Wilson</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">C</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><span class="fw-bold text-dark">Nicolas Claxton</span></span></li></ul></div>
-                    <div class="col-6"><div class="text-center py-1 fw-bold border-bottom status-projected" style="font-size:0.65rem;">⚠️ PROJECTED</div><ul class="list-unstyled m-0"><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">PG</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/kingston-flemings/" class="text-dark fw-bold text-decoration-none">Kingston Flemings</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">SG</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/nickeil-alexander-walker/" class="text-dark fw-bold text-decoration-none">Nickeil Alexander-Walker</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">SF</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/dyson-daniels/" class="text-dark fw-bold text-decoration-none">Dyson Daniels</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">PF</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><span class="fw-bold text-dark">Lu Dort</span></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">C</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/onyeka-okongwu/" class="text-dark fw-bold text-decoration-none">Onyeka Okongwu</a></span></li></ul></div>
+                    <div class="col-6 border-end"><div class="text-center py-1 fw-bold border-bottom status-projected" style="font-size:0.65rem;">⚠️ PROJECTED</div><div class="mini-court-wrap" style="--team-primary:#ce1141; --team-secondary:#000000;">  <div class="mini-court-lines"><div class="mini-3pt"></div><div class="mini-paint"></div></div>  <img src="/logos/CHI.svg" class="mini-watermark" alt="" loading="lazy">  
+            <a href="/players/josh-giddey-4871145/" class="mini-player-node" style="left:50%; top:19%;" title="Josh Giddey">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">PG</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4871145.png" alt="Josh Giddey" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Giddey</div>
+            </a>
+            <a href="/players/norman-powell-2595516/" class="mini-player-node" style="left:22%; top:47%;" title="Norman Powell">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">SG</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/2595516.png" alt="Norman Powell" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Powell</div>
+            </a>
+            <a href="/players/matas-buzelis-4711294/" class="mini-player-node" style="left:78%; top:47%;" title="Matas Buzelis">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">SF</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4711294.png" alt="Matas Buzelis" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Buzelis</div>
+            </a>
+            <a href="/players/caleb-wilson-5095151/" class="mini-player-node" style="left:31%; top:78%;" title="Caleb Wilson">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">PF</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/5095151.png" alt="Caleb Wilson" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Wilson</div>
+            </a>
+            <div class="mini-player-node" style="left:69%; top:78%;" title="Nicolas Claxton">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">C</span>
+                    <div class="mini-photo-ring">
+                        <img src="data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>" alt="Nicolas Claxton" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Claxton</div>
+            </div></div></div>
+                    <div class="col-6"><div class="text-center py-1 fw-bold border-bottom status-projected" style="font-size:0.65rem;">⚠️ PROJECTED</div><div class="mini-court-wrap" style="--team-primary:#e03a3e; --team-secondary:#c1d32f;">  <div class="mini-court-lines"><div class="mini-3pt"></div><div class="mini-paint"></div></div>  <img src="/logos/ATL.svg" class="mini-watermark" alt="" loading="lazy">  
+            <a href="/players/kingston-flemings-5149077/" class="mini-player-node" style="left:50%; top:19%;" title="Kingston Flemings">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">PG</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/5149077.png" alt="Kingston Flemings" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Flemings</div>
+            </a>
+            <a href="/players/nickeil-alexander-walker-4278039/" class="mini-player-node" style="left:22%; top:47%;" title="Nickeil Alexander-Walker">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">SG</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4278039.png" alt="Nickeil Alexander-Walker" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Alexander-Walker</div>
+            </a>
+            <a href="/players/dyson-daniels-4869342/" class="mini-player-node" style="left:78%; top:47%;" title="Dyson Daniels">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">SF</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4869342.png" alt="Dyson Daniels" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Daniels</div>
+            </a>
+            <div class="mini-player-node" style="left:31%; top:78%;" title="Lu Dort">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">PF</span>
+                    <div class="mini-photo-ring">
+                        <img src="data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>" alt="Lu Dort" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Dort</div>
+            </div>
+            <a href="/players/onyeka-okongwu-4431680/" class="mini-player-node" style="left:69%; top:78%;" title="Onyeka Okongwu">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">C</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4431680.png" alt="Onyeka Okongwu" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Okongwu</div>
+            </a></div></div>
                 </div>
                 <div class="p-2 bg-light border-top d-flex justify-content-between">
                     <a href="/teams/chicago-bulls/live/" class="btn btn-sm btn-outline-success fw-bold" style="font-size:0.7rem;">🟢 CHI Live</a>
@@ -108,8 +256,98 @@
                     </div>
                 </div>
                 <div class="row g-0">
-                    <div class="col-6 border-end"><div class="text-center py-1 fw-bold border-bottom status-projected" style="font-size:0.65rem;">⚠️ PROJECTED</div><ul class="list-unstyled m-0"><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">PG</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/jalen-suggs/" class="text-dark fw-bold text-decoration-none">Jalen Suggs</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">SG</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/desmond-bane/" class="text-dark fw-bold text-decoration-none">Desmond Bane</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">SF</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/tristan-da-silva/" class="text-dark fw-bold text-decoration-none">Tristan da Silva</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">PF</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/wendell-carter-jr/" class="text-dark fw-bold text-decoration-none">Wendell Carter Jr.</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">C</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/nikola-vucevic/" class="text-dark fw-bold text-decoration-none">Nikola Vucevic</a></span></li></ul></div>
-                    <div class="col-6"><div class="text-center py-1 fw-bold border-bottom status-projected" style="font-size:0.65rem;">⚠️ PROJECTED</div><ul class="list-unstyled m-0"><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">PG</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/dennis-schroder/" class="text-dark fw-bold text-decoration-none">Dennis Schroder</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">SG</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/grayson-allen/" class="text-dark fw-bold text-decoration-none">Grayson Allen</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">SF</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/brandon-miller/" class="text-dark fw-bold text-decoration-none">Brandon Miller</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">PF</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/naz-reid/" class="text-dark fw-bold text-decoration-none">Naz Reid</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">C</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/moussa-diabate/" class="text-dark fw-bold text-decoration-none">Moussa Diabate</a></span></li></ul></div>
+                    <div class="col-6 border-end"><div class="text-center py-1 fw-bold border-bottom status-projected" style="font-size:0.65rem;">⚠️ PROJECTED</div><div class="mini-court-wrap" style="--team-primary:#0077c0; --team-secondary:#c4ced4;">  <div class="mini-court-lines"><div class="mini-3pt"></div><div class="mini-paint"></div></div>  <img src="/logos/ORL.svg" class="mini-watermark" alt="" loading="lazy">  
+            <a href="/players/jalen-suggs-4432165/" class="mini-player-node" style="left:50%; top:19%;" title="Jalen Suggs">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">PG</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4432165.png" alt="Jalen Suggs" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Suggs</div>
+            </a>
+            <a href="/players/desmond-bane-4066320/" class="mini-player-node" style="left:22%; top:47%;" title="Desmond Bane">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">SG</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4066320.png" alt="Desmond Bane" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Bane</div>
+            </a>
+            <a href="/players/tristan-da-silva-4702382/" class="mini-player-node" style="left:78%; top:47%;" title="Tristan da Silva">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">SF</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4702382.png" alt="Tristan da Silva" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Silva</div>
+            </a>
+            <a href="/players/wendell-carter-jr-4277847/" class="mini-player-node" style="left:31%; top:78%;" title="Wendell Carter Jr.">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">PF</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4277847.png" alt="Wendell Carter Jr." loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Jr.</div>
+            </a>
+            <a href="/players/nikola-vucevic-6478/" class="mini-player-node" style="left:69%; top:78%;" title="Nikola Vucevic">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">C</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/6478.png" alt="Nikola Vucevic" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Vucevic</div>
+            </a></div></div>
+                    <div class="col-6"><div class="text-center py-1 fw-bold border-bottom status-projected" style="font-size:0.65rem;">⚠️ PROJECTED</div><div class="mini-court-wrap" style="--team-primary:#1d1160; --team-secondary:#00788c;">  <div class="mini-court-lines"><div class="mini-3pt"></div><div class="mini-paint"></div></div>  <img src="/logos/CHA.svg" class="mini-watermark" alt="" loading="lazy">  
+            <a href="/players/dennis-schroder-3032979/" class="mini-player-node" style="left:50%; top:19%;" title="Dennis Schroder">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">PG</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/3032979.png" alt="Dennis Schroder" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Schroder</div>
+            </a>
+            <a href="/players/grayson-allen-3135045/" class="mini-player-node" style="left:22%; top:47%;" title="Grayson Allen">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">SG</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/3135045.png" alt="Grayson Allen" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Allen</div>
+            </a>
+            <a href="/players/brandon-miller-4433287/" class="mini-player-node" style="left:78%; top:47%;" title="Brandon Miller">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">SF</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4433287.png" alt="Brandon Miller" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Miller</div>
+            </a>
+            <a href="/players/naz-reid-4396971/" class="mini-player-node" style="left:31%; top:78%;" title="Naz Reid">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">PF</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4396971.png" alt="Naz Reid" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Reid</div>
+            </a>
+            <a href="/players/moussa-diabate-4433249/" class="mini-player-node" style="left:69%; top:78%;" title="Moussa Diabate">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">C</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4433249.png" alt="Moussa Diabate" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Diabate</div>
+            </a></div></div>
                 </div>
                 <div class="p-2 bg-light border-top d-flex justify-content-between">
                     <a href="/teams/orlando-magic/live/" class="btn btn-sm btn-outline-success fw-bold" style="font-size:0.7rem;">🟢 ORL Live</a>
@@ -142,8 +380,98 @@
                     </div>
                 </div>
                 <div class="row g-0">
-                    <div class="col-6 border-end"><div class="text-center py-1 fw-bold border-bottom status-projected" style="font-size:0.65rem;">⚠️ PROJECTED</div><ul class="list-unstyled m-0"><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">PG</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/keaton-wagler/" class="text-dark fw-bold text-decoration-none">Keaton Wagler</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">SG</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/brandon-ingram/" class="text-dark fw-bold text-decoration-none">Brandon Ingram</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">SF</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/aaron-gordon/" class="text-dark fw-bold text-decoration-none">Aaron Gordon</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">PF</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/baba-miller/" class="text-dark fw-bold text-decoration-none">Baba Miller</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">C</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/brook-lopez/" class="text-dark fw-bold text-decoration-none">Brook Lopez</a></span></li></ul></div>
-                    <div class="col-6"><div class="text-center py-1 fw-bold border-bottom status-projected" style="font-size:0.65rem;">⚠️ PROJECTED</div><ul class="list-unstyled m-0"><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">PG</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/andrew-nembhard/" class="text-dark fw-bold text-decoration-none">Andrew Nembhard</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">SG</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/kelly-oubre-jr/" class="text-dark fw-bold text-decoration-none">Kelly Oubre</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">SF</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/aaron-nesmith/" class="text-dark fw-bold text-decoration-none">Aaron Nesmith</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">PF</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/pascal-siakam/" class="text-dark fw-bold text-decoration-none">Pascal Siakam</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">C</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/ivica-zubac/" class="text-dark fw-bold text-decoration-none">Ivica Zubac</a></span></li></ul></div>
+                    <div class="col-6 border-end"><div class="text-center py-1 fw-bold border-bottom status-projected" style="font-size:0.65rem;">⚠️ PROJECTED</div><div class="mini-court-wrap" style="--team-primary:#c8102e; --team-secondary:#1d428a;">  <div class="mini-court-lines"><div class="mini-3pt"></div><div class="mini-paint"></div></div>  <img src="/logos/LAC.svg" class="mini-watermark" alt="" loading="lazy">  
+            <a href="/players/keaton-wagler-5254165/" class="mini-player-node" style="left:50%; top:19%;" title="Keaton Wagler">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">PG</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/5254165.png" alt="Keaton Wagler" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Wagler</div>
+            </a>
+            <a href="/players/brandon-ingram-3913176/" class="mini-player-node" style="left:22%; top:47%;" title="Brandon Ingram">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">SG</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/3913176.png" alt="Brandon Ingram" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Ingram</div>
+            </a>
+            <a href="/players/aaron-gordon-3064290/" class="mini-player-node" style="left:78%; top:47%;" title="Aaron Gordon">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">SF</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/3064290.png" alt="Aaron Gordon" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Gordon</div>
+            </a>
+            <a href="/players/baba-miller-5075626/" class="mini-player-node" style="left:31%; top:78%;" title="Baba Miller">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">PF</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/5075626.png" alt="Baba Miller" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Miller</div>
+            </a>
+            <a href="/players/brook-lopez-3448/" class="mini-player-node" style="left:69%; top:78%;" title="Brook Lopez">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">C</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/3448.png" alt="Brook Lopez" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Lopez</div>
+            </a></div></div>
+                    <div class="col-6"><div class="text-center py-1 fw-bold border-bottom status-projected" style="font-size:0.65rem;">⚠️ PROJECTED</div><div class="mini-court-wrap" style="--team-primary:#002d62; --team-secondary:#fdbb30;">  <div class="mini-court-lines"><div class="mini-3pt"></div><div class="mini-paint"></div></div>  <img src="/logos/IND.svg" class="mini-watermark" alt="" loading="lazy">  
+            <a href="/players/andrew-nembhard-4395712/" class="mini-player-node" style="left:50%; top:19%;" title="Andrew Nembhard">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">PG</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4395712.png" alt="Andrew Nembhard" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Nembhard</div>
+            </a>
+            <a href="/players/kelly-oubre-jr-3133603/" class="mini-player-node" style="left:22%; top:47%;" title="Kelly Oubre">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">SG</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/3133603.png" alt="Kelly Oubre" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Oubre</div>
+            </a>
+            <a href="/players/aaron-nesmith-4396909/" class="mini-player-node" style="left:78%; top:47%;" title="Aaron Nesmith">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">SF</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4396909.png" alt="Aaron Nesmith" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Nesmith</div>
+            </a>
+            <a href="/players/pascal-siakam-3149673/" class="mini-player-node" style="left:31%; top:78%;" title="Pascal Siakam">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">PF</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/3149673.png" alt="Pascal Siakam" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Siakam</div>
+            </a>
+            <a href="/players/ivica-zubac-4017837/" class="mini-player-node" style="left:69%; top:78%;" title="Ivica Zubac">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">C</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4017837.png" alt="Ivica Zubac" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Zubac</div>
+            </a></div></div>
                 </div>
                 <div class="p-2 bg-light border-top d-flex justify-content-between">
                     <a href="/teams/la-clippers/live/" class="btn btn-sm btn-outline-success fw-bold" style="font-size:0.7rem;">🟢 LAC Live</a>
@@ -166,7 +494,7 @@
                     </div>
                     <div style="width:36%;">
                         <div class="badge bg-light text-dark border w-100 mb-1">MIA -1.5</div>
-                        <div class="badge bg-secondary w-100">O/U 230.5</div>
+                        <div class="badge bg-secondary w-100">O/U 229.5</div>
                     </div>
                     <div style="width:32%;">
                         <a href="/teams/dallas-mavericks/lineup/" class="text-decoration-none text-dark">
@@ -176,8 +504,98 @@
                     </div>
                 </div>
                 <div class="row g-0">
-                    <div class="col-6 border-end"><div class="text-center py-1 fw-bold border-bottom status-projected" style="font-size:0.65rem;">⚠️ PROJECTED</div><ul class="list-unstyled m-0"><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">PG</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/davion-mitchell/" class="text-dark fw-bold text-decoration-none">Davion Mitchell</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">SG</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/klay-thompson/" class="text-dark fw-bold text-decoration-none">Klay Thompson</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">SF</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/pelle-larsson/" class="text-dark fw-bold text-decoration-none">Pelle Larsson</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">PF</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/giannis-antetokounmpo/" class="text-dark fw-bold text-decoration-none">Giannis Antetokounmpo</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">C</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/bam-adebayo/" class="text-dark fw-bold text-decoration-none">Bam Adebayo</a></span></li></ul></div>
-                    <div class="col-6"><div class="text-center py-1 fw-bold border-bottom status-projected" style="font-size:0.65rem;">⚠️ PROJECTED</div><ul class="list-unstyled m-0"><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">PG</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/cooper-flagg/" class="text-dark fw-bold text-decoration-none">Cooper Flagg</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">SG</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/caleb-martin/" class="text-dark fw-bold text-decoration-none">Caleb Martin</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">SF</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/zaccharie-risacher/" class="text-dark fw-bold text-decoration-none">Zaccharie Risacher</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">PF</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/morez-johnson-jr/" class="text-dark fw-bold text-decoration-none">Morez Johnson Jr</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">C</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/daniel-gafford/" class="text-dark fw-bold text-decoration-none">Daniel Gafford</a></span></li></ul></div>
+                    <div class="col-6 border-end"><div class="text-center py-1 fw-bold border-bottom status-projected" style="font-size:0.65rem;">⚠️ PROJECTED</div><div class="mini-court-wrap" style="--team-primary:#98002e; --team-secondary:#f9a01b;">  <div class="mini-court-lines"><div class="mini-3pt"></div><div class="mini-paint"></div></div>  <img src="/logos/MIA.svg" class="mini-watermark" alt="" loading="lazy">  
+            <a href="/players/davion-mitchell-4278053/" class="mini-player-node" style="left:50%; top:19%;" title="Davion Mitchell">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">PG</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4278053.png" alt="Davion Mitchell" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Mitchell</div>
+            </a>
+            <a href="/players/klay-thompson-6475/" class="mini-player-node" style="left:22%; top:47%;" title="Klay Thompson">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">SG</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/6475.png" alt="Klay Thompson" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Thompson</div>
+            </a>
+            <a href="/players/pelle-larsson-4601025/" class="mini-player-node" style="left:78%; top:47%;" title="Pelle Larsson">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">SF</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4601025.png" alt="Pelle Larsson" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Larsson</div>
+            </a>
+            <a href="/players/giannis-antetokounmpo-3032977/" class="mini-player-node" style="left:31%; top:78%;" title="Giannis Antetokounmpo">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">PF</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/3032977.png" alt="Giannis Antetokounmpo" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Antetokounmpo</div>
+            </a>
+            <a href="/players/bam-adebayo-4066261/" class="mini-player-node" style="left:69%; top:78%;" title="Bam Adebayo">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">C</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4066261.png" alt="Bam Adebayo" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Adebayo</div>
+            </a></div></div>
+                    <div class="col-6"><div class="text-center py-1 fw-bold border-bottom status-projected" style="font-size:0.65rem;">⚠️ PROJECTED</div><div class="mini-court-wrap" style="--team-primary:#00538c; --team-secondary:#002b5e;">  <div class="mini-court-lines"><div class="mini-3pt"></div><div class="mini-paint"></div></div>  <img src="/logos/DAL.svg" class="mini-watermark" alt="" loading="lazy">  
+            <a href="/players/cooper-flagg-5041939/" class="mini-player-node" style="left:50%; top:19%;" title="Cooper Flagg">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">PG</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/5041939.png" alt="Cooper Flagg" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Flagg</div>
+            </a>
+            <a href="/players/caleb-martin-3138160/" class="mini-player-node" style="left:22%; top:47%;" title="Caleb Martin">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">SG</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/3138160.png" alt="Caleb Martin" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Martin</div>
+            </a>
+            <a href="/players/zaccharie-risacher-5211175/" class="mini-player-node" style="left:78%; top:47%;" title="Zaccharie Risacher">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">SF</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/5211175.png" alt="Zaccharie Risacher" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Risacher</div>
+            </a>
+            <a href="/players/morez-johnson-jr-4873153/" class="mini-player-node" style="left:31%; top:78%;" title="Morez Johnson Jr">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">PF</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4873153.png" alt="Morez Johnson Jr" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Jr</div>
+            </a>
+            <a href="/players/daniel-gafford-4278049/" class="mini-player-node" style="left:69%; top:78%;" title="Daniel Gafford">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">C</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4278049.png" alt="Daniel Gafford" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Gafford</div>
+            </a></div></div>
                 </div>
                 <div class="p-2 bg-light border-top d-flex justify-content-between">
                     <a href="/teams/miami-heat/live/" class="btn btn-sm btn-outline-success fw-bold" style="font-size:0.7rem;">🟢 MIA Live</a>
@@ -210,8 +628,98 @@
                     </div>
                 </div>
                 <div class="row g-0">
-                    <div class="col-6 border-end"><div class="text-center py-1 fw-bold border-bottom status-projected" style="font-size:0.65rem;">⚠️ PROJECTED</div><ul class="list-unstyled m-0"><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">PG</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/dylan-harper/" class="text-dark fw-bold text-decoration-none">Dylan Harper</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">SG</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/stephon-castle/" class="text-dark fw-bold text-decoration-none">Stephon Castle</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">SF</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/devin-vassell/" class="text-dark fw-bold text-decoration-none">Devin Vassell</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">PF</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/julian-champagnie/" class="text-dark fw-bold text-decoration-none">Julian Champagnie</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">C</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/victor-wembanyama/" class="text-dark fw-bold text-decoration-none">Victor Wembanyama</a></span></li></ul></div>
-                    <div class="col-6"><div class="text-center py-1 fw-bold border-bottom status-projected" style="font-size:0.65rem;">⚠️ PROJECTED</div><ul class="list-unstyled m-0"><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">PG</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/cam-spencer/" class="text-dark fw-bold text-decoration-none">Cam Spencer</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">SG</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/jaylen-wells/" class="text-dark fw-bold text-decoration-none">Jaylen Wells</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">SF</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/cedric-coward/" class="text-dark fw-bold text-decoration-none">Cedric Coward</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">PF</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/cameron-boozer/" class="text-dark fw-bold text-decoration-none">Cameron Boozer</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">C</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/zach-edey/" class="text-dark fw-bold text-decoration-none">Zach Edey</a></span></li></ul></div>
+                    <div class="col-6 border-end"><div class="text-center py-1 fw-bold border-bottom status-projected" style="font-size:0.65rem;">⚠️ PROJECTED</div><div class="mini-court-wrap" style="--team-primary:#000000; --team-secondary:#c4ced4;">  <div class="mini-court-lines"><div class="mini-3pt"></div><div class="mini-paint"></div></div>  <img src="/logos/SAS.svg" class="mini-watermark" alt="" loading="lazy">  
+            <a href="/players/dylan-harper-5037871/" class="mini-player-node" style="left:50%; top:19%;" title="Dylan Harper">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">PG</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/5037871.png" alt="Dylan Harper" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Harper</div>
+            </a>
+            <a href="/players/stephon-castle-4845367/" class="mini-player-node" style="left:22%; top:47%;" title="Stephon Castle">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">SG</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4845367.png" alt="Stephon Castle" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Castle</div>
+            </a>
+            <a href="/players/devin-vassell-4395630/" class="mini-player-node" style="left:78%; top:47%;" title="Devin Vassell">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">SF</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4395630.png" alt="Devin Vassell" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Vassell</div>
+            </a>
+            <a href="/players/julian-champagnie-4592479/" class="mini-player-node" style="left:31%; top:78%;" title="Julian Champagnie">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">PF</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4592479.png" alt="Julian Champagnie" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Champagnie</div>
+            </a>
+            <a href="/players/victor-wembanyama-5104157/" class="mini-player-node" style="left:69%; top:78%;" title="Victor Wembanyama">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">C</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/5104157.png" alt="Victor Wembanyama" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Wembanyama</div>
+            </a></div></div>
+                    <div class="col-6"><div class="text-center py-1 fw-bold border-bottom status-projected" style="font-size:0.65rem;">⚠️ PROJECTED</div><div class="mini-court-wrap" style="--team-primary:#5d76a9; --team-secondary:#12173f;">  <div class="mini-court-lines"><div class="mini-3pt"></div><div class="mini-paint"></div></div>  <img src="/logos/MEM.svg" class="mini-watermark" alt="" loading="lazy">  
+            <a href="/players/cam-spencer-4433083/" class="mini-player-node" style="left:50%; top:19%;" title="Cam Spencer">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">PG</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4433083.png" alt="Cam Spencer" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Spencer</div>
+            </a>
+            <a href="/players/jaylen-wells-5112087/" class="mini-player-node" style="left:22%; top:47%;" title="Jaylen Wells">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">SG</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/5112087.png" alt="Jaylen Wells" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Wells</div>
+            </a>
+            <a href="/players/cedric-coward-4903027/" class="mini-player-node" style="left:78%; top:47%;" title="Cedric Coward">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">SF</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4903027.png" alt="Cedric Coward" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Coward</div>
+            </a>
+            <a href="/players/cameron-boozer-5041935/" class="mini-player-node" style="left:31%; top:78%;" title="Cameron Boozer">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">PF</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/5041935.png" alt="Cameron Boozer" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Boozer</div>
+            </a>
+            <a href="/players/zach-edey-4600663/" class="mini-player-node" style="left:69%; top:78%;" title="Zach Edey">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">C</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4600663.png" alt="Zach Edey" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Edey</div>
+            </a></div></div>
                 </div>
                 <div class="p-2 bg-light border-top d-flex justify-content-between">
                     <a href="/teams/san-antonio-spurs/live/" class="btn btn-sm btn-outline-success fw-bold" style="font-size:0.7rem;">🟢 SAS Live</a>
@@ -244,8 +752,98 @@
                     </div>
                 </div>
                 <div class="row g-0">
-                    <div class="col-6 border-end"><div class="text-center py-1 fw-bold border-bottom status-projected" style="font-size:0.65rem;">⚠️ PROJECTED</div><ul class="list-unstyled m-0"><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">PG</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/tyler-herro/" class="text-dark fw-bold text-decoration-none">Tyler Herro</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">SG</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/brayden-burries/" class="text-dark fw-bold text-decoration-none">Brayden Burries</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">SF</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/aj-green/" class="text-dark fw-bold text-decoration-none">AJ Green</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">PF</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/pete-nance/" class="text-dark fw-bold text-decoration-none">Pete Nance</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">C</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/kelel-ware/" class="text-dark fw-bold text-decoration-none">Kel'el Ware</a></span></li></ul></div>
-                    <div class="col-6"><div class="text-center py-1 fw-bold border-bottom status-projected" style="font-size:0.65rem;">⚠️ PROJECTED</div><ul class="list-unstyled m-0"><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">PG</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/shai-gilgeous-alexander/" class="text-dark fw-bold text-decoration-none">Shai Gilgeous-Alexander</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">SG</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/jared-mccain/" class="text-dark fw-bold text-decoration-none">Jared McCain</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">SF</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/alex-caruso/" class="text-dark fw-bold text-decoration-none">Alex Caruso</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">PF</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/kenrich-williams/" class="text-dark fw-bold text-decoration-none">Kenrich Williams</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">C</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/isaiah-hartenstein/" class="text-dark fw-bold text-decoration-none">Isaiah Hartenstein</a></span></li></ul></div>
+                    <div class="col-6 border-end"><div class="text-center py-1 fw-bold border-bottom status-projected" style="font-size:0.65rem;">⚠️ PROJECTED</div><div class="mini-court-wrap" style="--team-primary:#00471b; --team-secondary:#eee1c6;">  <div class="mini-court-lines"><div class="mini-3pt"></div><div class="mini-paint"></div></div>  <img src="/logos/MIL.svg" class="mini-watermark" alt="" loading="lazy">  
+            <a href="/players/tyler-herro-4395725/" class="mini-player-node" style="left:50%; top:19%;" title="Tyler Herro">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">PG</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4395725.png" alt="Tyler Herro" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Herro</div>
+            </a>
+            <a href="/players/brayden-burries-5082206/" class="mini-player-node" style="left:22%; top:47%;" title="Brayden Burries">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">SG</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/5082206.png" alt="Brayden Burries" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Burries</div>
+            </a>
+            <a href="/players/aj-green-4397475/" class="mini-player-node" style="left:78%; top:47%;" title="AJ Green">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">SF</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4397475.png" alt="AJ Green" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Green</div>
+            </a>
+            <a href="/players/pete-nance-4397233/" class="mini-player-node" style="left:31%; top:78%;" title="Pete Nance">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">PF</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4397233.png" alt="Pete Nance" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Nance</div>
+            </a>
+            <a href="/players/kelel-ware-5105623/" class="mini-player-node" style="left:69%; top:78%;" title="Kel'el Ware">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">C</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/5105623.png" alt="Kel'el Ware" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Ware</div>
+            </a></div></div>
+                    <div class="col-6"><div class="text-center py-1 fw-bold border-bottom status-projected" style="font-size:0.65rem;">⚠️ PROJECTED</div><div class="mini-court-wrap" style="--team-primary:#007ac1; --team-secondary:#ef3b24;">  <div class="mini-court-lines"><div class="mini-3pt"></div><div class="mini-paint"></div></div>  <img src="/logos/OKC.svg" class="mini-watermark" alt="" loading="lazy">  
+            <a href="/players/shai-gilgeous-alexander-4278073/" class="mini-player-node" style="left:50%; top:19%;" title="Shai Gilgeous-Alexander">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">PG</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4278073.png" alt="Shai Gilgeous-Alexander" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Gilgeous-Alexander</div>
+            </a>
+            <a href="/players/jared-mccain-4683778/" class="mini-player-node" style="left:22%; top:47%;" title="Jared McCain">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">SG</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4683778.png" alt="Jared McCain" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">McCain</div>
+            </a>
+            <a href="/players/alex-caruso-2991350/" class="mini-player-node" style="left:78%; top:47%;" title="Alex Caruso">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">SF</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/2991350.png" alt="Alex Caruso" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Caruso</div>
+            </a>
+            <a href="/players/kenrich-williams-3133626/" class="mini-player-node" style="left:31%; top:78%;" title="Kenrich Williams">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">PF</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/3133626.png" alt="Kenrich Williams" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Williams</div>
+            </a>
+            <a href="/players/isaiah-hartenstein-4222252/" class="mini-player-node" style="left:69%; top:78%;" title="Isaiah Hartenstein">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">C</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4222252.png" alt="Isaiah Hartenstein" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Hartenstein</div>
+            </a></div></div>
                 </div>
                 <div class="p-2 bg-light border-top d-flex justify-content-between">
                     <a href="/teams/milwaukee-bucks/live/" class="btn btn-sm btn-outline-success fw-bold" style="font-size:0.7rem;">🟢 MIL Live</a>
@@ -278,8 +876,98 @@
                     </div>
                 </div>
                 <div class="row g-0">
-                    <div class="col-6 border-end"><div class="text-center py-1 fw-bold border-bottom status-projected" style="font-size:0.65rem;">⚠️ PROJECTED</div><ul class="list-unstyled m-0"><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">PG</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/mikel-brown-jr/" class="text-dark fw-bold text-decoration-none">Mikel Brown Jr</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">SG</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/danny-wolf/" class="text-dark fw-bold text-decoration-none">Danny Wolf</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">SF</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/trey-murphy-iii/" class="text-dark fw-bold text-decoration-none">Trey Murphy</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">PF</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/julius-randle/" class="text-dark fw-bold text-decoration-none">Julius Randle</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">C</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/dayron-sharpe/" class="text-dark fw-bold text-decoration-none">Day'Ron Sharpe</a></span></li></ul></div>
-                    <div class="col-6"><div class="text-center py-1 fw-bold border-bottom status-projected" style="font-size:0.65rem;">⚠️ PROJECTED</div><ul class="list-unstyled m-0"><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">PG</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/ja-morant/" class="text-dark fw-bold text-decoration-none">Ja Morant</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">SG</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/damian-lillard/" class="text-dark fw-bold text-decoration-none">Damian Lillard</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">SF</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/deni-avdija/" class="text-dark fw-bold text-decoration-none">Deni Avdija</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">PF</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/toumani-camara/" class="text-dark fw-bold text-decoration-none">Toumani Camara</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">C</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/donovan-clingan/" class="text-dark fw-bold text-decoration-none">Donovan Clingan</a></span></li></ul></div>
+                    <div class="col-6 border-end"><div class="text-center py-1 fw-bold border-bottom status-projected" style="font-size:0.65rem;">⚠️ PROJECTED</div><div class="mini-court-wrap" style="--team-primary:#000000; --team-secondary:#707271;">  <div class="mini-court-lines"><div class="mini-3pt"></div><div class="mini-paint"></div></div>  <img src="/logos/BKN.svg" class="mini-watermark" alt="" loading="lazy">  
+            <a href="/players/mikel-brown-jr-5101761/" class="mini-player-node" style="left:50%; top:19%;" title="Mikel Brown Jr">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">PG</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/5101761.png" alt="Mikel Brown Jr" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Jr</div>
+            </a>
+            <a href="/players/danny-wolf-5107173/" class="mini-player-node" style="left:22%; top:47%;" title="Danny Wolf">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">SG</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/5107173.png" alt="Danny Wolf" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Wolf</div>
+            </a>
+            <a href="/players/trey-murphy-iii-4397688/" class="mini-player-node" style="left:78%; top:47%;" title="Trey Murphy">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">SF</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4397688.png" alt="Trey Murphy" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Murphy</div>
+            </a>
+            <a href="/players/julius-randle-3064514/" class="mini-player-node" style="left:31%; top:78%;" title="Julius Randle">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">PF</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/3064514.png" alt="Julius Randle" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Randle</div>
+            </a>
+            <a href="/players/dayron-sharpe-4432194/" class="mini-player-node" style="left:69%; top:78%;" title="Day'Ron Sharpe">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">C</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4432194.png" alt="Day'Ron Sharpe" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Sharpe</div>
+            </a></div></div>
+                    <div class="col-6"><div class="text-center py-1 fw-bold border-bottom status-projected" style="font-size:0.65rem;">⚠️ PROJECTED</div><div class="mini-court-wrap" style="--team-primary:#e03a3e; --team-secondary:#000000;">  <div class="mini-court-lines"><div class="mini-3pt"></div><div class="mini-paint"></div></div>  <img src="/logos/POR.svg" class="mini-watermark" alt="" loading="lazy">  
+            <a href="/players/ja-morant-4279888/" class="mini-player-node" style="left:50%; top:19%;" title="Ja Morant">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">PG</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4279888.png" alt="Ja Morant" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Morant</div>
+            </a>
+            <a href="/players/damian-lillard-6606/" class="mini-player-node" style="left:22%; top:47%;" title="Damian Lillard">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">SG</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/6606.png" alt="Damian Lillard" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Lillard</div>
+            </a>
+            <a href="/players/deni-avdija-4683021/" class="mini-player-node" style="left:78%; top:47%;" title="Deni Avdija">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">SF</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4683021.png" alt="Deni Avdija" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Avdija</div>
+            </a>
+            <a href="/players/toumani-camara-4431736/" class="mini-player-node" style="left:31%; top:78%;" title="Toumani Camara">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">PF</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4431736.png" alt="Toumani Camara" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Camara</div>
+            </a>
+            <a href="/players/donovan-clingan-5105565/" class="mini-player-node" style="left:69%; top:78%;" title="Donovan Clingan">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">C</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/5105565.png" alt="Donovan Clingan" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Clingan</div>
+            </a></div></div>
                 </div>
                 <div class="p-2 bg-light border-top d-flex justify-content-between">
                     <a href="/teams/brooklyn-nets/live/" class="btn btn-sm btn-outline-success fw-bold" style="font-size:0.7rem;">🟢 BKN Live</a>
@@ -312,8 +1000,98 @@
                     </div>
                 </div>
                 <div class="row g-0">
-                    <div class="col-6 border-end"><div class="text-center py-1 fw-bold border-bottom status-projected" style="font-size:0.65rem;">⚠️ PROJECTED</div><ul class="list-unstyled m-0"><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">PG</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/tyrese-maxey/" class="text-dark fw-bold text-decoration-none">Tyrese Maxey</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">SG</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/vj-edgecombe/" class="text-dark fw-bold text-decoration-none">VJ Edgecombe</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">SF</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/jaylen-brown/" class="text-dark fw-bold text-decoration-none">Jaylen Brown</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">PF</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/lebron-james/" class="text-dark fw-bold text-decoration-none">LeBron James</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">C</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/joel-embiid/" class="text-dark fw-bold text-decoration-none">Joel Embiid</a></span></li></ul></div>
-                    <div class="col-6"><div class="text-center py-1 fw-bold border-bottom status-projected" style="font-size:0.65rem;">⚠️ PROJECTED</div><ul class="list-unstyled m-0"><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">PG</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/darius-acuff-jr/" class="text-dark fw-bold text-decoration-none">Darius Acuff Jr.</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">SG</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/zach-lavine/" class="text-dark fw-bold text-decoration-none">Zach LaVine</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">SF</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/deandre-hunter/" class="text-dark fw-bold text-decoration-none">De'Andre Hunter</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">PF</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/precious-achiuwa/" class="text-dark fw-bold text-decoration-none">Precious Achiuwa</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">C</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/domantas-sabonis/" class="text-dark fw-bold text-decoration-none">Domantas Sabonis</a></span></li></ul></div>
+                    <div class="col-6 border-end"><div class="text-center py-1 fw-bold border-bottom status-projected" style="font-size:0.65rem;">⚠️ PROJECTED</div><div class="mini-court-wrap" style="--team-primary:#006bb6; --team-secondary:#ed174c;">  <div class="mini-court-lines"><div class="mini-3pt"></div><div class="mini-paint"></div></div>  <img src="/logos/PHI.svg" class="mini-watermark" alt="" loading="lazy">  
+            <a href="/players/tyrese-maxey-4431678/" class="mini-player-node" style="left:50%; top:19%;" title="Tyrese Maxey">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">PG</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4431678.png" alt="Tyrese Maxey" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Maxey</div>
+            </a>
+            <a href="/players/vj-edgecombe-5124612/" class="mini-player-node" style="left:22%; top:47%;" title="VJ Edgecombe">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">SG</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/5124612.png" alt="VJ Edgecombe" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Edgecombe</div>
+            </a>
+            <a href="/players/jaylen-brown-3917376/" class="mini-player-node" style="left:78%; top:47%;" title="Jaylen Brown">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">SF</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/3917376.png" alt="Jaylen Brown" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Brown</div>
+            </a>
+            <a href="/players/lebron-james-1966/" class="mini-player-node" style="left:31%; top:78%;" title="LeBron James">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">PF</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/1966.png" alt="LeBron James" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">James</div>
+            </a>
+            <a href="/players/joel-embiid-3059318/" class="mini-player-node" style="left:69%; top:78%;" title="Joel Embiid">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">C</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/3059318.png" alt="Joel Embiid" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Embiid</div>
+            </a></div></div>
+                    <div class="col-6"><div class="text-center py-1 fw-bold border-bottom status-projected" style="font-size:0.65rem;">⚠️ PROJECTED</div><div class="mini-court-wrap" style="--team-primary:#5a2d81; --team-secondary:#63727a;">  <div class="mini-court-lines"><div class="mini-3pt"></div><div class="mini-paint"></div></div>  <img src="/logos/SAC.svg" class="mini-watermark" alt="" loading="lazy">  
+            <a href="/players/darius-acuff-jr-5142620/" class="mini-player-node" style="left:50%; top:19%;" title="Darius Acuff Jr.">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">PG</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/5142620.png" alt="Darius Acuff Jr." loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Jr.</div>
+            </a>
+            <a href="/players/zach-lavine-3064440/" class="mini-player-node" style="left:22%; top:47%;" title="Zach LaVine">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">SG</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/3064440.png" alt="Zach LaVine" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">LaVine</div>
+            </a>
+            <a href="/players/deandre-hunter-4065732/" class="mini-player-node" style="left:78%; top:47%;" title="De'Andre Hunter">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">SF</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4065732.png" alt="De'Andre Hunter" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Hunter</div>
+            </a>
+            <a href="/players/precious-achiuwa-4431679/" class="mini-player-node" style="left:31%; top:78%;" title="Precious Achiuwa">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">PF</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4431679.png" alt="Precious Achiuwa" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Achiuwa</div>
+            </a>
+            <a href="/players/domantas-sabonis-3155942/" class="mini-player-node" style="left:69%; top:78%;" title="Domantas Sabonis">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">C</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/3155942.png" alt="Domantas Sabonis" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Sabonis</div>
+            </a></div></div>
                 </div>
                 <div class="p-2 bg-light border-top d-flex justify-content-between">
                     <a href="/teams/philadelphia-76ers/live/" class="btn btn-sm btn-outline-success fw-bold" style="font-size:0.7rem;">🟢 PHI Live</a>
@@ -346,8 +1124,98 @@
                     </div>
                 </div>
                 <div class="row g-0">
-                    <div class="col-6 border-end"><div class="text-center py-1 fw-bold border-bottom status-projected" style="font-size:0.65rem;">⚠️ PROJECTED</div><ul class="list-unstyled m-0"><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">PG</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/fred-vanvleet/" class="text-dark fw-bold text-decoration-none">Fred VanVleet</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">SG</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/amen-thompson/" class="text-dark fw-bold text-decoration-none">Amen Thompson</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">SF</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/kevin-durant/" class="text-dark fw-bold text-decoration-none">Kevin Durant</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">PF</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/jabari-smith-jr/" class="text-dark fw-bold text-decoration-none">Jabari Smith Jr.</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">C</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/alperen-sengun/" class="text-dark fw-bold text-decoration-none">Alperen Sengun</a></span></li></ul></div>
-                    <div class="col-6"><div class="text-center py-1 fw-bold border-bottom status-projected" style="font-size:0.65rem;">⚠️ PROJECTED</div><ul class="list-unstyled m-0"><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">PG</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/luka-doncic/" class="text-dark fw-bold text-decoration-none">Luka Doncic</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">SG</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/austin-reaves/" class="text-dark fw-bold text-decoration-none">Austin Reaves</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">SF</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/matisse-thybulle/" class="text-dark fw-bold text-decoration-none">Matisse Thybulle</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">PF</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/jake-laravia/" class="text-dark fw-bold text-decoration-none">Jake LaRavia</a></span></li><li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between"><span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">C</span><span class="flex-grow-1 text-truncate" style="font-size:0.82rem;"><a href="/players/walker-kessler/" class="text-dark fw-bold text-decoration-none">Walker Kessler</a></span></li></ul></div>
+                    <div class="col-6 border-end"><div class="text-center py-1 fw-bold border-bottom status-projected" style="font-size:0.65rem;">⚠️ PROJECTED</div><div class="mini-court-wrap" style="--team-primary:#ce1141; --team-secondary:#000000;">  <div class="mini-court-lines"><div class="mini-3pt"></div><div class="mini-paint"></div></div>  <img src="/logos/HOU.svg" class="mini-watermark" alt="" loading="lazy">  
+            <a href="/players/fred-vanvleet-2991230/" class="mini-player-node" style="left:50%; top:19%;" title="Fred VanVleet">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">PG</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/2991230.png" alt="Fred VanVleet" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">VanVleet</div>
+            </a>
+            <a href="/players/amen-thompson-4684740/" class="mini-player-node" style="left:22%; top:47%;" title="Amen Thompson">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">SG</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4684740.png" alt="Amen Thompson" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Thompson</div>
+            </a>
+            <a href="/players/kevin-durant-3202/" class="mini-player-node" style="left:78%; top:47%;" title="Kevin Durant">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">SF</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/3202.png" alt="Kevin Durant" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Durant</div>
+            </a>
+            <a href="/players/jabari-smith-jr-4432639/" class="mini-player-node" style="left:31%; top:78%;" title="Jabari Smith Jr.">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">PF</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4432639.png" alt="Jabari Smith Jr." loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Jr.</div>
+            </a>
+            <a href="/players/alperen-sengun-4871144/" class="mini-player-node" style="left:69%; top:78%;" title="Alperen Sengun">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">C</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4871144.png" alt="Alperen Sengun" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Sengun</div>
+            </a></div></div>
+                    <div class="col-6"><div class="text-center py-1 fw-bold border-bottom status-projected" style="font-size:0.65rem;">⚠️ PROJECTED</div><div class="mini-court-wrap" style="--team-primary:#552583; --team-secondary:#fdb927;">  <div class="mini-court-lines"><div class="mini-3pt"></div><div class="mini-paint"></div></div>  <img src="/logos/LAL.svg" class="mini-watermark" alt="" loading="lazy">  
+            <a href="/players/luka-doncic-3945274/" class="mini-player-node" style="left:50%; top:19%;" title="Luka Doncic">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">PG</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/3945274.png" alt="Luka Doncic" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Doncic</div>
+            </a>
+            <a href="/players/austin-reaves-4066457/" class="mini-player-node" style="left:22%; top:47%;" title="Austin Reaves">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">SG</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4066457.png" alt="Austin Reaves" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Reaves</div>
+            </a>
+            <a href="/players/matisse-thybulle-3907498/" class="mini-player-node" style="left:78%; top:47%;" title="Matisse Thybulle">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">SF</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/3907498.png" alt="Matisse Thybulle" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Thybulle</div>
+            </a>
+            <a href="/players/jake-laravia-4592691/" class="mini-player-node" style="left:31%; top:78%;" title="Jake LaRavia">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">PF</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4592691.png" alt="Jake LaRavia" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">LaRavia</div>
+            </a>
+            <a href="/players/walker-kessler-4433136/" class="mini-player-node" style="left:69%; top:78%;" title="Walker Kessler">
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">C</span>
+                    <div class="mini-photo-ring">
+                        <img src="https://a.espncdn.com/i/headshots/nba/players/full/4433136.png" alt="Walker Kessler" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">Kessler</div>
+            </a></div></div>
                 </div>
                 <div class="p-2 bg-light border-top d-flex justify-content-between">
                     <a href="/teams/houston-rockets/live/" class="btn btn-sm btn-outline-success fw-bold" style="font-size:0.7rem;">🟢 HOU Live</a>
