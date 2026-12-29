@@ -1020,6 +1020,8 @@ def generate_home_page(daily_data, player_lookup, master_data):
         away_abbr, home_abbr = g["teams"][0], g["teams"][1]
         away_info = NBA_TEAMS.get(away_abbr, {"name": away_abbr, "slug": away_abbr.lower()})
         home_info = NBA_TEAMS.get(home_abbr, {"name": home_abbr, "slug": home_abbr.lower()})
+        away_color = away_info.get("primary", "#cccccc")
+        home_color = home_info.get("primary", "#cccccc")
         meta = g.get("meta") or {}
 
         away_r = (g.get("rosters") or {}).get(away_abbr) or {}
@@ -1032,7 +1034,7 @@ def generate_home_page(daily_data, player_lookup, master_data):
                     <span class="badge bg-dark">{g.get('status_detail', meta.get('time', 'TBD'))}</span>
                     <span class="text-muted fw-bold text-uppercase" style="font-size:0.65rem;">{g.get('venue', '')}</span>
                 </div>
-                <div class="p-2 d-flex align-items-center justify-content-between text-center border-bottom">
+                <div class="p-2 d-flex align-items-center justify-content-between text-center border-bottom" style="background: linear-gradient(90deg, {away_color}26 0%, {away_color}26 50%, {home_color}26 50%, {home_color}26 100%);">
                     <div style="width:32%;">
                         <a href="/teams/{away_info['slug']}/lineup/" class="text-decoration-none text-dark">
                             <img src="/logos/{away_abbr}.svg" style="width:42px; height:42px; object-fit:contain;" alt="{away_info['name']}">
