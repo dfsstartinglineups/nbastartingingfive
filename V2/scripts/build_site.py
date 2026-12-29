@@ -86,6 +86,29 @@ TEAM_MAP = {
 
 POSITIONS = ["PG", "SG", "SF", "PF", "C"]
 
+MINI_COURT_COORDS = [
+    (50, 19),  # PG
+    (22, 47),  # SG
+    (78, 47),  # SF
+    (31, 78),  # PF
+    (69, 78),  # C
+]
+
+FULL_COURT_COORDS = [
+    (50, 17),  # PG
+    (19, 44),  # SG
+    (81, 44),  # SF
+    (33, 77),  # PF
+    (67, 77),  # C
+]
+
+FALLBACK_SVG = (
+    "data:image/svg+xml;utf8,"
+    "<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'>"
+    "<path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/>"
+    "</svg>"
+)
+
 # ==========================================================
 # 2. UTILITIES
 # ==========================================================
@@ -142,7 +165,6 @@ def write_if_changed(file_path, new_content):
 def get_nba_slate_datetime():
     ny_tz = zoneinfo.ZoneInfo("America/New_York")
     now = datetime.now(ny_tz)
-    # Rollover at 4:00 AM ET so late West Coast games stay on the active slate
     if now.hour < 4:
         now = now - timedelta(days=1)
     return now
@@ -161,11 +183,6 @@ def fetch_espn_scoreboard(espn_date_str):
     return {"events": []}
 
 def should_scrape_bbm(espn_events, existing_daily_data, now_est):
-    """
-    Only hit Basketball Monster if:
-    1. Any game today is missing projected/confirmed starters (< 5 players for either team), OR
-    2. At least one game's tip-off is <= 60 minutes away (or currently in-progress) AND not yet verified for both teams.
-    """
     if not espn_events:
         return False, "No NBA games scheduled today."
 
@@ -186,7 +203,6 @@ def should_scrape_bbm(espn_events, existing_daily_data, now_est):
         game_id = f"{away_abbr}-{home_abbr}-{slate_date}"
         state = ((ev.get("status") or {}).get("type") or {}).get("state", "pre")
 
-        # Check cached rosters for this game
         cached_game = existing_games.get(game_id) or {}
         cached_rosters = cached_game.get("rosters") or {}
         away_players = (cached_rosters.get(away_abbr) or {}).get("players") or []
@@ -206,7 +222,6 @@ def should_scrape_bbm(espn_events, existing_daily_data, now_est):
         if state == "post" or both_verified:
             continue
 
-        # Check tip-off window (within 60 minutes)
         try:
             tip_utc = datetime.fromisoformat(ev["date"].replace("Z", "+00:00"))
             tip_est = tip_utc.astimezone(zoneinfo.ZoneInfo("America/New_York"))
@@ -224,10 +239,6 @@ def should_scrape_bbm(espn_events, existing_daily_data, now_est):
     return False, "All projected lineups are filled and all unstarted games are > 60 mins away."
 
 def should_update_season_stats(espn_events, state_data, today_str):
-    """
-    Runs once per day AFTER all games are finished (state == 'post'),
-    or immediately if player_master_data.json does not exist yet.
-    """
     if not os.path.exists(MASTER_PLAYERS_PATH):
         return True, "Initial build: player_master_data.json does not exist yet."
 
@@ -381,7 +392,6 @@ def sync_master_players():
             headshot = (ath.get("headshot") or {}).get("href") or f"https://a.espncdn.com/i/headshots/nba/players/full/{pid}.png"
             p_slug = f"{slugify(full_name)}-{pid}"
 
-            # Pull season averages from ESPN overview/statistics
             season_stats = master_data.get(pid, {}).get("season", {})
             try:
                 stat_url = f"https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/{pid}/overview"
@@ -421,7 +431,6 @@ def sync_master_players():
                 "season": season_stats,
             }
 
-            # Keep nba_card.html compatible players.json updated
             bot_players[pid] = {
                 "name": full_name,
                 "short_name": ath.get("shortName", full_name),
@@ -461,7 +470,6 @@ def build_daily_slate(today_str, espn_data, existing_daily, bbm_starters, bbm_ne
         old_game = existing_games.get(game_id) or {}
         old_meta = old_game.get("meta") or {}
 
-        # Tip-off time in ET
         try:
             dt_utc = datetime.fromisoformat(ev["date"].replace("Z", "+00:00"))
             dt_est = dt_utc.astimezone(ny_tz)
@@ -471,7 +479,6 @@ def build_daily_slate(today_str, espn_data, existing_daily, bbm_starters, bbm_ne
             game_time = "TBD"
             iso_date = today_str
 
-        # Odds Shield (keeps cached odds if ESPN drops them at tip-off)
         fresh_spread, fresh_total = "TBD", "TBD"
         if comp.get("odds"):
             o0 = comp["odds"][0]
@@ -524,7 +531,7 @@ def build_daily_slate(today_str, espn_data, existing_daily, bbm_starters, bbm_ne
     return daily_payload
 
 # ==========================================================
-# 7. SHARED HTML SHELL (NAVBAR, FOOTER, HEAD)
+# 7. SHARED HTML SHELL (NAVBAR, FOOTER, COURT CSS)
 # ==========================================================
 def render_page_shell(title, description, canonical_url, body_html, schema_dict=None, extra_scripts=""):
     schema_html = ""
@@ -547,6 +554,9 @@ def render_page_shell(title, description, canonical_url, body_html, schema_dict=
     <meta name="description" content="{description}">
     <link rel="canonical" href="{canonical_url}">
     <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@600&family=Oswald:wght@500;700&family=Montserrat:ital,wght@0,800;1,900&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     {schema_html}
     <style>
@@ -557,6 +567,61 @@ def render_page_shell(title, description, canonical_url, body_html, schema_dict=
         .lineup-card {{ background: #fff; border-radius: 10px; border: 1px solid #dee2e6; box-shadow: 0 2px 6px rgba(0,0,0,0.05); overflow: hidden; }}
         .status-official {{ background-color: #198754; color: #fff; }}
         .status-projected {{ background-color: #ffecb5; color: #212529; }}
+
+        /* --- MINI HALF-COURT (HOME PAGE CARDS) --- */
+        .mini-court-wrap {{
+            position: relative; width: 100%; height: 215px;
+            background-color: #eacc98;
+            background-image: repeating-linear-gradient(to right, rgba(0,0,0,0.04) 0px, rgba(0,0,0,0.04) 14px, rgba(255,255,255,0.04) 14px, rgba(255,255,255,0.04) 28px);
+            overflow: hidden; border-bottom: 3px solid var(--team-primary, #17408B);
+        }}
+        .mini-court-lines {{ position: absolute; inset: 6px 6px 0 6px; border: 1.5px solid var(--team-primary, #17408B); border-bottom: none; border-radius: 4px 4px 0 0; pointer-events: none; }}
+        .mini-paint {{ position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 36%; height: 42%; border: 1.5px solid var(--team-primary, #17408B); border-bottom: none; background: rgba(0,0,0,0.04); }}
+        .mini-3pt {{ position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 86%; height: 68%; border: 1.5px solid var(--team-primary, #17408B); border-bottom: none; border-radius: 50% 50% 0 0; }}
+        .mini-watermark {{ position: absolute; top: 46%; left: 50%; transform: translate(-50%, -50%); width: 58%; height: 58%; object-fit: contain; opacity: 0.22; filter: grayscale(40%); pointer-events: none; }}
+        .mini-player-node {{ position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; text-decoration: none; z-index: 5; max-width: 46%; }}
+        .mini-photo-wrap {{ position: relative; width: 38px; height: 38px; }}
+        .mini-photo-ring {{ width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--team-secondary, #C9082A); background: #2b2b2b; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.35); }}
+        .mini-photo-ring img {{ width: 112%; height: 112%; object-fit: cover; object-position: center 2px; }}
+        .mini-pos-badge {{ position: absolute; top: -4px; left: -5px; background: var(--team-primary, #17408B); color: #fff; border: 1.5px solid var(--team-secondary, #C9082A); font-size: 0.48rem; font-weight: 800; width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 6; }}
+        .mini-nameplate {{ margin-top: -5px; background: #fff; color: #111; font-size: 0.56rem; font-weight: 800; text-transform: uppercase; padding: 1px 5px; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 78px; z-index: 7; }}
+
+        /* --- FULL TACTICAL COURT CARD (TEAM LINEUP PAGE) --- */
+        .full-court-card {{
+            container-type: inline-size;
+            width: 100%; max-width: 680px; aspect-ratio: 1 / 1;
+            margin: 0 auto; position: relative; overflow: hidden;
+            background-color: #eacc98;
+            background-image: repeating-linear-gradient(to right, rgba(0,0,0,0.05) 0px, rgba(0,0,0,0.05) 4.6cqw, rgba(255,255,255,0.05) 4.6cqw, rgba(255,255,255,0.05) 9.2cqw);
+            border-top: 1.4cqw solid var(--team-primary, #17408B);
+            border-bottom: 1.4cqw solid var(--team-primary, #17408B);
+            border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+            display: flex; flex-direction: column; align-items: center; color: #111;
+        }}
+        .fc-glow {{ position: absolute; top: 0; left: 0; width: 100%; height: 32%; background: radial-gradient(ellipse at top, var(--team-primary, #17408B) 0%, transparent 70%); opacity: 0.15; z-index: 1; pointer-events: none; }}
+        .fc-header {{ width: 100%; padding: 2.8cqw 4.6cqw 1cqw; display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 10; }}
+        .fc-starting-tag {{ font-family: 'Teko', sans-serif; font-size: 3.7cqw; text-transform: uppercase; letter-spacing: 0.25cqw; line-height: 1; }}
+        .fc-team-title {{ font-family: 'Montserrat', sans-serif; font-weight: 900; font-style: italic; font-size: 6.8cqw; margin: 0; line-height: 0.92; text-transform: uppercase; color: var(--team-primary, #17408B); position: relative; z-index: 1; }}
+        .fc-team-title::before {{ content: attr(data-text); position: absolute; left: 0; top: 0; z-index: -1; -webkit-text-stroke: 0.55cqw #fff; text-shadow: 0.35cqw 0.35cqw 0 var(--team-secondary, #C9082A); }}
+        .fc-matchup {{ font-family: 'Oswald', sans-serif; font-size: 2.2cqw; color: #444; margin-top: 0.9cqw; text-transform: uppercase; letter-spacing: 0.18cqw; font-weight: 700; }}
+        .fc-logo {{ width: 13cqw; height: 13cqw; object-fit: contain; filter: drop-shadow(0 0.8cqw 1.6cqw rgba(0,0,0,0.3)); }}
+        .fc-court-scene {{ width: 100%; height: 78.5%; position: absolute; bottom: 0; display: flex; justify-content: center; align-items: flex-end; }}
+        .fc-court {{ width: 89%; height: 94%; position: relative; border: 0.38cqw solid var(--team-primary, #17408B); border-bottom: none; border-radius: 1cqw 1cqw 0 0; box-shadow: inset 0 0 4cqw rgba(0,0,0,0.1); }}
+        .fc-half-circle {{ position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%); width: 26%; height: 31%; border: 0.38cqw solid var(--team-primary, #17408B); border-radius: 50%; }}
+        .fc-3pt {{ position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 83%; height: 69%; border: 0.38cqw solid var(--team-primary, #17408B); border-bottom: none; border-radius: 50% 50% 0 0; clip-path: inset(0 0 10% 0); }}
+        .fc-corner-l {{ position: absolute; bottom: 0; left: 8.3%; width: 0.38cqw; height: 10%; background: var(--team-primary, #17408B); }}
+        .fc-corner-r {{ position: absolute; bottom: 0; right: 8.3%; width: 0.38cqw; height: 10%; background: var(--team-primary, #17408B); }}
+        .fc-ft-circle {{ position: absolute; bottom: 43.7%; left: 50%; transform: translateX(-50%); width: 12.5%; height: 7.5%; border: 0.38cqw solid var(--team-primary, #17408B); border-bottom: none; border-radius: 50% 50% 0 0; }}
+        .fc-paint {{ position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 33.3%; height: 43.7%; border: 0.38cqw solid var(--team-primary, #17408B); border-bottom: none; background: rgba(0,0,0,0.05); }}
+        .fc-watermark {{ position: absolute; top: 45%; left: 50%; transform: translate(-50%, -50%); width: 52%; height: 52%; object-fit: contain; opacity: 0.32; filter: grayscale(50%) brightness(85%); pointer-events: none; }}
+        .fc-player-node {{ position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; text-decoration: none; z-index: 10; transition: transform 0.15s ease; }}
+        .fc-player-node:hover {{ transform: translate(-50%, -53%) scale(1.04); }}
+        .fc-photo-wrap {{ position: relative; display: flex; justify-content: center; }}
+        .fc-photo-ring {{ width: 17.5cqw; height: 17.5cqw; border-radius: 50%; border: 0.55cqw solid var(--team-secondary, #C9082A); background: #222; overflow: hidden; box-shadow: 0 0.9cqw 2cqw rgba(0,0,0,0.4); }}
+        .fc-photo-ring img {{ width: 115%; height: 115%; object-fit: cover; object-position: center 0.4cqw; }}
+        .fc-pos-badge {{ position: absolute; top: -0.7cqw; left: -0.7cqw; width: 5.3cqw; height: 5.3cqw; border-radius: 50%; background: var(--team-primary, #17408B); color: #fff; border: 0.35cqw solid var(--team-secondary, #C9082A); display: flex; align-items: center; justify-content: center; font-family: 'Teko', sans-serif; font-size: 2.6cqw; font-weight: 700; z-index: 15; }}
+        .fc-num-badge {{ position: absolute; top: -0.7cqw; right: -0.7cqw; width: 5.3cqw; height: 5.3cqw; border-radius: 50%; background: #fff; color: #111; border: 0.35cqw solid var(--team-secondary, #C9082A); display: flex; align-items: center; justify-content: center; font-family: 'Teko', sans-serif; font-size: 2.8cqw; font-weight: 700; z-index: 15; }}
+        .fc-nameplate {{ margin-top: -2.2cqw; background: #fff; color: #111; padding: 0.7cqw 2cqw; border-radius: 0.7cqw; font-family: 'Montserrat', sans-serif; font-size: 2.1cqw; font-weight: 900; font-style: italic; text-transform: uppercase; white-space: nowrap; box-shadow: 0 0.4cqw 0.9cqw rgba(0,0,0,0.3); z-index: 14; }}
     </style>
 </head>
 <body>
@@ -585,7 +650,7 @@ def render_page_shell(title, description, canonical_url, body_html, schema_dict=
 </html>"""
 
 # ==========================================================
-# 8. STATIC HTML GENERATORS (HOME, TEAMS, LIVE, PLAYERS)
+# 8. COURT GRAPHIC RENDERERS (MINI & FULL)
 # ==========================================================
 def build_player_lookup(master_data):
     lookup = {}
@@ -593,29 +658,117 @@ def build_player_lookup(master_data):
         lookup[normalize_player_name(p.get("name", ""))] = p
     return lookup
 
-def render_lineup_list_html(players, is_official, player_lookup):
+def render_mini_court_html(team_abbr, players, is_official, player_lookup):
+    t_info = NBA_TEAMS.get(team_abbr, {"primary": "#17408B", "secondary": "#C9082A"})
+    primary = t_info["secondary"] if t_info["primary"].lower() == "#ffffff" else t_info["primary"]
+    secondary = t_info["secondary"]
+
     badge_cls = "status-official" if is_official else "status-projected"
     badge_lbl = "✅ OFFICIAL" if is_official else "⚠️ PROJECTED"
-    rows = []
-    for p in players[:5]:
-        name = p.get("name", "TBD")
-        pos = p.get("pos", "-")
-        matched = player_lookup.get(normalize_player_name(name))
-        if matched:
-            name_html = f'<a href="/players/{matched["slug"]}/" class="text-dark fw-bold text-decoration-none">{name}</a>'
+
+    nodes_html = []
+    for idx, p in enumerate(players[:5]):
+        x, y = MINI_COURT_COORDS[idx]
+        full_name = p.get("name", "TBD")
+        pos = p.get("pos") or POSITIONS[idx]
+        matched = player_lookup.get(normalize_player_name(full_name))
+
+        if full_name == "Waiting for Lineup":
+            short_lbl = "TBD"
         else:
-            name_html = f'<span class="fw-bold text-dark">{name}</span>'
-        rows.append(
-            f'<li class="px-2 py-1 border-bottom d-flex align-items-center justify-content-between">'
-            f'<span class="text-muted fw-bold" style="width:28px; font-size:0.75rem;">{pos}</span>'
-            f'<span class="flex-grow-1 text-truncate" style="font-size:0.82rem;">{name_html}</span>'
-            f'</li>'
-        )
+            parts = full_name.split()
+            short_lbl = parts[-1] if len(parts) > 1 else full_name
+
+        photo_url = matched.get("photo", FALLBACK_SVG) if matched else FALLBACK_SVG
+        href = f'/players/{matched["slug"]}/' if matched else "#"
+        tag_open = f'<a href="{href}" class="mini-player-node" style="left:{x}%; top:{y}%;" title="{full_name}">' if matched else f'<div class="mini-player-node" style="left:{x}%; top:{y}%;" title="{full_name}">'
+        tag_close = "</a>" if matched else "</div>"
+
+        nodes_html.append(f"""
+            {tag_open}
+                <div class="mini-photo-wrap">
+                    <span class="mini-pos-badge">{pos}</span>
+                    <div class="mini-photo-ring">
+                        <img src="{photo_url}" alt="{full_name}" loading="lazy" onerror="this.src='{FALLBACK_SVG}'">
+                    </div>
+                </div>
+                <div class="mini-nameplate">{short_lbl}</div>
+            {tag_close}""")
+
     return (
         f'<div class="text-center py-1 fw-bold border-bottom {badge_cls}" style="font-size:0.65rem;">{badge_lbl}</div>'
-        f'<ul class="list-unstyled m-0">{"".join(rows)}</ul>'
+        f'<div class="mini-court-wrap" style="--team-primary:{primary}; --team-secondary:{secondary};">'
+        f'  <div class="mini-court-lines"><div class="mini-3pt"></div><div class="mini-paint"></div></div>'
+        f'  <img src="/logos/{team_abbr}.svg" class="mini-watermark" alt="" loading="lazy">'
+        f'  {"".join(nodes_html)}'
+        f'</div>'
     )
 
+def render_full_court_card_html(team_abbr, players, is_official, matchup_text, player_lookup):
+    t_info = NBA_TEAMS.get(team_abbr, {"name": team_abbr, "primary": "#17408B", "secondary": "#C9082A"})
+    primary = t_info["secondary"] if t_info["primary"].lower() == "#ffffff" else t_info["primary"]
+    secondary = t_info["secondary"]
+    short_team = t_info["name"]
+
+    tag_text = "STARTING 5" if is_official else "PROJECTED 5"
+    tag_style = "color:#111; text-shadow: 1px 1px 0 rgba(255,255,255,0.5);" if is_official else "color:rgba(0,0,0,0.45);"
+
+    nodes_html = []
+    for idx, p in enumerate(players[:5]):
+        x, y = FULL_COURT_COORDS[idx]
+        full_name = p.get("name", "TBD")
+        pos = p.get("pos") or POSITIONS[idx]
+        matched = player_lookup.get(normalize_player_name(full_name))
+
+        display_name = full_name if len(full_name) <= 18 else full_name[:16] + "..."
+        photo_url = matched.get("photo", FALLBACK_SVG) if matched else FALLBACK_SVG
+        jersey = matched.get("jersey", "") if matched else ""
+        href = f'/players/{matched["slug"]}/' if matched else "#"
+
+        tag_open = f'<a href="{href}" class="fc-player-node" style="left:{x}%; top:{y}%;" title="{full_name}">' if matched else f'<div class="fc-player-node" style="left:{x}%; top:{y}%;" title="{full_name}">'
+        tag_close = "</a>" if matched else "</div>"
+        num_html = f'<div class="fc-num-badge">{jersey}</div>' if jersey else ""
+
+        nodes_html.append(f"""
+            {tag_open}
+                <div class="fc-photo-wrap">
+                    <div class="fc-pos-badge">{pos}</div>
+                    {num_html}
+                    <div class="fc-photo-ring">
+                        <img src="{photo_url}" alt="{full_name}" loading="lazy" onerror="this.src='{FALLBACK_SVG}'">
+                    </div>
+                </div>
+                <div class="fc-nameplate">{display_name}</div>
+            {tag_close}""")
+
+    return f"""
+    <div class="full-court-card" style="--team-primary:{primary}; --team-secondary:{secondary};">
+        <div class="fc-glow"></div>
+        <div class="fc-header">
+            <div>
+                <div class="fc-starting-tag" style="{tag_style}">{tag_text}</div>
+                <div class="fc-team-title" data-text="{short_team}">{short_team}</div>
+                <div class="fc-matchup">{matchup_text}</div>
+            </div>
+            <img class="fc-logo" src="/logos/{team_abbr}.svg" alt="{short_team}">
+        </div>
+        <div class="fc-court-scene">
+            <div class="fc-court">
+                <div class="fc-half-circle"></div>
+                <div class="fc-3pt"></div>
+                <div class="fc-corner-l"></div>
+                <div class="fc-corner-r"></div>
+                <div class="fc-ft-circle"></div>
+                <div class="fc-paint"></div>
+                <img class="fc-watermark" src="/logos/{team_abbr}.svg" alt="">
+                {"".join(nodes_html)}
+            </div>
+        </div>
+    </div>"""
+
+# ==========================================================
+# 9. STATIC HTML GENERATORS (HOME, TEAMS, LIVE, PLAYERS)
+# ==========================================================
 def generate_home_page(daily_data, player_lookup):
     games = daily_data.get("games") or []
     news = (daily_data.get("player_news") or [])[:15]
@@ -656,8 +809,8 @@ def generate_home_page(daily_data, player_lookup):
                     </div>
                 </div>
                 <div class="row g-0">
-                    <div class="col-6 border-end">{render_lineup_list_html(away_r.get('players', []), away_r.get('is_official', False), player_lookup)}</div>
-                    <div class="col-6">{render_lineup_list_html(home_r.get('players', []), home_r.get('is_official', False), player_lookup)}</div>
+                    <div class="col-6 border-end">{render_mini_court_html(away_abbr, away_r.get('players', []), away_r.get('is_official', False), player_lookup)}</div>
+                    <div class="col-6">{render_mini_court_html(home_abbr, home_r.get('players', []), home_r.get('is_official', False), player_lookup)}</div>
                 </div>
                 <div class="p-2 bg-light border-top d-flex justify-content-between">
                     <a href="/teams/{away_info['slug']}/live/" class="btn btn-sm btn-outline-success fw-bold" style="font-size:0.7rem;">🟢 {away_abbr} Live</a>
@@ -742,37 +895,42 @@ def generate_team_pages(daily_data, master_data, player_lookup):
         )
         urls.append(hub_url)
 
-        # 2. /teams/{slug}/lineup/index.html
+        # 2. /teams/{slug}/lineup/index.html (Full Tactical Court Card)
         if game:
             r_node = (game.get("rosters") or {}).get(abbr) or {}
-            opp_abbr = game["teams"][1] if game["teams"][0] == abbr else game["teams"][0]
-            opp_name = NBA_TEAMS.get(opp_abbr, {}).get("full_name", opp_abbr)
-            lineup_block = render_lineup_list_html(r_node.get("players", []), r_node.get("is_official", False), player_lookup)
-            matchup_note = f"vs {opp_name} • {game.get('meta', {}).get('time', 'TBD')} • {game.get('venue', '')}"
+            is_home = game["teams"][1] == abbr
+            opp_abbr = game["teams"][0] if is_home else game["teams"][1]
+            opp_short = NBA_TEAMS.get(opp_abbr, {}).get("name", opp_abbr)
+            opp_full = NBA_TEAMS.get(opp_abbr, {}).get("full_name", opp_abbr)
+            card_matchup = f"{'VS' if is_home else '@'} {opp_short}  |  {today_str}"
+            matchup_note = f"{'vs' if is_home else '@'} {opp_full} • {game.get('meta', {}).get('time', 'TBD')} • {game.get('venue', '')}"
+            lineup_block = render_full_court_card_html(
+                abbr, r_node.get("players", []), r_node.get("is_official", False), card_matchup, player_lookup
+            )
             schema = {
                 "@context": "https://schema.org",
                 "@type": "SportsEvent",
-                "name": f"{full_name} vs {opp_name}",
+                "name": f"{full_name} vs {opp_full}",
                 "startDate": game.get("iso_date", today_str),
                 "location": {"@type": "Place", "name": game.get("venue", "NBA Arena")},
             }
         else:
-            lineup_block = '<div class="p-4 text-center text-muted fw-bold">No game scheduled for today.</div>'
+            lineup_block = '<div class="lineup-card p-5 text-center text-muted fw-bold">No game scheduled for today. Check back on game day for the tactical starting 5.</div>'
             matchup_note = f"Off-Slate ({today_str})"
             schema = None
 
         lineup_body = f"""
         <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-            <div class="d-flex align-items-center gap-3">
-                <img src="/logos/{abbr}.svg" style="width:54px; height:54px; object-fit:contain;" alt="{full_name}">
-                <div>
-                    <h1 class="h4 fw-bold mb-0">{full_name} Starting Lineup</h1>
-                    <div class="text-muted small">{matchup_note}</div>
-                </div>
+            <div>
+                <h1 class="h4 fw-bold mb-0">{full_name} Starting Lineup</h1>
+                <div class="text-muted small">{matchup_note}</div>
             </div>
-            <a href="/teams/{slug}/live/" class="btn btn-sm btn-success fw-bold">🟢 Go to Live Stats</a>
+            <div class="d-flex gap-2">
+                <a href="/teams/{slug}/" class="btn btn-sm btn-outline-secondary fw-bold">Team Hub</a>
+                <a href="/teams/{slug}/live/" class="btn btn-sm btn-success fw-bold">🟢 Live Stats</a>
+            </div>
         </div>
-        <div class="lineup-card mb-4">{lineup_block}</div>"""
+        <div class="mb-4">{lineup_block}</div>"""
 
         lineup_url = f"{DOMAIN}/teams/{slug}/lineup/"
         write_if_changed(
@@ -867,7 +1025,6 @@ def generate_team_pages(daily_data, master_data, player_lookup):
     return urls
 
 def generate_player_pages(daily_data, master_data):
-    # Map normalized starter names to status for today's slate
     starter_status = {}
     for g in daily_data.get("games") or []:
         for abbr, r_node in (g.get("rosters") or {}).items():
@@ -882,7 +1039,6 @@ def generate_player_pages(daily_data, master_data):
     for pid, p in master_data.items():
         slug = p.get("slug") or f"{slugify(p.get('name', 'player'))}-{pid}"
         name = p.get("name", "Unknown")
-        team_abbr = p.get("team_abbr", "")
         team_name = p.get("team_name", "NBA")
         team_slug = p.get("team_slug", "")
         season = p.get("season") or {}
@@ -942,7 +1098,7 @@ def generate_sitemap(all_urls):
     write_if_changed(SITEMAP_PATH, "\n".join([l for l in pretty.splitlines() if l.strip()]))
 
 # ==========================================================
-# 9. MAIN ORCHESTRATOR
+# 10. MAIN ORCHESTRATOR
 # ==========================================================
 def main():
     ny_tz = zoneinfo.ZoneInfo("America/New_York")
