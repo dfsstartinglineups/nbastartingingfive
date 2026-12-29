@@ -51,20 +51,19 @@
         .mini-paint { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 36%; height: 42%; border: 1.5px solid var(--team-primary, #17408B); border-bottom: none; background: rgba(0,0,0,0.04); }
         .mini-3pt { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 86%; height: 68%; border: 1.5px solid var(--team-primary, #17408B); border-bottom: none; border-radius: 50% 50% 0 0; }
         .mini-watermark { position: absolute; top: 46%; left: 50%; transform: translate(-50%, -50%); width: 58%; height: 58%; object-fit: contain; opacity: 0.22; filter: grayscale(40%); pointer-events: none; }
-        .mini-player-node { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; text-decoration: none; z-index: 5; width: 46%; }
-        .mini-photo-wrap { position: relative; width: 48px; height: 48px; }
-        .mini-photo-ring { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--team-secondary, #C9082A); background: #2b2b2b; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.35); display: flex; justify-content: center; align-items: flex-start; }
-        .mini-photo-ring img { width: 128%; height: 128%; object-fit: cover; object-position: center 1px; }
+        .mini-player-node { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; text-decoration: none; z-index: 5; }
+        .mini-photo-wrap { position: relative; width: 54px; height: 54px; }
+        .mini-photo-ring { width: 54px; height: 54px; border-radius: 50%; border: 2px solid var(--team-secondary, #C9082A); background: var(--team-primary, #17408B); overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.35); display: flex; justify-content: center; align-items: flex-start; }
+        .mini-photo-ring img { width: 135%; height: 135%; object-fit: cover; object-position: center 0px; }
         .mini-pos-badge { position: absolute; top: -4px; left: -6px; background: var(--team-primary, #17408B); color: #fff; border: 1.5px solid var(--team-secondary, #C9082A); font-size: 0.48rem; font-weight: 800; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 6; }
         .mini-num-badge { position: absolute; top: -4px; right: -6px; background: #fff; color: #111; border: 1.5px solid var(--team-secondary, #C9082A); font-size: 0.50rem; font-weight: 800; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 6; }
         .mini-nameplate {
-            margin-top: -4px; background: #fff; color: #111;
-            font-size: 0.50rem; font-weight: 800; text-transform: uppercase;
-            line-height: 1.08; text-align: center;
-            padding: 2px 4px; border-radius: 4px;
+            margin-top: -5px; background: #fff; color: #111;
+            font-size: 0.48rem; font-weight: 800; text-transform: uppercase;
+            line-height: 1.1; text-align: center;
+            padding: 2px 5px; border-radius: 4px;
             box-shadow: 0 1px 3px rgba(0,0,0,0.3);
-            white-space: normal; word-break: break-word;
-            max-width: 100%; z-index: 7;
+            white-space: nowrap; z-index: 7;
         }
 
         /* --- FULL TACTICAL COURT CARD (TEAM LINEUP PAGE) --- */
