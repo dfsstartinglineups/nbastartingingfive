@@ -8,6 +8,7 @@ import requests
 import xml.etree.ElementTree as ET
 from xml.dom import minidom
 from datetime import datetime, timedelta, timezone
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from bs4 import BeautifulSoup
 
 # ==========================================================
@@ -73,15 +74,26 @@ NBA_TEAMS = {
 }
 
 TEAM_MAP = {
-    "GS": "GSW", "GOLDEN STATE": "GSW", "GSW": "GSW",
-    "NO": "NOP", "NEW ORLEANS": "NOP", "NOP": "NOP", "NOH": "NOP", "NOR": "NOP",
-    "NY": "NYK", "NEW YORK": "NYK", "NYK": "NYK",
-    "SA": "SAS", "SAN ANTONIO": "SAS", "SAS": "SAS",
-    "PHO": "PHX", "PHOENIX": "PHX", "PHX": "PHX",
-    "UT": "UTA", "UTAH": "UTA", "UTA": "UTA",
-    "WSH": "WAS", "WASHINGTON": "WAS", "WAS": "WAS",
-    "BKO": "BKN", "BROOKLYN": "BKN", "BKN": "BKN",
-    "CHO": "CHA", "CHA": "CHA", "CHARLOTTE": "CHA",
+    "GS": "GSW", "GOLDEN STATE": "GSW", "GSW": "GSW", "WARRIORS": "GSW",
+    "NO": "NOP", "NEW ORLEANS": "NOP", "NOP": "NOP", "NOH": "NOP", "NOR": "NOP", "PELICANS": "NOP",
+    "NY": "NYK", "NEW YORK": "NYK", "NYK": "NYK", "KNICKS": "NYK",
+    "SA": "SAS", "SAN ANTONIO": "SAS", "SAS": "SAS", "SPURS": "SAS",
+    "PHO": "PHX", "PHOENIX": "PHX", "PHX": "PHX", "SUNS": "PHX",
+    "UT": "UTA", "UTAH": "UTA", "UTA": "UTA", "JAZZ": "UTA",
+    "WSH": "WAS", "WASHINGTON": "WAS", "WAS": "WAS", "WIZARDS": "WAS",
+    "BKO": "BKN", "BROOKLYN": "BKN", "BKN": "BKN", "NETS": "BKN",
+    "CHO": "CHA", "CHA": "CHA", "CHARLOTTE": "CHA", "HORNETS": "CHA",
+    "ATLANTA": "ATL", "HAWKS": "ATL", "BOSTON": "BOS", "CELTICS": "BOS",
+    "CHICAGO": "CHI", "BULLS": "CHI", "CLEVELAND": "CLE", "CAVALIERS": "CLE",
+    "DALLAS": "DAL", "MAVERICKS": "DAL", "DENVER": "DEN", "NUGGETS": "DEN",
+    "DETROIT": "DET", "PISTONS": "DET", "HOUSTON": "HOU", "ROCKETS": "HOU",
+    "INDIANA": "IND", "PACERS": "IND", "LA CLIPPERS": "LAC", "CLIPPERS": "LAC",
+    "LA LAKERS": "LAL", "LOS ANGELES LAKERS": "LAL", "LAKERS": "LAL",
+    "MEMPHIS": "MEM", "GRIZZLIES": "MEM", "MIAMI": "MIA", "HEAT": "MIA",
+    "MILWAUKEE": "MIL", "BUCKS": "MIL", "MINNESOTA": "MIN", "TIMBERWOLVES": "MIN",
+    "OKLAHOMA CITY": "OKC", "THUNDER": "OKC", "ORLANDO": "ORL", "MAGIC": "ORL",
+    "PHILADELPHIA": "PHI", "76ERS": "PHI", "PORTLAND": "POR", "TRAIL BLAZERS": "POR",
+    "SACRAMENTO": "SAC", "KINGS": "SAC", "TORONTO": "TOR", "RAPTORS": "TOR",
 }
 
 POSITIONS = ["PG", "SG", "SF", "PF", "C"]
@@ -115,8 +127,16 @@ FALLBACK_SVG = (
 def normalize_team(team_name):
     if not team_name:
         return ""
-    clean = re.sub(r"[\r\n\t\d\xa0]", "", str(team_name)).strip().upper()
-    return TEAM_MAP.get(clean, clean)
+    clean = re.sub(r"[\r\n\t\xa0]", "", str(team_name)).strip().upper()
+    clean = re.sub(r"^(VS\.?\s+|@\s+)", "", clean).strip()
+    if clean in TEAM_MAP:
+        return TEAM_MAP[clean]
+    if clean in NBA_TEAMS:
+        return clean
+    for abbr, info in NBA_TEAMS.items():
+        if info["full_name"].upper() == clean or info["name"].upper() == clean:
+            return abbr
+    return clean
 
 def slugify(text):
     if not text:
@@ -132,6 +152,22 @@ def normalize_player_name(name):
     name = re.sub(r"[.,']", "", name).replace("-", " ")
     name = re.sub(r"\s+(jr|sr|ii|iii|iv)$", "", name).strip()
     return re.sub(r"\s+", " ", name)
+
+def safe_float(val, default=0.0):
+    try:
+        return float(str(val).strip())
+    except Exception:
+        return default
+
+def calculate_fpts(pts, reb, ast, blk, stl, to, threepm):
+    fd = pts + (reb * 1.2) + (ast * 1.5) + (blk * 3.0) + (stl * 3.0) - to
+    dk = pts + (threepm * 0.5) + (reb * 1.25) + (ast * 1.5) + (blk * 2.0) + (stl * 2.0) - (to * 0.5)
+    doubles = sum(1 for x in (pts, reb, ast, blk, stl) if x >= 10)
+    if doubles >= 3:
+        dk += 3.0
+    elif doubles == 2:
+        dk += 1.5
+    return round(fd, 1), round(dk, 1)
 
 def load_json_safe(path, default=None):
     if default is None:
@@ -168,6 +204,10 @@ def get_nba_slate_datetime():
     if now.hour < 4:
         now = now - timedelta(days=1)
     return now
+
+def get_current_nba_season_year(dt):
+    # NBA season 2026-27 is labeled "2027" in ESPN's API
+    return dt.year + 1 if dt.month >= 10 else dt.year
 
 # ==========================================================
 # 3. ESPN SCOREBOARD & SMART GATES
@@ -363,18 +403,207 @@ def scrape_bbm_player_news():
     return extracted
 
 # ==========================================================
-# 5. ONCE-DAILY ESPN MASTER PLAYER & SEASON STATS SYNC
+# 5. ONCE-DAILY ESPN DEEP STATS SYNC (THREADED & CACHED)
 # ==========================================================
-def sync_master_players():
-    print("🔄 Running once-daily ESPN roster & season stats sync...")
+def extract_stat_row(names, vals):
+    mapped = dict(zip(names, vals))
+    return {
+        "gp": mapped.get("gamesPlayed", mapped.get("GP", "-")),
+        "min": mapped.get("avgMinutes", mapped.get("MIN", "-")),
+        "pts": mapped.get("avgPoints", mapped.get("PTS", "-")),
+        "reb": mapped.get("avgRebounds", mapped.get("REB", "-")),
+        "ast": mapped.get("avgAssists", mapped.get("AST", "-")),
+        "stl": mapped.get("avgSteals", mapped.get("STL", "-")),
+        "blk": mapped.get("avgBlocks", mapped.get("BLK", "-")),
+        "fg_pct": mapped.get("fieldGoalPct", mapped.get("FG%", "-")),
+        "tp_pct": mapped.get("threePointFieldGoalPct", mapped.get("3P%", "-")),
+    }
+
+def parse_splits_payload(s_json):
+    names = s_json.get("names") or []
+    home_split, away_split = {}, {}
+    opp_splits = {}
+    for cat in s_json.get("splitCategories") or []:
+        c_name = (cat.get("name") or "").lower()
+        for sp in cat.get("splits") or []:
+            lbl = (sp.get("displayName") or sp.get("abbreviation") or "").strip()
+            stats = sp.get("stats") or []
+            if not stats or not names:
+                continue
+            row = extract_stat_row(names, stats)
+            lbl_low = lbl.lower()
+            if lbl_low == "home":
+                home_split = row
+            elif lbl_low in ("away", "road"):
+                away_split = row
+            elif "opponent" in c_name or lbl_low.startswith("vs") or lbl_low.startswith("@"):
+                opp_abbr = normalize_team(lbl)
+                if opp_abbr in NBA_TEAMS:
+                    opp_splits[opp_abbr] = row
+    return home_split, away_split, opp_splits
+
+def aggregate_3yr_h2h(h2h_history, season_years):
+    agg = {}
+    for opp_abbr in NBA_TEAMS:
+        total_gp = 0.0
+        sums = {k: 0.0 for k in ("min", "pts", "reb", "ast", "stl", "blk", "fg_pct", "tp_pct")}
+        for yr in season_years:
+            yr_data = (h2h_history.get(str(yr)) or {}).get(opp_abbr)
+            if not yr_data:
+                continue
+            gp = safe_float(yr_data.get("gp"), 0.0)
+            if gp <= 0:
+                continue
+            total_gp += gp
+            for k in sums:
+                sums[k] += safe_float(yr_data.get(k), 0.0) * gp
+        if total_gp > 0:
+            agg[opp_abbr] = {
+                "gp": str(int(round(total_gp))),
+                "min": f"{sums['min'] / total_gp:.1f}",
+                "pts": f"{sums['pts'] / total_gp:.1f}",
+                "reb": f"{sums['reb'] / total_gp:.1f}",
+                "ast": f"{sums['ast'] / total_gp:.1f}",
+                "stl": f"{sums['stl'] / total_gp:.1f}",
+                "blk": f"{sums['blk'] / total_gp:.1f}",
+                "fg_pct": f"{sums['fg_pct'] / total_gp:.1f}",
+                "tp_pct": f"{sums['tp_pct'] / total_gp:.1f}",
+            }
+    return agg
+
+def fetch_single_player_deep(session, pid, base_info, existing_player, season_year):
+    time.sleep(0.06)  # Gentle pacing to stay well under ESPN rate limits
+    cur_season = existing_player.get("season") or {}
+    last_season = existing_player.get("last_season") or {}
+    home_split = existing_player.get("home_split") or {}
+    away_split = existing_player.get("away_split") or {}
+    h2h_history = dict(existing_player.get("h2h_history") or {})
+    last10 = existing_player.get("last10") or []
+
+    # 1. /stats -> Current Season & Last Season
+    try:
+        r = session.get(f"https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/{pid}/stats", timeout=8)
+        if r.status_code == 200:
+            s_json = r.json()
+            for cat in s_json.get("categories") or []:
+                if (cat.get("name") or "").lower() == "averages":
+                    names = cat.get("names") or []
+                    rows = cat.get("statistics") or []
+                    if rows:
+                        cur_season = extract_stat_row(names, rows[-1].get("stats") or [])
+                    if len(rows) >= 2:
+                        last_season = extract_stat_row(names, rows[-2].get("stats") or [])
+                    break
+    except Exception:
+        pass
+
+    # 2. /splits -> Current Season Home/Away + Opponent, plus cached prior 2 seasons
+    years_to_keep = [season_year, season_year - 1, season_year - 2]
+    for yr in years_to_keep:
+        yr_str = str(yr)
+        # Always refresh current season; only fetch prior seasons if not already cached
+        if yr != season_year and yr_str in h2h_history:
+            continue
+        try:
+            url = f"https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/{pid}/splits"
+            if yr != season_year:
+                url += f"?season={yr}"
+            r = session.get(url, timeout=8)
+            if r.status_code == 200:
+                h_sp, a_sp, opp_sp = parse_splits_payload(r.json())
+                if yr == season_year:
+                    if h_sp:
+                        home_split = h_sp
+                    if a_sp:
+                        away_split = a_sp
+                h2h_history[yr_str] = opp_sp
+            elif yr != season_year:
+                h2h_history[yr_str] = {}  # Cache empty so we don't retry rookies daily
+        except Exception:
+            pass
+
+    # Prune seasons older than 3 years
+    h2h_history = {str(y): h2h_history.get(str(y), {}) for y in years_to_keep}
+    h2h_3yr = aggregate_3yr_h2h(h2h_history, years_to_keep)
+
+    # 3. /gamelog -> Last 10 Games with FD & DK Points
+    try:
+        r = session.get(f"https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/{pid}/gamelog", timeout=8)
+        if r.status_code == 200:
+            g_json = r.json()
+            names = g_json.get("names") or []
+            events_meta = g_json.get("events") or {}
+            parsed_logs = []
+            for st in g_json.get("seasonTypes") or []:
+                for cat in st.get("categories") or []:
+                    for ev in cat.get("events") or []:
+                        eid = str(ev.get("eventId", ""))
+                        vals = ev.get("stats") or []
+                        if not eid or not vals or not names:
+                            continue
+                        m = dict(zip(names, vals))
+                        meta = events_meta.get(eid) or {}
+                        raw_dt = meta.get("gameDate", "")
+                        dt_short = raw_dt[5:10] if len(raw_dt) >= 10 else ""
+                        opp = normalize_team((meta.get("opponent") or {}).get("abbreviation", ""))
+                        ha = "@" if meta.get("atVs") == "@" else "vs"
+
+                        pts = safe_float(m.get("points", m.get("PTS", 0)))
+                        reb = safe_float(m.get("totalRebounds", m.get("REB", 0)))
+                        ast = safe_float(m.get("assists", m.get("AST", 0)))
+                        stl = safe_float(m.get("steals", m.get("STL", 0)))
+                        blk = safe_float(m.get("blocks", m.get("BLK", 0)))
+                        to = safe_float(m.get("turnovers", m.get("TO", 0)))
+                        tp_str = str(m.get("threePointFieldGoalsMade-threePointFieldGoalsAttempted", m.get("3PT", "0-0")))
+                        threepm = safe_float(tp_str.split("-")[0], 0.0)
+                        fd_pts, dk_pts = calculate_fpts(pts, reb, ast, blk, stl, to, threepm)
+
+                        parsed_logs.append({
+                            "date": dt_short,
+                            "opp": f"{ha} {opp}".strip(),
+                            "min": m.get("minutes", m.get("MIN", "0")),
+                            "pts": int(pts),
+                            "reb": int(reb),
+                            "ast": int(ast),
+                            "stl": int(stl),
+                            "blk": int(blk),
+                            "to": int(to),
+                            "fg": m.get("fieldGoalsMade-fieldGoalsAttempted", m.get("FG", "0-0")),
+                            "tp": tp_str,
+                            "fd": fd_pts,
+                            "dk": dk_pts,
+                        })
+            if parsed_logs:
+                last10 = parsed_logs[:10]
+    except Exception:
+        pass
+
+    base_info.update({
+        "season": cur_season,
+        "last_season": last_season,
+        "home_split": home_split,
+        "away_split": away_split,
+        "h2h_history": h2h_history,
+        "h2h_3yr": h2h_3yr,
+        "last10": last10,
+    })
+    return pid, base_info
+
+def sync_master_players(slate_dt):
+    print("🔄 Running once-daily ESPN roster & deep stats sync (5 threads)...")
     master_data = load_json_safe(MASTER_PLAYERS_PATH, {})
     bot_players = load_json_safe(BOT_PLAYERS_PATH, {})
+    season_year = get_current_nba_season_year(slate_dt)
 
+    session = requests.Session()
+    session.headers.update(HEADERS)
+
+    roster_queue = []
     for abbr, t_info in NBA_TEAMS.items():
         espn_id = t_info["espn_id"]
         roster_url = f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/{espn_id}/roster"
         try:
-            res = requests.get(roster_url, headers=HEADERS, timeout=10)
+            res = session.get(roster_url, timeout=10)
             if res.status_code != 200:
                 continue
             athletes = res.json().get("athletes") or []
@@ -392,33 +621,7 @@ def sync_master_players():
             headshot = (ath.get("headshot") or {}).get("href") or f"https://a.espncdn.com/i/headshots/nba/players/full/{pid}.png"
             p_slug = f"{slugify(full_name)}-{pid}"
 
-            season_stats = master_data.get(pid, {}).get("season", {})
-            try:
-                stat_url = f"https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/{pid}/overview"
-                s_res = requests.get(stat_url, headers=HEADERS, timeout=6)
-                if s_res.status_code == 200:
-                    s_json = s_res.json()
-                    stats_block = (s_json.get("statistics") or {})
-                    names = stats_block.get("names") or []
-                    splits = stats_block.get("splits") or []
-                    if names and splits:
-                        vals = splits[0].get("stats") or []
-                        mapped = dict(zip(names, vals))
-                        season_stats = {
-                            "gp": mapped.get("gamesPlayed", "-"),
-                            "min": mapped.get("avgMinutes", "-"),
-                            "pts": mapped.get("avgPoints", "-"),
-                            "reb": mapped.get("avgRebounds", "-"),
-                            "ast": mapped.get("avgAssists", "-"),
-                            "stl": mapped.get("avgSteals", "-"),
-                            "blk": mapped.get("avgBlocks", "-"),
-                            "fg_pct": mapped.get("fieldGoalPct", "-"),
-                            "tp_pct": mapped.get("threePointFieldGoalPct", "-"),
-                        }
-            except Exception:
-                pass
-
-            master_data[pid] = {
+            base_info = {
                 "id": pid,
                 "name": full_name,
                 "slug": p_slug,
@@ -428,9 +631,7 @@ def sync_master_players():
                 "pos": pos,
                 "jersey": jersey,
                 "photo": headshot,
-                "season": season_stats,
             }
-
             bot_players[pid] = {
                 "name": full_name,
                 "short_name": ath.get("shortName", full_name),
@@ -439,10 +640,23 @@ def sync_master_players():
                 "jersey": jersey,
                 "photo": headshot,
             }
+            roster_queue.append((pid, base_info))
+
+    with ThreadPoolExecutor(max_workers=5) as executor:
+        futures = [
+            executor.submit(fetch_single_player_deep, session, pid, base_info, master_data.get(pid) or {}, season_year)
+            for pid, base_info in roster_queue
+        ]
+        for fut in as_completed(futures):
+            try:
+                pid, updated = fut.result()
+                master_data[pid] = updated
+            except Exception as e:
+                print(f"⚠️ Player sync error: {e}")
 
     save_json(MASTER_PLAYERS_PATH, master_data)
     save_json(BOT_PLAYERS_PATH, bot_players)
-    print(f"✅ Synced {len(master_data)} NBA players to master data.")
+    print(f"✅ Synced {len(master_data)} NBA players with deep stats.")
     return master_data
 
 # ==========================================================
@@ -531,7 +745,7 @@ def build_daily_slate(today_str, espn_data, existing_daily, bbm_starters, bbm_ne
     return daily_payload
 
 # ==========================================================
-# 7. SHARED HTML SHELL (NAVBAR, FOOTER, COURT CSS)
+# 7. SHARED HTML SHELL (NAVBAR, FOOTER, TRADING-CARD CSS)
 # ==========================================================
 def render_page_shell(title, description, canonical_url, body_html, schema_dict=None, extra_scripts=""):
     schema_html = ""
@@ -568,6 +782,15 @@ def render_page_shell(title, description, canonical_url, body_html, schema_dict=
         .status-official {{ background-color: #198754; color: #fff; }}
         .status-projected {{ background-color: #ffecb5; color: #212529; }}
 
+        /* --- TRADING CARD REFRACTOR BACKGROUND --- */
+        .card-bg-refractor {{
+            background-color: var(--team-primary, #17408B);
+            background-image:
+                linear-gradient(135deg, rgba(255,255,255,0.35) 0%, transparent 42%, rgba(255,255,255,0.18) 52%, transparent 62%),
+                radial-gradient(circle at 50% 42%, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.08) 50%, rgba(0,0,0,0.45) 100%),
+                repeating-conic-gradient(from 0deg at 50% 55%, rgba(255,255,255,0.16) 0deg 12deg, transparent 12deg 24deg);
+        }}
+
         /* --- MINI HALF-COURT (HOME PAGE CARDS) --- */
         .mini-court-wrap {{
             position: relative; width: 100%; height: 235px;
@@ -581,33 +804,11 @@ def render_page_shell(title, description, canonical_url, body_html, schema_dict=
         .mini-watermark {{ position: absolute; top: 46%; left: 50%; transform: translate(-50%, -50%); width: 58%; height: 58%; object-fit: contain; opacity: 0.22; filter: grayscale(40%); pointer-events: none; }}
         .mini-player-node {{ position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; text-decoration: none; z-index: 5; }}
         .mini-photo-wrap {{ position: relative; width: 54px; height: 54px; }}
-        .mini-photo-ring {{
-            width: 54px; height: 54px; border-radius: 50%;
-            border: 2px solid var(--team-secondary, #C9082A);
-            background-color: var(--team-primary, #17408B);
-            background-image:
-                linear-gradient(135deg, rgba(255,255,255,0.35) 0%, transparent 42%, rgba(255,255,255,0.18) 52%, transparent 62%),
-                radial-gradient(circle at 50% 42%, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.08) 50%, rgba(0,0,0,0.45) 100%),
-                repeating-conic-gradient(from 0deg at 50% 55%, rgba(255,255,255,0.16) 0deg 12deg, transparent 12deg 24deg);
-            overflow: hidden;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.4), inset 0 0 8px rgba(0,0,0,0.4);
-            display: flex; justify-content: center; align-items: flex-start;
-        }}
-        .mini-photo-ring img {{
-            width: 135%; height: 135%;
-            object-fit: cover; object-position: center 0px;
-            filter: drop-shadow(0 2px 3px rgba(0,0,0,0.55));
-        }}
+        .mini-photo-ring {{ width: 54px; height: 54px; border-radius: 50%; border: 2px solid var(--team-secondary, #C9082A); overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.4), inset 0 0 8px rgba(0,0,0,0.4); display: flex; justify-content: center; align-items: flex-start; }}
+        .mini-photo-ring img {{ width: 135%; height: 135%; object-fit: cover; object-position: center 0px; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.55)); }}
         .mini-pos-badge {{ position: absolute; top: -4px; left: -6px; background: var(--team-primary, #17408B); color: #fff; border: 1.5px solid var(--team-secondary, #C9082A); font-size: 0.48rem; font-weight: 800; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 6; }}
         .mini-num-badge {{ position: absolute; top: -4px; right: -6px; background: #fff; color: #111; border: 1.5px solid var(--team-secondary, #C9082A); font-size: 0.50rem; font-weight: 800; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 6; }}
-        .mini-nameplate {{
-            margin-top: -5px; background: #fff; color: #111;
-            font-size: 0.48rem; font-weight: 800; text-transform: uppercase;
-            line-height: 1.1; text-align: center;
-            padding: 2px 5px; border-radius: 4px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.3);
-            white-space: nowrap; z-index: 7;
-        }}
+        .mini-nameplate {{ margin-top: -5px; background: #fff; color: #111; font-size: 0.48rem; font-weight: 800; text-transform: uppercase; line-height: 1.1; text-align: center; padding: 2px 5px; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.3); white-space: nowrap; z-index: 7; }}
 
         /* --- FULL TACTICAL COURT CARD (TEAM LINEUP PAGE) --- */
         .full-court-card {{
@@ -640,8 +841,8 @@ def render_page_shell(title, description, canonical_url, body_html, schema_dict=
         .fc-player-node {{ position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; text-decoration: none; z-index: 10; transition: transform 0.15s ease; }}
         .fc-player-node:hover {{ transform: translate(-50%, -53%) scale(1.04); }}
         .fc-photo-wrap {{ position: relative; display: flex; justify-content: center; }}
-        .fc-photo-ring {{ width: 17.5cqw; height: 17.5cqw; border-radius: 50%; border: 0.55cqw solid var(--team-secondary, #C9082A); background: #222; overflow: hidden; box-shadow: 0 0.9cqw 2cqw rgba(0,0,0,0.4); }}
-        .fc-photo-ring img {{ width: 115%; height: 115%; object-fit: cover; object-position: center 0.4cqw; }}
+        .fc-photo-ring {{ width: 17.5cqw; height: 17.5cqw; border-radius: 50%; border: 0.55cqw solid var(--team-secondary, #C9082A); overflow: hidden; box-shadow: 0 0.9cqw 2cqw rgba(0,0,0,0.4), inset 0 0 1.6cqw rgba(0,0,0,0.4); display: flex; justify-content: center; align-items: flex-start; }}
+        .fc-photo-ring img {{ width: 115%; height: 115%; object-fit: cover; object-position: center 0.4cqw; filter: drop-shadow(0 0.4cqw 0.6cqw rgba(0,0,0,0.55)); }}
         .fc-pos-badge {{ position: absolute; top: -0.7cqw; left: -0.7cqw; width: 5.3cqw; height: 5.3cqw; border-radius: 50%; background: var(--team-primary, #17408B); color: #fff; border: 0.35cqw solid var(--team-secondary, #C9082A); display: flex; align-items: center; justify-content: center; font-family: 'Teko', sans-serif; font-size: 2.6cqw; font-weight: 700; z-index: 15; }}
         .fc-num-badge {{ position: absolute; top: -0.7cqw; right: -0.7cqw; width: 5.3cqw; height: 5.3cqw; border-radius: 50%; background: #fff; color: #111; border: 0.35cqw solid var(--team-secondary, #C9082A); display: flex; align-items: center; justify-content: center; font-family: 'Teko', sans-serif; font-size: 2.8cqw; font-weight: 700; z-index: 15; }}
         .fc-nameplate {{ margin-top: -2.2cqw; background: #fff; color: #111; padding: 0.7cqw 2cqw; border-radius: 0.7cqw; font-family: 'Montserrat', sans-serif; font-size: 2.1cqw; font-weight: 900; font-style: italic; text-transform: uppercase; white-space: nowrap; box-shadow: 0 0.4cqw 0.9cqw rgba(0,0,0,0.3); z-index: 14; }}
@@ -697,7 +898,6 @@ def render_mini_court_html(team_abbr, players, is_official, player_lookup):
         matched = player_lookup.get(normalize_player_name(full_name))
 
         short_lbl = "TBD" if full_name == "Waiting for Lineup" else full_name
-
         photo_url = matched.get("photo", FALLBACK_SVG) if matched else FALLBACK_SVG
         jersey = matched.get("jersey", "") if matched else ""
         num_html = f'<span class="mini-num-badge">{jersey}</span>' if jersey else ""
@@ -710,7 +910,7 @@ def render_mini_court_html(team_abbr, players, is_official, player_lookup):
                 <div class="mini-photo-wrap">
                     <span class="mini-pos-badge">{pos}</span>
                     {num_html}
-                    <div class="mini-photo-ring">
+                    <div class="mini-photo-ring card-bg-refractor">
                         <img src="{photo_url}" alt="{full_name}" loading="lazy" onerror="this.src='{FALLBACK_SVG}'">
                     </div>
                 </div>
@@ -756,7 +956,7 @@ def render_full_court_card_html(team_abbr, players, is_official, matchup_text, p
                 <div class="fc-photo-wrap">
                     <div class="fc-pos-badge">{pos}</div>
                     {num_html}
-                    <div class="fc-photo-ring">
+                    <div class="fc-photo-ring card-bg-refractor">
                         <img src="{photo_url}" alt="{full_name}" loading="lazy" onerror="this.src='{FALLBACK_SVG}'">
                     </div>
                 </div>
@@ -917,7 +1117,7 @@ def generate_team_pages(daily_data, master_data, player_lookup):
         )
         urls.append(hub_url)
 
-        # 2. /teams/{slug}/lineup/index.html (Full Tactical Court Card)
+        # 2. /teams/{slug}/lineup/index.html (Focused Tactical Court Card)
         if game:
             r_node = (game.get("rosters") or {}).get(abbr) or {}
             is_home = game["teams"][1] == abbr
@@ -1046,9 +1246,25 @@ def generate_team_pages(daily_data, master_data, player_lookup):
 
     return urls
 
+def format_stat_tr(label, s):
+    if not s or not any(s.get(k) not in (None, "", "-") for k in ("pts", "reb", "ast")):
+        return f'<tr><td class="text-start fw-bold">{label}</td><td colspan="9" class="text-muted small">No data available</td></tr>'
+    return (
+        f'<tr>'
+        f'<td class="text-start fw-bold">{label}</td>'
+        f'<td>{s.get("gp", "-")}</td><td>{s.get("min", "-")}</td>'
+        f'<td class="fw-bold">{s.get("pts", "-")}</td><td>{s.get("reb", "-")}</td><td>{s.get("ast", "-")}</td>'
+        f'<td>{s.get("stl", "-")}</td><td>{s.get("blk", "-")}</td>'
+        f'<td>{s.get("fg_pct", "-")}</td><td>{s.get("tp_pct", "-")}</td>'
+        f'</tr>'
+    )
+
 def generate_player_pages(daily_data, master_data):
+    team_game_map = {}
     starter_status = {}
     for g in daily_data.get("games") or []:
+        for abbr in g.get("teams") or []:
+            team_game_map[abbr] = g
         for abbr, r_node in (g.get("rosters") or {}).items():
             for p in r_node.get("players") or []:
                 starter_status[normalize_player_name(p.get("name", ""))] = {
@@ -1057,40 +1273,200 @@ def generate_player_pages(daily_data, master_data):
                     "team": abbr,
                 }
 
+    news_map = {}
+    for n in daily_data.get("player_news") or []:
+        k = normalize_player_name(n.get("player_name", ""))
+        if k and k not in news_map:
+            news_map[k] = n
+
+    today_str = daily_data.get("date", "")
     urls = []
+
     for pid, p in master_data.items():
         slug = p.get("slug") or f"{slugify(p.get('name', 'player'))}-{pid}"
         name = p.get("name", "Unknown")
-        team_name = p.get("team_name", "NBA")
-        team_slug = p.get("team_slug", "")
-        season = p.get("season") or {}
+        norm_name = normalize_player_name(name)
+        team_abbr = p.get("team_abbr", "")
+        team_info = NBA_TEAMS.get(team_abbr, {"primary": "#17408B", "secondary": "#C9082A", "full_name": "NBA", "slug": ""})
+        primary = team_info["secondary"] if team_info["primary"].lower() == "#ffffff" else team_info["primary"]
+        secondary = team_info["secondary"]
+        team_name = p.get("team_name", team_info["full_name"])
+        team_slug = p.get("team_slug", team_info["slug"])
 
-        st = starter_status.get(normalize_player_name(name))
-        if st:
-            badge = '<span class="badge bg-success">✅ CONFIRMED STARTER</span>' if st["verified"] else '<span class="badge bg-warning text-dark">⚠️ PROJECTED STARTER</span>'
+        game = team_game_map.get(team_abbr)
+        st = starter_status.get(norm_name)
+        inj = news_map.get(norm_name) or {}
+        inj_badge = (inj.get("status_badge") or "").upper()
+        inj_desc = inj.get("description") or ""
+
+        # Determine matchup context
+        opp_abbr, opp_name, is_home, local_game_id = "", "", False, ""
+        if game:
+            local_game_id = game.get("id", "")
+            is_home = game["teams"][1] == team_abbr
+            opp_abbr = game["teams"][0] if is_home else game["teams"][1]
+            opp_name = NBA_TEAMS.get(opp_abbr, {}).get("full_name", opp_abbr)
+            matchup_phrase = f"{'against' if is_home else 'at'} the {opp_name} ({game.get('meta', {}).get('time', 'TBD')})"
         else:
+            matchup_phrase = ""
+
+        # Build Dynamic Blurb & Badge
+        if inj_badge == "OUT":
+            badge = '<span class="badge bg-danger">❌ OUT</span>'
+            blurb = f"<strong>{name}</strong> has been ruled <strong>OUT</strong> for today's game{(' ' + matchup_phrase) if matchup_phrase else ''}{(' (' + inj_desc + ')') if inj_desc else ''}."
+        elif inj_badge == "D":
+            badge = '<span class="badge bg-danger">⚠️ DOUBTFUL</span>'
+            blurb = f"<strong>{name}</strong> is listed as <strong>DOUBTFUL</strong>{(' ' + matchup_phrase) if matchup_phrase else ''}{(' due to ' + inj_desc) if inj_desc else ''}."
+        elif inj_badge == "Q":
+            badge = '<span class="badge bg-warning text-dark">❓ QUESTIONABLE</span>'
+            blurb = f"<strong>{name}</strong> is listed as <strong>QUESTIONABLE</strong>{(' ' + matchup_phrase) if matchup_phrase else ''}{(' (' + inj_desc + ')') if inj_desc else ''}. Check back closer to tip-off for official confirmation."
+        elif inj_badge == "P":
+            badge = '<span class="badge bg-info text-dark">✅ PROBABLE</span>'
+            blurb = f"<strong>{name}</strong> is listed as <strong>PROBABLE</strong> to play{(' ' + matchup_phrase) if matchup_phrase else ''}{(' (' + inj_desc + ')') if inj_desc else ''}."
+        elif st and st["verified"]:
+            badge = '<span class="badge bg-success">✅ CONFIRMED STARTER</span>'
+            blurb = f"<strong>{name}</strong> is <strong>IN</strong> and confirmed in the starting lineup for the {team_name} {matchup_phrase}."
+        elif st:
+            badge = '<span class="badge bg-warning text-dark">⚠️ PROJECTED STARTER</span>'
+            blurb = f"<strong>{name}</strong> is currently <strong>PROJECTED</strong> to start for the {team_name} {matchup_phrase}."
+        elif game:
             badge = '<span class="badge bg-secondary">ROTATION / BENCH</span>'
+            blurb = f"<strong>{name}</strong> is not projected to start for the {team_name} {matchup_phrase}, and is expected to come off the bench."
+        else:
+            badge = '<span class="badge bg-secondary">OFF-SLATE</span>'
+            blurb = f"The {team_name} do not have a game scheduled for {today_str}. Review {name}'s season averages and recent form below."
+
+        # Build Stats Comparison Rows
+        cur_s = p.get("season") or {}
+        last_s = p.get("last_season") or {}
+        home_s = p.get("home_split") or {}
+        away_s = p.get("away_split") or {}
+        h2h_map = p.get("h2h_3yr") or {}
+
+        split_rows = [
+            format_stat_tr("Current Season", cur_s),
+            format_stat_tr("Last Season", last_s),
+        ]
+        if game:
+            split_rows.append(format_stat_tr("Home Splits (Today)" if is_home else "Away Splits (Today)", home_s if is_home else away_s))
+            split_rows.append(format_stat_tr(f"vs. {opp_abbr} (Last 3 Seasons)", h2h_map.get(opp_abbr) or {}))
+        else:
+            split_rows.append(format_stat_tr("Home Splits", home_s))
+            split_rows.append(format_stat_tr("Away Splits", away_s))
+
+        # Build Last 10 Games Table
+        last10 = p.get("last10") or []
+        l10_rows = "".join([
+            f'<tr>'
+            f'<td>{g_row.get("date", "")}</td><td class="fw-bold">{g_row.get("opp", "")}</td>'
+            f'<td>{g_row.get("min", "0")}</td><td class="fw-bold">{g_row.get("pts", 0)}</td>'
+            f'<td>{g_row.get("reb", 0)}</td><td>{g_row.get("ast", 0)}</td>'
+            f'<td>{g_row.get("stl", 0)}</td><td>{g_row.get("blk", 0)}</td><td>{g_row.get("to", 0)}</td>'
+            f'<td>{g_row.get("fg", "-")}</td><td>{g_row.get("tp", "-")}</td>'
+            f'<td class="fw-bold text-primary">{g_row.get("fd", 0)}</td>'
+            f'<td class="fw-bold text-success">{g_row.get("dk", 0)}</td>'
+            f'</tr>'
+            for g_row in last10
+        ]) or '<tr><td colspan="13" class="text-muted py-3">No recent game logs available.</td></tr>'
 
         body = f"""
-        <div class="lineup-card p-4 mb-4">
+        <div class="lineup-card p-4 mb-4" style="--team-primary:{primary}; --team-secondary:{secondary};">
             <div class="d-flex align-items-center flex-wrap gap-3 mb-3">
-                <img src="{p.get('photo', '')}" style="width:96px; height:96px; border-radius:50%; object-fit:cover; border:2px solid #dee2e6;" alt="{name}">
+                <div class="card-bg-refractor d-flex justify-content-center align-items-start" style="width:96px; height:96px; border-radius:50%; border:3px solid var(--team-secondary); overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.25);">
+                    <img src="{p.get('photo', FALLBACK_SVG)}" style="width:120%; height:120%; object-fit:cover; filter:drop-shadow(0 2px 4px rgba(0,0,0,0.5));" alt="{name}" onerror="this.src='{FALLBACK_SVG}'">
+                </div>
                 <div>
                     <h1 class="h3 fw-bold mb-1">{name}</h1>
                     <div class="text-muted mb-2">{p.get('pos', '')} • #{p.get('jersey', '-')} • <a href="/teams/{team_slug}/lineup/" class="text-decoration-none fw-bold">{team_name}</a></div>
                     {badge}
                 </div>
             </div>
-            <h2 class="h6 fw-bold border-bottom pb-2 mt-3">Season Averages</h2>
-            <div class="row text-center g-2">
-                <div class="col-4 col-md-2"><div class="p-2 bg-light rounded"><div class="small text-muted">PTS</div><strong>{season.get('pts', '-')}</strong></div></div>
-                <div class="col-4 col-md-2"><div class="p-2 bg-light rounded"><div class="small text-muted">REB</div><strong>{season.get('reb', '-')}</strong></div></div>
-                <div class="col-4 col-md-2"><div class="p-2 bg-light rounded"><div class="small text-muted">AST</div><strong>{season.get('ast', '-')}</strong></div></div>
-                <div class="col-4 col-md-2"><div class="p-2 bg-light rounded"><div class="small text-muted">STL</div><strong>{season.get('stl', '-')}</strong></div></div>
-                <div class="col-4 col-md-2"><div class="p-2 bg-light rounded"><div class="small text-muted">BLK</div><strong>{season.get('blk', '-')}</strong></div></div>
-                <div class="col-4 col-md-2"><div class="p-2 bg-light rounded"><div class="small text-muted">FG%</div><strong>{season.get('fg_pct', '-')}</strong></div></div>
+            <div class="alert alert-light border mb-0" style="font-size:0.9rem;">{blurb}</div>
+        </div>
+
+        <div id="player-live-card" class="lineup-card mb-4 d-none">
+            <div class="p-2 px-3 bg-dark text-white d-flex justify-content-between align-items-center">
+                <span class="fw-bold">🟢 Live Game Stats</span>
+                <span id="player-live-clock" class="badge bg-success">LIVE</span>
+            </div>
+            <div id="player-live-body" class="p-3"></div>
+        </div>
+
+        <div class="lineup-card mb-4">
+            <div class="card-header bg-dark text-white fw-bold px-3 py-2">📊 Season, Home/Away &amp; 3-Year H2H Splits</div>
+            <div class="table-responsive">
+                <table class="table table-sm table-striped text-center mb-0">
+                    <thead class="table-light">
+                        <tr><th class="text-start">Split</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG%</th><th>3P%</th></tr>
+                    </thead>
+                    <tbody>{"".join(split_rows)}</tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="lineup-card mb-4">
+            <div class="card-header bg-dark text-white fw-bold px-3 py-2">🔥 Last 10 Games (with FD &amp; DK Fantasy Points)</div>
+            <div class="table-responsive">
+                <table class="table table-sm table-striped text-center mb-0">
+                    <thead class="table-light">
+                        <tr><th>Date</th><th>Opp</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>TO</th><th>FG</th><th>3PT</th><th class="text-primary">FD</th><th class="text-success">DK</th></tr>
+                    </thead>
+                    <tbody>{l10_rows}</tbody>
+                </table>
             </div>
         </div>"""
+
+        safe_js_name = name.replace('"', '\\"')
+        live_scripts = f"""
+        <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+        <script>
+          const P_GAME_ID = "{local_game_id}";
+          const P_TEAM = "{team_abbr}";
+          const P_NAME = "{safe_js_name}".toLowerCase().replace(/[.,']/g, '');
+          const P_DATE = "{today_str}";
+
+          function renderPlayerLive(game) {{
+            if (!game || !game.players || !game.players[P_TEAM]) return;
+            const entries = Object.entries(game.players[P_TEAM]);
+            const match = entries.find(([k]) => k.toLowerCase().replace(/[.,']/g, '') === P_NAME);
+            if (!match) return;
+            const s = match[1];
+            document.getElementById("player-live-card").classList.remove("d-none");
+            document.getElementById("player-live-clock").textContent = `${{game.clock || game.status}} • ${{game.away_score ?? 0}}-${{game.home_score ?? 0}}`;
+            const onCourt = s.is_on_court && game.status === 'in' ? '<span class="badge bg-success mb-2">🟢 ON COURT</span>' : '';
+            document.getElementById("player-live-body").innerHTML = `
+              ${{onCourt}}
+              <div class="row text-center g-2">
+                <div class="col-3 col-md"><div class="p-2 bg-light rounded"><div class="small text-muted">MIN</div><strong>${{s.MIN ?? 0}}</strong></div></div>
+                <div class="col-3 col-md"><div class="p-2 bg-light rounded"><div class="small text-muted">PTS</div><strong>${{s.PTS ?? 0}}</strong></div></div>
+                <div class="col-3 col-md"><div class="p-2 bg-light rounded"><div class="small text-muted">REB</div><strong>${{s.REB ?? 0}}</strong></div></div>
+                <div class="col-3 col-md"><div class="p-2 bg-light rounded"><div class="small text-muted">AST</div><strong>${{s.AST ?? 0}}</strong></div></div>
+                <div class="col-3 col-md"><div class="p-2 bg-light rounded"><div class="small text-muted">STL</div><strong>${{s.STL ?? 0}}</strong></div></div>
+                <div class="col-3 col-md"><div class="p-2 bg-light rounded"><div class="small text-muted">BLK</div><strong>${{s.BLK ?? 0}}</strong></div></div>
+                <div class="col-3 col-md"><div class="p-2 bg-light rounded"><div class="small text-primary">FD</div><strong class="text-primary">${{s.fd_pts ?? 0}}</strong></div></div>
+                <div class="col-3 col-md"><div class="p-2 bg-light rounded"><div class="small text-success">DK</div><strong class="text-success">${{s.dk_pts ?? 0}}</strong></div></div>
+              </div>`;
+          }}
+
+          if (P_GAME_ID) {{
+            firebase.initializeApp({{ databaseURL: "{FIREBASE_DB_URL}" }});
+            firebase.database().ref("live_games/" + P_GAME_ID).on("value", async (snap) => {{
+              const val = snap.val();
+              if (val) {{
+                renderPlayerLive(val);
+              }} else {{
+                try {{
+                  const res = await fetch(`/data/LIVE/live_${{P_DATE}}.json?v=${{Date.now()}}`);
+                  if (res.ok) {{
+                    const arch = await res.json();
+                    renderPlayerLive(arch[P_GAME_ID] || null);
+                  }}
+                }} catch (e) {{}}
+              }}
+            }});
+          }}
+        </script>"""
 
         p_url = f"{DOMAIN}/players/{slug}/"
         schema = {
@@ -1103,7 +1479,14 @@ def generate_player_pages(daily_data, master_data):
         }
         write_if_changed(
             os.path.join(PLAYERS_DIR, slug, "index.html"),
-            render_page_shell(f"Is {name} Starting Today? | {team_name} Lineup & Stats", f"Real-time starting lineup status and season stats for {name} ({team_name}).", p_url, body, schema_dict=schema),
+            render_page_shell(
+                f"Is {name} Starting Today? | {team_name} Lineup, Splits & Last 10 Games",
+                f"Real-time starting lineup status, injury updates, 3-year H2H splits, and last 10 game logs for {name} ({team_name}).",
+                p_url,
+                body,
+                schema_dict=schema,
+                extra_scripts=live_scripts,
+            ),
         )
         urls.append(p_url)
 
@@ -1142,11 +1525,11 @@ def main():
     bbm_starters = scrape_bbm_starters() if run_bbm else {}
     bbm_news = scrape_bbm_player_news() if run_bbm else []
 
-    # GATE 2: Season Stats (Once daily after all games are final)
+    # GATE 2: Deep Season Stats (Once daily after all games are final)
     run_stats, stats_reason = should_update_season_stats(espn_events, state_data, today_str)
     print(f"🔍 Stats Gate: {'RUN' if run_stats else 'SKIP'} ({stats_reason})")
     if run_stats:
-        master_data = sync_master_players()
+        master_data = sync_master_players(slate_dt)
         state_data["last_stats_date"] = today_str
         save_json(STATE_PATH, state_data)
     else:
