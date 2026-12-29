@@ -1,0 +1,44 @@
+name: Build NBA Starting Five V2
+
+on:
+  workflow_dispatch:        # Manual trigger from the GitHub Actions tab
+  repository_dispatch:      # Optional external pinger
+    types: [trigger-v2-build]
+
+permissions:
+  contents: write
+
+jobs:
+  build-v2:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Install libraries
+        run: |
+          pip install requests beautifulsoup4
+
+      - name: Run V2 Build Script
+        run: python V2/scripts/build_site.py
+
+      - name: Commit and Push V2 changes
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+
+          git add V2/
+
+          if ! git diff --quiet --staged; then
+            git commit -m "🏀 Auto-built NBA V2 static site [skip ci]"
+            git pull origin main --rebase --strategy-option=theirs
+            git push origin main
+          else
+            echo "No V2 changes detected. Skipping commit."
+          fi
