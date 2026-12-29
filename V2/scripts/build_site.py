@@ -580,10 +580,11 @@ def render_page_shell(title, description, canonical_url, body_html, schema_dict=
         .mini-3pt {{ position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 86%; height: 68%; border: 1.5px solid var(--team-primary, #17408B); border-bottom: none; border-radius: 50% 50% 0 0; }}
         .mini-watermark {{ position: absolute; top: 46%; left: 50%; transform: translate(-50%, -50%); width: 58%; height: 58%; object-fit: contain; opacity: 0.22; filter: grayscale(40%); pointer-events: none; }}
         .mini-player-node {{ position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; text-decoration: none; z-index: 5; width: 46%; }}
-        .mini-photo-wrap {{ position: relative; width: 38px; height: 38px; }}
-        .mini-photo-ring {{ width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--team-secondary, #C9082A); background: #2b2b2b; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.35); }}
-        .mini-photo-ring img {{ width: 112%; height: 112%; object-fit: cover; object-position: center 2px; }}
-        .mini-pos-badge {{ position: absolute; top: -4px; left: -5px; background: var(--team-primary, #17408B); color: #fff; border: 1.5px solid var(--team-secondary, #C9082A); font-size: 0.48rem; font-weight: 800; width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 6; }}
+        .mini-photo-wrap {{ position: relative; width: 48px; height: 48px; }}
+        .mini-photo-ring {{ width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--team-secondary, #C9082A); background: #2b2b2b; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.35); display: flex; justify-content: center; align-items: flex-start; }}
+        .mini-photo-ring img {{ width: 128%; height: 128%; object-fit: cover; object-position: center 1px; }}
+        .mini-pos-badge {{ position: absolute; top: -4px; left: -6px; background: var(--team-primary, #17408B); color: #fff; border: 1.5px solid var(--team-secondary, #C9082A); font-size: 0.48rem; font-weight: 800; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 6; }}
+        .mini-num-badge {{ position: absolute; top: -4px; right: -6px; background: #fff; color: #111; border: 1.5px solid var(--team-secondary, #C9082A); font-size: 0.50rem; font-weight: 800; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 6; }}
         .mini-nameplate {{
             margin-top: -4px; background: #fff; color: #111;
             font-size: 0.50rem; font-weight: 800; text-transform: uppercase;
@@ -684,6 +685,8 @@ def render_mini_court_html(team_abbr, players, is_official, player_lookup):
         short_lbl = "TBD" if full_name == "Waiting for Lineup" else full_name
 
         photo_url = matched.get("photo", FALLBACK_SVG) if matched else FALLBACK_SVG
+        jersey = matched.get("jersey", "") if matched else ""
+        num_html = f'<span class="mini-num-badge">{jersey}</span>' if jersey else ""
         href = f'/players/{matched["slug"]}/' if matched else "#"
         tag_open = f'<a href="{href}" class="mini-player-node" style="left:{x}%; top:{y}%;" title="{full_name}">' if matched else f'<div class="mini-player-node" style="left:{x}%; top:{y}%;" title="{full_name}">'
         tag_close = "</a>" if matched else "</div>"
@@ -692,6 +695,7 @@ def render_mini_court_html(team_abbr, players, is_official, player_lookup):
             {tag_open}
                 <div class="mini-photo-wrap">
                     <span class="mini-pos-badge">{pos}</span>
+                    {num_html}
                     <div class="mini-photo-ring">
                         <img src="{photo_url}" alt="{full_name}" loading="lazy" onerror="this.src='{FALLBACK_SVG}'">
                     </div>
