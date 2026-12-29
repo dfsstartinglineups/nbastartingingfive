@@ -10,8 +10,8 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Is Jarace Walker Starting Today? | Indiana Pacers Lineup & Stats</title>
-    <meta name="description" content="Real-time starting lineup status and season stats for Jarace Walker (Indiana Pacers).">
+    <title>Is Jarace Walker Starting Today? | Indiana Pacers Lineup, Splits & Last 10 Games</title>
+    <meta name="description" content="Real-time starting lineup status, injury updates, 3-year H2H splits, and last 10 game logs for Jarace Walker (Indiana Pacers).">
     <link rel="canonical" href="https://nbastartingfive.com/players/jarace-walker-5106060/">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,6 +40,15 @@
         .status-official { background-color: #198754; color: #fff; }
         .status-projected { background-color: #ffecb5; color: #212529; }
 
+        /* --- TRADING CARD REFRACTOR BACKGROUND --- */
+        .card-bg-refractor {
+            background-color: var(--team-primary, #17408B);
+            background-image:
+                linear-gradient(135deg, rgba(255,255,255,0.35) 0%, transparent 42%, rgba(255,255,255,0.18) 52%, transparent 62%),
+                radial-gradient(circle at 50% 42%, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.08) 50%, rgba(0,0,0,0.45) 100%),
+                repeating-conic-gradient(from 0deg at 50% 55%, rgba(255,255,255,0.16) 0deg 12deg, transparent 12deg 24deg);
+        }
+
         /* --- MINI HALF-COURT (HOME PAGE CARDS) --- */
         .mini-court-wrap {
             position: relative; width: 100%; height: 235px;
@@ -53,33 +62,11 @@
         .mini-watermark { position: absolute; top: 46%; left: 50%; transform: translate(-50%, -50%); width: 58%; height: 58%; object-fit: contain; opacity: 0.22; filter: grayscale(40%); pointer-events: none; }
         .mini-player-node { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; text-decoration: none; z-index: 5; }
         .mini-photo-wrap { position: relative; width: 54px; height: 54px; }
-        .mini-photo-ring {
-            width: 54px; height: 54px; border-radius: 50%;
-            border: 2px solid var(--team-secondary, #C9082A);
-            background-color: var(--team-primary, #17408B);
-            background-image:
-                linear-gradient(135deg, rgba(255,255,255,0.35) 0%, transparent 42%, rgba(255,255,255,0.18) 52%, transparent 62%),
-                radial-gradient(circle at 50% 42%, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.08) 50%, rgba(0,0,0,0.45) 100%),
-                repeating-conic-gradient(from 0deg at 50% 55%, rgba(255,255,255,0.16) 0deg 12deg, transparent 12deg 24deg);
-            overflow: hidden;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.4), inset 0 0 8px rgba(0,0,0,0.4);
-            display: flex; justify-content: center; align-items: flex-start;
-        }
-        .mini-photo-ring img {
-            width: 135%; height: 135%;
-            object-fit: cover; object-position: center 0px;
-            filter: drop-shadow(0 2px 3px rgba(0,0,0,0.55));
-        }
+        .mini-photo-ring { width: 54px; height: 54px; border-radius: 50%; border: 2px solid var(--team-secondary, #C9082A); overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.4), inset 0 0 8px rgba(0,0,0,0.4); display: flex; justify-content: center; align-items: flex-start; }
+        .mini-photo-ring img { width: 135%; height: 135%; object-fit: cover; object-position: center 0px; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.55)); }
         .mini-pos-badge { position: absolute; top: -4px; left: -6px; background: var(--team-primary, #17408B); color: #fff; border: 1.5px solid var(--team-secondary, #C9082A); font-size: 0.48rem; font-weight: 800; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 6; }
         .mini-num-badge { position: absolute; top: -4px; right: -6px; background: #fff; color: #111; border: 1.5px solid var(--team-secondary, #C9082A); font-size: 0.50rem; font-weight: 800; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 6; }
-        .mini-nameplate {
-            margin-top: -5px; background: #fff; color: #111;
-            font-size: 0.48rem; font-weight: 800; text-transform: uppercase;
-            line-height: 1.1; text-align: center;
-            padding: 2px 5px; border-radius: 4px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.3);
-            white-space: nowrap; z-index: 7;
-        }
+        .mini-nameplate { margin-top: -5px; background: #fff; color: #111; font-size: 0.48rem; font-weight: 800; text-transform: uppercase; line-height: 1.1; text-align: center; padding: 2px 5px; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.3); white-space: nowrap; z-index: 7; }
 
         /* --- FULL TACTICAL COURT CARD (TEAM LINEUP PAGE) --- */
         .full-court-card {
@@ -112,8 +99,8 @@
         .fc-player-node { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; text-decoration: none; z-index: 10; transition: transform 0.15s ease; }
         .fc-player-node:hover { transform: translate(-50%, -53%) scale(1.04); }
         .fc-photo-wrap { position: relative; display: flex; justify-content: center; }
-        .fc-photo-ring { width: 17.5cqw; height: 17.5cqw; border-radius: 50%; border: 0.55cqw solid var(--team-secondary, #C9082A); background: #222; overflow: hidden; box-shadow: 0 0.9cqw 2cqw rgba(0,0,0,0.4); }
-        .fc-photo-ring img { width: 115%; height: 115%; object-fit: cover; object-position: center 0.4cqw; }
+        .fc-photo-ring { width: 17.5cqw; height: 17.5cqw; border-radius: 50%; border: 0.55cqw solid var(--team-secondary, #C9082A); overflow: hidden; box-shadow: 0 0.9cqw 2cqw rgba(0,0,0,0.4), inset 0 0 1.6cqw rgba(0,0,0,0.4); display: flex; justify-content: center; align-items: flex-start; }
+        .fc-photo-ring img { width: 115%; height: 115%; object-fit: cover; object-position: center 0.4cqw; filter: drop-shadow(0 0.4cqw 0.6cqw rgba(0,0,0,0.55)); }
         .fc-pos-badge { position: absolute; top: -0.7cqw; left: -0.7cqw; width: 5.3cqw; height: 5.3cqw; border-radius: 50%; background: var(--team-primary, #17408B); color: #fff; border: 0.35cqw solid var(--team-secondary, #C9082A); display: flex; align-items: center; justify-content: center; font-family: 'Teko', sans-serif; font-size: 2.6cqw; font-weight: 700; z-index: 15; }
         .fc-num-badge { position: absolute; top: -0.7cqw; right: -0.7cqw; width: 5.3cqw; height: 5.3cqw; border-radius: 50%; background: #fff; color: #111; border: 0.35cqw solid var(--team-secondary, #C9082A); display: flex; align-items: center; justify-content: center; font-family: 'Teko', sans-serif; font-size: 2.8cqw; font-weight: 700; z-index: 15; }
         .fc-nameplate { margin-top: -2.2cqw; background: #fff; color: #111; padding: 0.7cqw 2cqw; border-radius: 0.7cqw; font-family: 'Montserrat', sans-serif; font-size: 2.1cqw; font-weight: 900; font-style: italic; text-transform: uppercase; white-space: nowrap; box-shadow: 0 0.4cqw 0.9cqw rgba(0,0,0,0.3); z-index: 14; }
@@ -130,23 +117,49 @@
 </nav>
 <main class="container">
     
-        <div class="lineup-card p-4 mb-4">
+        <div class="lineup-card p-4 mb-4" style="--team-primary:#002d62; --team-secondary:#fdbb30;">
             <div class="d-flex align-items-center flex-wrap gap-3 mb-3">
-                <img src="https://a.espncdn.com/i/headshots/nba/players/full/5106060.png" style="width:96px; height:96px; border-radius:50%; object-fit:cover; border:2px solid #dee2e6;" alt="Jarace Walker">
+                <div class="card-bg-refractor d-flex justify-content-center align-items-start" style="width:96px; height:96px; border-radius:50%; border:3px solid var(--team-secondary); overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.25);">
+                    <img src="https://a.espncdn.com/i/headshots/nba/players/full/5106060.png" style="width:120%; height:120%; object-fit:cover; filter:drop-shadow(0 2px 4px rgba(0,0,0,0.5));" alt="Jarace Walker" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                </div>
                 <div>
                     <h1 class="h3 fw-bold mb-1">Jarace Walker</h1>
                     <div class="text-muted mb-2">F • #5 • <a href="/teams/indiana-pacers/lineup/" class="text-decoration-none fw-bold">Indiana Pacers</a></div>
                     <span class="badge bg-secondary">ROTATION / BENCH</span>
                 </div>
             </div>
-            <h2 class="h6 fw-bold border-bottom pb-2 mt-3">Season Averages</h2>
-            <div class="row text-center g-2">
-                <div class="col-4 col-md-2"><div class="p-2 bg-light rounded"><div class="small text-muted">PTS</div><strong>5.4</strong></div></div>
-                <div class="col-4 col-md-2"><div class="p-2 bg-light rounded"><div class="small text-muted">REB</div><strong>4.0</strong></div></div>
-                <div class="col-4 col-md-2"><div class="p-2 bg-light rounded"><div class="small text-muted">AST</div><strong>1.6</strong></div></div>
-                <div class="col-4 col-md-2"><div class="p-2 bg-light rounded"><div class="small text-muted">STL</div><strong>0.4</strong></div></div>
-                <div class="col-4 col-md-2"><div class="p-2 bg-light rounded"><div class="small text-muted">BLK</div><strong>0.3</strong></div></div>
-                <div class="col-4 col-md-2"><div class="p-2 bg-light rounded"><div class="small text-muted">FG%</div><strong>36.7</strong></div></div>
+            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Jarace Walker</strong> is not projected to start for the Indiana Pacers against the LA Clippers (7:00 PM ET), and is expected to come off the bench.</div>
+        </div>
+
+        <div id="player-live-card" class="lineup-card mb-4 d-none">
+            <div class="p-2 px-3 bg-dark text-white d-flex justify-content-between align-items-center">
+                <span class="fw-bold">🟢 Live Game Stats</span>
+                <span id="player-live-clock" class="badge bg-success">LIVE</span>
+            </div>
+            <div id="player-live-body" class="p-3"></div>
+        </div>
+
+        <div class="lineup-card mb-4">
+            <div class="card-header bg-dark text-white fw-bold px-3 py-2">📊 Season, Home/Away &amp; 3-Year H2H Splits</div>
+            <div class="table-responsive">
+                <table class="table table-sm table-striped text-center mb-0">
+                    <thead class="table-light">
+                        <tr><th class="text-start">Split</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG%</th><th>3P%</th></tr>
+                    </thead>
+                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>24</td><td>15.8</td><td class="fw-bold">5.4</td><td>4.0</td><td>1.6</td><td>0.4</td><td>0.3</td><td>36.7</td><td>-</td></tr><tr><td class="text-start fw-bold">Last Season</td><td colspan="9" class="text-muted small">No data available</td></tr><tr><td class="text-start fw-bold">Home Splits (Today)</td><td colspan="9" class="text-muted small">No data available</td></tr><tr><td class="text-start fw-bold">vs. LAC (Last 3 Seasons)</td><td colspan="9" class="text-muted small">No data available</td></tr></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="lineup-card mb-4">
+            <div class="card-header bg-dark text-white fw-bold px-3 py-2">🔥 Last 10 Games (with FD &amp; DK Fantasy Points)</div>
+            <div class="table-responsive">
+                <table class="table table-sm table-striped text-center mb-0">
+                    <thead class="table-light">
+                        <tr><th>Date</th><th>Opp</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>TO</th><th>FG</th><th>3PT</th><th class="text-primary">FD</th><th class="text-success">DK</th></tr>
+                    </thead>
+                    <tbody><tr><td colspan="13" class="text-muted py-3">No recent game logs available.</td></tr></tbody>
+                </table>
             </div>
         </div>
 </main>
@@ -160,5 +173,54 @@
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
+        <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+        <script>
+          const P_GAME_ID = "LAC-IND-2026-12-29";
+          const P_TEAM = "IND";
+          const P_NAME = "Jarace Walker".toLowerCase().replace(/[.,']/g, '');
+          const P_DATE = "2026-12-29";
+
+          function renderPlayerLive(game) {
+            if (!game || !game.players || !game.players[P_TEAM]) return;
+            const entries = Object.entries(game.players[P_TEAM]);
+            const match = entries.find(([k]) => k.toLowerCase().replace(/[.,']/g, '') === P_NAME);
+            if (!match) return;
+            const s = match[1];
+            document.getElementById("player-live-card").classList.remove("d-none");
+            document.getElementById("player-live-clock").textContent = `${game.clock || game.status} • ${game.away_score ?? 0}-${game.home_score ?? 0}`;
+            const onCourt = s.is_on_court && game.status === 'in' ? '<span class="badge bg-success mb-2">🟢 ON COURT</span>' : '';
+            document.getElementById("player-live-body").innerHTML = `
+              ${onCourt}
+              <div class="row text-center g-2">
+                <div class="col-3 col-md"><div class="p-2 bg-light rounded"><div class="small text-muted">MIN</div><strong>${s.MIN ?? 0}</strong></div></div>
+                <div class="col-3 col-md"><div class="p-2 bg-light rounded"><div class="small text-muted">PTS</div><strong>${s.PTS ?? 0}</strong></div></div>
+                <div class="col-3 col-md"><div class="p-2 bg-light rounded"><div class="small text-muted">REB</div><strong>${s.REB ?? 0}</strong></div></div>
+                <div class="col-3 col-md"><div class="p-2 bg-light rounded"><div class="small text-muted">AST</div><strong>${s.AST ?? 0}</strong></div></div>
+                <div class="col-3 col-md"><div class="p-2 bg-light rounded"><div class="small text-muted">STL</div><strong>${s.STL ?? 0}</strong></div></div>
+                <div class="col-3 col-md"><div class="p-2 bg-light rounded"><div class="small text-muted">BLK</div><strong>${s.BLK ?? 0}</strong></div></div>
+                <div class="col-3 col-md"><div class="p-2 bg-light rounded"><div class="small text-primary">FD</div><strong class="text-primary">${s.fd_pts ?? 0}</strong></div></div>
+                <div class="col-3 col-md"><div class="p-2 bg-light rounded"><div class="small text-success">DK</div><strong class="text-success">${s.dk_pts ?? 0}</strong></div></div>
+              </div>`;
+          }
+
+          if (P_GAME_ID) {
+            firebase.initializeApp({ databaseURL: "https://nbastartingfive-8b420-default-rtdb.firebaseio.com/" });
+            firebase.database().ref("live_games/" + P_GAME_ID).on("value", async (snap) => {
+              const val = snap.val();
+              if (val) {
+                renderPlayerLive(val);
+              } else {
+                try {
+                  const res = await fetch(`/data/LIVE/live_${P_DATE}.json?v=${Date.now()}`);
+                  if (res.ok) {
+                    const arch = await res.json();
+                    renderPlayerLive(arch[P_GAME_ID] || null);
+                  }
+                } catch (e) {}
+              }
+            });
+          }
+        </script>
 </body>
 </html>

@@ -39,6 +39,15 @@
         .status-official { background-color: #198754; color: #fff; }
         .status-projected { background-color: #ffecb5; color: #212529; }
 
+        /* --- TRADING CARD REFRACTOR BACKGROUND --- */
+        .card-bg-refractor {
+            background-color: var(--team-primary, #17408B);
+            background-image:
+                linear-gradient(135deg, rgba(255,255,255,0.35) 0%, transparent 42%, rgba(255,255,255,0.18) 52%, transparent 62%),
+                radial-gradient(circle at 50% 42%, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.08) 50%, rgba(0,0,0,0.45) 100%),
+                repeating-conic-gradient(from 0deg at 50% 55%, rgba(255,255,255,0.16) 0deg 12deg, transparent 12deg 24deg);
+        }
+
         /* --- MINI HALF-COURT (HOME PAGE CARDS) --- */
         .mini-court-wrap {
             position: relative; width: 100%; height: 235px;
@@ -52,33 +61,11 @@
         .mini-watermark { position: absolute; top: 46%; left: 50%; transform: translate(-50%, -50%); width: 58%; height: 58%; object-fit: contain; opacity: 0.22; filter: grayscale(40%); pointer-events: none; }
         .mini-player-node { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; text-decoration: none; z-index: 5; }
         .mini-photo-wrap { position: relative; width: 54px; height: 54px; }
-        .mini-photo-ring {
-            width: 54px; height: 54px; border-radius: 50%;
-            border: 2px solid var(--team-secondary, #C9082A);
-            background-color: var(--team-primary, #17408B);
-            background-image:
-                linear-gradient(135deg, rgba(255,255,255,0.35) 0%, transparent 42%, rgba(255,255,255,0.18) 52%, transparent 62%),
-                radial-gradient(circle at 50% 42%, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.08) 50%, rgba(0,0,0,0.45) 100%),
-                repeating-conic-gradient(from 0deg at 50% 55%, rgba(255,255,255,0.16) 0deg 12deg, transparent 12deg 24deg);
-            overflow: hidden;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.4), inset 0 0 8px rgba(0,0,0,0.4);
-            display: flex; justify-content: center; align-items: flex-start;
-        }
-        .mini-photo-ring img {
-            width: 135%; height: 135%;
-            object-fit: cover; object-position: center 0px;
-            filter: drop-shadow(0 2px 3px rgba(0,0,0,0.55));
-        }
+        .mini-photo-ring { width: 54px; height: 54px; border-radius: 50%; border: 2px solid var(--team-secondary, #C9082A); overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.4), inset 0 0 8px rgba(0,0,0,0.4); display: flex; justify-content: center; align-items: flex-start; }
+        .mini-photo-ring img { width: 135%; height: 135%; object-fit: cover; object-position: center 0px; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.55)); }
         .mini-pos-badge { position: absolute; top: -4px; left: -6px; background: var(--team-primary, #17408B); color: #fff; border: 1.5px solid var(--team-secondary, #C9082A); font-size: 0.48rem; font-weight: 800; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 6; }
         .mini-num-badge { position: absolute; top: -4px; right: -6px; background: #fff; color: #111; border: 1.5px solid var(--team-secondary, #C9082A); font-size: 0.50rem; font-weight: 800; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 6; }
-        .mini-nameplate {
-            margin-top: -5px; background: #fff; color: #111;
-            font-size: 0.48rem; font-weight: 800; text-transform: uppercase;
-            line-height: 1.1; text-align: center;
-            padding: 2px 5px; border-radius: 4px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.3);
-            white-space: nowrap; z-index: 7;
-        }
+        .mini-nameplate { margin-top: -5px; background: #fff; color: #111; font-size: 0.48rem; font-weight: 800; text-transform: uppercase; line-height: 1.1; text-align: center; padding: 2px 5px; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.3); white-space: nowrap; z-index: 7; }
 
         /* --- FULL TACTICAL COURT CARD (TEAM LINEUP PAGE) --- */
         .full-court-card {
@@ -111,8 +98,8 @@
         .fc-player-node { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; text-decoration: none; z-index: 10; transition: transform 0.15s ease; }
         .fc-player-node:hover { transform: translate(-50%, -53%) scale(1.04); }
         .fc-photo-wrap { position: relative; display: flex; justify-content: center; }
-        .fc-photo-ring { width: 17.5cqw; height: 17.5cqw; border-radius: 50%; border: 0.55cqw solid var(--team-secondary, #C9082A); background: #222; overflow: hidden; box-shadow: 0 0.9cqw 2cqw rgba(0,0,0,0.4); }
-        .fc-photo-ring img { width: 115%; height: 115%; object-fit: cover; object-position: center 0.4cqw; }
+        .fc-photo-ring { width: 17.5cqw; height: 17.5cqw; border-radius: 50%; border: 0.55cqw solid var(--team-secondary, #C9082A); overflow: hidden; box-shadow: 0 0.9cqw 2cqw rgba(0,0,0,0.4), inset 0 0 1.6cqw rgba(0,0,0,0.4); display: flex; justify-content: center; align-items: flex-start; }
+        .fc-photo-ring img { width: 115%; height: 115%; object-fit: cover; object-position: center 0.4cqw; filter: drop-shadow(0 0.4cqw 0.6cqw rgba(0,0,0,0.55)); }
         .fc-pos-badge { position: absolute; top: -0.7cqw; left: -0.7cqw; width: 5.3cqw; height: 5.3cqw; border-radius: 50%; background: var(--team-primary, #17408B); color: #fff; border: 0.35cqw solid var(--team-secondary, #C9082A); display: flex; align-items: center; justify-content: center; font-family: 'Teko', sans-serif; font-size: 2.6cqw; font-weight: 700; z-index: 15; }
         .fc-num-badge { position: absolute; top: -0.7cqw; right: -0.7cqw; width: 5.3cqw; height: 5.3cqw; border-radius: 50%; background: #fff; color: #111; border: 0.35cqw solid var(--team-secondary, #C9082A); display: flex; align-items: center; justify-content: center; font-family: 'Teko', sans-serif; font-size: 2.8cqw; font-weight: 700; z-index: 15; }
         .fc-nameplate { margin-top: -2.2cqw; background: #fff; color: #111; padding: 0.7cqw 2cqw; border-radius: 0.7cqw; font-family: 'Montserrat', sans-serif; font-size: 2.1cqw; font-weight: 900; font-style: italic; text-transform: uppercase; white-space: nowrap; box-shadow: 0 0.4cqw 0.9cqw rgba(0,0,0,0.3); z-index: 14; }
@@ -164,7 +151,7 @@
                 <div class="fc-photo-wrap">
                     <div class="fc-pos-badge">PG</div>
                     <div class="fc-num-badge">2</div>
-                    <div class="fc-photo-ring">
+                    <div class="fc-photo-ring card-bg-refractor">
                         <img src="https://a.espncdn.com/i/headshots/nba/players/full/4278073.png" alt="Shai Gilgeous-Alexander" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
                     </div>
                 </div>
@@ -174,7 +161,7 @@
                 <div class="fc-photo-wrap">
                     <div class="fc-pos-badge">SG</div>
                     <div class="fc-num-badge">3</div>
-                    <div class="fc-photo-ring">
+                    <div class="fc-photo-ring card-bg-refractor">
                         <img src="https://a.espncdn.com/i/headshots/nba/players/full/4683778.png" alt="Jared McCain" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
                     </div>
                 </div>
@@ -184,7 +171,7 @@
                 <div class="fc-photo-wrap">
                     <div class="fc-pos-badge">SF</div>
                     <div class="fc-num-badge">9</div>
-                    <div class="fc-photo-ring">
+                    <div class="fc-photo-ring card-bg-refractor">
                         <img src="https://a.espncdn.com/i/headshots/nba/players/full/2991350.png" alt="Alex Caruso" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
                     </div>
                 </div>
@@ -194,7 +181,7 @@
                 <div class="fc-photo-wrap">
                     <div class="fc-pos-badge">PF</div>
                     <div class="fc-num-badge">34</div>
-                    <div class="fc-photo-ring">
+                    <div class="fc-photo-ring card-bg-refractor">
                         <img src="https://a.espncdn.com/i/headshots/nba/players/full/3133626.png" alt="Kenrich Williams" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
                     </div>
                 </div>
@@ -204,7 +191,7 @@
                 <div class="fc-photo-wrap">
                     <div class="fc-pos-badge">C</div>
                     <div class="fc-num-badge">55</div>
-                    <div class="fc-photo-ring">
+                    <div class="fc-photo-ring card-bg-refractor">
                         <img src="https://a.espncdn.com/i/headshots/nba/players/full/4222252.png" alt="Isaiah Hartenstein" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
                     </div>
                 </div>
