@@ -125,10 +125,10 @@
                 <div>
                     <h1 class="h3 fw-bold mb-1">Jalen Green</h1>
                     <div class="text-muted mb-2">G • #4 • <a href="/teams/new-orleans-pelicans/lineup/" class="text-decoration-none fw-bold">New Orleans Pelicans</a></div>
-                    <span class="badge bg-secondary">OFF-SLATE</span>
+                    <span class="badge bg-warning text-dark">⚠️ PROJECTED STARTER</span>
                 </div>
             </div>
-            <div class="alert alert-light border mb-0" style="font-size:0.9rem;">The New Orleans Pelicans do not have a game scheduled for 2026-12-29. Review Jalen Green's season averages and recent form below.</div>
+            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Jalen Green</strong> is currently <strong>PROJECTED</strong> to start for the New Orleans Pelicans at the Detroit Pistons (7:00 PM ET).</div>
         </div>
 
         <div id="player-live-card" class="lineup-card mb-4 d-none">
@@ -146,7 +146,7 @@
                     <thead class="table-light">
                         <tr><th class="text-start">Split</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG%</th><th>3P%</th></tr>
                     </thead>
-                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>31</td><td>28.1</td><td class="fw-bold">14.0</td><td>3.4</td><td>3.0</td><td>0.9</td><td>0.4</td><td>41.1</td><td>30.5</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>11</td><td>29.6</td><td class="fw-bold">15.6</td><td>3.0</td><td>3.0</td><td>1.0</td><td>0.4</td><td>40.1</td><td>31.1</td></tr><tr><td class="text-start fw-bold">Home Splits</td><td>17</td><td>27.6</td><td class="fw-bold">13.3</td><td>2.9</td><td>2.8</td><td>0.9</td><td>0.3</td><td>41.2</td><td>31.6</td></tr><tr><td class="text-start fw-bold">Away Splits</td><td>14</td><td>28.8</td><td class="fw-bold">14.8</td><td>4.0</td><td>3.3</td><td>1.0</td><td>0.5</td><td>41.1</td><td>29.2</td></tr></tbody>
+                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>31</td><td>28.1</td><td class="fw-bold">14.0</td><td>3.4</td><td>3.0</td><td>0.9</td><td>0.4</td><td>41.1</td><td>30.5</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>11</td><td>29.6</td><td class="fw-bold">15.6</td><td>3.0</td><td>3.0</td><td>1.0</td><td>0.4</td><td>40.1</td><td>31.1</td></tr><tr><td class="text-start fw-bold">Away Splits (Today)</td><td>14</td><td>28.8</td><td class="fw-bold">14.8</td><td>4.0</td><td>3.3</td><td>1.0</td><td>0.5</td><td>41.1</td><td>29.2</td></tr><tr><td class="text-start fw-bold">vs. DET (Last 3 Seasons)</td><td>2</td><td>32.0</td><td class="fw-bold">17.0</td><td>4.5</td><td>3.5</td><td>1.5</td><td>0.5</td><td>36.8</td><td>21.4</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -176,10 +176,10 @@
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
         <script>
-          const P_GAME_ID = "";
+          const P_GAME_ID = "NOP-DET-2026-12-30";
           const P_TEAM = "NOP";
           const P_NAME = "Jalen Green".toLowerCase().replace(/[.,']/g, '');
-          const P_DATE = "2026-12-29";
+          const P_DATE = "2026-12-30";
 
           function renderPlayerLive(game) {
             if (!game || !game.players || !game.players[P_TEAM]) return;

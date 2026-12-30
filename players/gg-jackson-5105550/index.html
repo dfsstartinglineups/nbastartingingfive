@@ -125,10 +125,10 @@
                 <div>
                     <h1 class="h3 fw-bold mb-1">GG Jackson</h1>
                     <div class="text-muted mb-2">F • #45 • <a href="/teams/memphis-grizzlies/lineup/" class="text-decoration-none fw-bold">Memphis Grizzlies</a></div>
-                    <span class="badge bg-secondary">ROTATION / BENCH</span>
+                    <span class="badge bg-secondary">OFF-SLATE</span>
                 </div>
             </div>
-            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>GG Jackson</strong> is not projected to start for the Memphis Grizzlies against the San Antonio Spurs (8:00 PM ET), and is expected to come off the bench.</div>
+            <div class="alert alert-light border mb-0" style="font-size:0.9rem;">The Memphis Grizzlies do not have a game scheduled for 2026-12-30. Review GG Jackson's season averages and recent form below.</div>
         </div>
 
         <div id="player-live-card" class="lineup-card mb-4 d-none">
@@ -146,7 +146,7 @@
                     <thead class="table-light">
                         <tr><th class="text-start">Split</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG%</th><th>3P%</th></tr>
                     </thead>
-                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>12</td><td>15.0</td><td class="fw-bold">6.7</td><td>3.0</td><td>1.0</td><td>0.3</td><td>0.4</td><td>38.0</td><td>41.9</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>55</td><td>21.4</td><td class="fw-bold">12.5</td><td>4.3</td><td>1.5</td><td>0.6</td><td>0.8</td><td>49.6</td><td>33.2</td></tr><tr><td class="text-start fw-bold">Home Splits (Today)</td><td>6</td><td>13.2</td><td class="fw-bold">7.5</td><td>2.3</td><td>0.5</td><td>0.2</td><td>0.5</td><td>51.6</td><td>57.1</td></tr><tr><td class="text-start fw-bold">vs. SAS (Last 3 Seasons)</td><td>4</td><td>22.5</td><td class="fw-bold">13.2</td><td>4.8</td><td>1.2</td><td>1.2</td><td>0.2</td><td>46.3</td><td>37.2</td></tr></tbody>
+                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>12</td><td>15.0</td><td class="fw-bold">6.7</td><td>3.0</td><td>1.0</td><td>0.3</td><td>0.4</td><td>38.0</td><td>41.9</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>55</td><td>21.4</td><td class="fw-bold">12.5</td><td>4.3</td><td>1.5</td><td>0.6</td><td>0.8</td><td>49.6</td><td>33.2</td></tr><tr><td class="text-start fw-bold">Home Splits</td><td>6</td><td>13.2</td><td class="fw-bold">7.5</td><td>2.3</td><td>0.5</td><td>0.2</td><td>0.5</td><td>51.6</td><td>57.1</td></tr><tr><td class="text-start fw-bold">Away Splits</td><td>6</td><td>16.8</td><td class="fw-bold">5.8</td><td>3.7</td><td>1.5</td><td>0.5</td><td>0.3</td><td>27.5</td><td>29.4</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -176,10 +176,10 @@
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
         <script>
-          const P_GAME_ID = "SAS-MEM-2026-12-29";
+          const P_GAME_ID = "";
           const P_TEAM = "MEM";
           const P_NAME = "GG Jackson".toLowerCase().replace(/[.,']/g, '');
-          const P_DATE = "2026-12-29";
+          const P_DATE = "2026-12-30";
 
           function renderPlayerLive(game) {
             if (!game || !game.players || !game.players[P_TEAM]) return;

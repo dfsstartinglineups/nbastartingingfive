@@ -125,10 +125,10 @@
                 <div>
                     <h1 class="h3 fw-bold mb-1">Kevin Durant</h1>
                     <div class="text-muted mb-2">F • #7 • <a href="/teams/houston-rockets/lineup/" class="text-decoration-none fw-bold">Houston Rockets</a></div>
-                    <span class="badge bg-success">✅ CONFIRMED STARTER</span>
+                    <span class="badge bg-warning text-dark">⚠️ PROJECTED STARTER</span>
                 </div>
             </div>
-            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Kevin Durant</strong> is <strong>IN</strong> and confirmed in the starting lineup for the Houston Rockets at the Los Angeles Lakers (10:30 PM ET).</div>
+            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Kevin Durant</strong> is currently <strong>PROJECTED</strong> to start for the Houston Rockets at the Golden State Warriors (10:00 PM ET).</div>
         </div>
 
         <div id="player-live-card" class="lineup-card mb-4 d-none">
@@ -146,7 +146,7 @@
                     <thead class="table-light">
                         <tr><th class="text-start">Split</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG%</th><th>3P%</th></tr>
                     </thead>
-                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>31</td><td>33.2</td><td class="fw-bold">21.5</td><td>4.8</td><td>3.8</td><td>0.6</td><td>0.7</td><td>51.0</td><td>38.9</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>78</td><td>36.4</td><td class="fw-bold">26.0</td><td>5.5</td><td>4.8</td><td>0.8</td><td>0.9</td><td>52.0</td><td>41.3</td></tr><tr><td class="text-start fw-bold">Away Splits (Today)</td><td>14</td><td>33.6</td><td class="fw-bold">22.5</td><td>4.1</td><td>3.7</td><td>0.6</td><td>0.6</td><td>53.1</td><td>39.1</td></tr><tr><td class="text-start fw-bold">vs. LAL (Last 3 Seasons)</td><td>8</td><td>35.4</td><td class="fw-bold">22.5</td><td>5.8</td><td>3.5</td><td>0.6</td><td>0.9</td><td>57.5</td><td>49.0</td></tr></tbody>
+                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>31</td><td>33.2</td><td class="fw-bold">21.5</td><td>4.8</td><td>3.8</td><td>0.6</td><td>0.7</td><td>51.0</td><td>38.9</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>78</td><td>36.4</td><td class="fw-bold">26.0</td><td>5.5</td><td>4.8</td><td>0.8</td><td>0.9</td><td>52.0</td><td>41.3</td></tr><tr><td class="text-start fw-bold">Away Splits (Today)</td><td>14</td><td>33.6</td><td class="fw-bold">22.5</td><td>4.1</td><td>3.7</td><td>0.6</td><td>0.6</td><td>53.1</td><td>39.1</td></tr><tr><td class="text-start fw-bold">vs. GSW (Last 3 Seasons)</td><td>6</td><td>35.8</td><td class="fw-bold">24.2</td><td>6.6</td><td>4.2</td><td>0.8</td><td>2.0</td><td>46.2</td><td>42.8</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -176,10 +176,10 @@
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
         <script>
-          const P_GAME_ID = "HOU-LAL-2026-12-29";
+          const P_GAME_ID = "HOU-GSW-2026-12-30";
           const P_TEAM = "HOU";
           const P_NAME = "Kevin Durant".toLowerCase().replace(/[.,']/g, '');
-          const P_DATE = "2026-12-29";
+          const P_DATE = "2026-12-30";
 
           function renderPlayerLive(game) {
             if (!game || !game.players || !game.players[P_TEAM]) return;

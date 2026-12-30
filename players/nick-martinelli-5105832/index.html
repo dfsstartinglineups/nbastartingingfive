@@ -125,10 +125,10 @@
                 <div>
                     <h1 class="h3 fw-bold mb-1">Nick Martinelli</h1>
                     <div class="text-muted mb-2">F • #12 • <a href="/teams/la-clippers/lineup/" class="text-decoration-none fw-bold">LA Clippers</a></div>
-                    <span class="badge bg-secondary">ROTATION / BENCH</span>
+                    <span class="badge bg-secondary">OFF-SLATE</span>
                 </div>
             </div>
-            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Nick Martinelli</strong> is not projected to start for the LA Clippers at the Indiana Pacers (7:00 PM ET), and is expected to come off the bench.</div>
+            <div class="alert alert-light border mb-0" style="font-size:0.9rem;">The LA Clippers do not have a game scheduled for 2026-12-30. Review Nick Martinelli's season averages and recent form below.</div>
         </div>
 
         <div id="player-live-card" class="lineup-card mb-4 d-none">
@@ -146,7 +146,7 @@
                     <thead class="table-light">
                         <tr><th class="text-start">Split</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG%</th><th>3P%</th></tr>
                     </thead>
-                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>11</td><td>5.5</td><td class="fw-bold">3.2</td><td>1.6</td><td>0.5</td><td>0.0</td><td>0.1</td><td>57.1</td><td>33.3</td></tr><tr><td class="text-start fw-bold">Last Season</td><td colspan="9" class="text-muted small">No data available</td></tr><tr><td class="text-start fw-bold">Away Splits (Today)</td><td>4</td><td>6.5</td><td class="fw-bold">4.3</td><td>2.3</td><td>0.8</td><td>0.0</td><td>0.0</td><td>53.8</td><td>50.0</td></tr><tr><td class="text-start fw-bold">vs. IND (Last 3 Seasons)</td><td colspan="9" class="text-muted small">No data available</td></tr></tbody>
+                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>11</td><td>5.5</td><td class="fw-bold">3.2</td><td>1.6</td><td>0.5</td><td>0.0</td><td>0.1</td><td>57.1</td><td>33.3</td></tr><tr><td class="text-start fw-bold">Last Season</td><td colspan="9" class="text-muted small">No data available</td></tr><tr><td class="text-start fw-bold">Home Splits</td><td>7</td><td>5.1</td><td class="fw-bold">2.6</td><td>1.3</td><td>0.3</td><td>0.0</td><td>0.1</td><td>60.0</td><td>0.0</td></tr><tr><td class="text-start fw-bold">Away Splits</td><td>4</td><td>6.5</td><td class="fw-bold">4.3</td><td>2.3</td><td>0.8</td><td>0.0</td><td>0.0</td><td>53.8</td><td>50.0</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -176,10 +176,10 @@
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
         <script>
-          const P_GAME_ID = "LAC-IND-2026-12-29";
+          const P_GAME_ID = "";
           const P_TEAM = "LAC";
           const P_NAME = "Nick Martinelli".toLowerCase().replace(/[.,']/g, '');
-          const P_DATE = "2026-12-29";
+          const P_DATE = "2026-12-30";
 
           function renderPlayerLive(game) {
             if (!game || !game.players || !game.players[P_TEAM]) return;

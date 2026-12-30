@@ -125,10 +125,10 @@
                 <div>
                     <h1 class="h3 fw-bold mb-1">Franz Wagner</h1>
                     <div class="text-muted mb-2">F • #22 • <a href="/teams/orlando-magic/lineup/" class="text-decoration-none fw-bold">Orlando Magic</a></div>
-                    <span class="badge bg-secondary">ROTATION / BENCH</span>
+                    <span class="badge bg-secondary">OFF-SLATE</span>
                 </div>
             </div>
-            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Franz Wagner</strong> is not projected to start for the Orlando Magic at the Charlotte Hornets (7:00 PM ET), and is expected to come off the bench.</div>
+            <div class="alert alert-light border mb-0" style="font-size:0.9rem;">The Orlando Magic do not have a game scheduled for 2026-12-30. Review Franz Wagner's season averages and recent form below.</div>
         </div>
 
         <div id="player-live-card" class="lineup-card mb-4 d-none">
@@ -146,7 +146,7 @@
                     <thead class="table-light">
                         <tr><th class="text-start">Split</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG%</th><th>3P%</th></tr>
                     </thead>
-                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>23</td><td>35.6</td><td class="fw-bold">24.7</td><td>6.8</td><td>7.7</td><td>1.1</td><td>0.4</td><td>47.6</td><td>24.3</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>34</td><td>30.0</td><td class="fw-bold">20.6</td><td>5.2</td><td>3.3</td><td>0.9</td><td>0.3</td><td>48.1</td><td>34.5</td></tr><tr><td class="text-start fw-bold">Away Splits (Today)</td><td>15</td><td>35.4</td><td class="fw-bold">25.8</td><td>6.9</td><td>7.5</td><td>1.2</td><td>0.3</td><td>48.1</td><td>28.6</td></tr><tr><td class="text-start fw-bold">vs. CHA (Last 3 Seasons)</td><td>5</td><td>34.6</td><td class="fw-bold">23.2</td><td>5.8</td><td>4.2</td><td>1.6</td><td>0.4</td><td>48.4</td><td>27.4</td></tr></tbody>
+                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>23</td><td>35.6</td><td class="fw-bold">24.7</td><td>6.8</td><td>7.7</td><td>1.1</td><td>0.4</td><td>47.6</td><td>24.3</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>34</td><td>30.0</td><td class="fw-bold">20.6</td><td>5.2</td><td>3.3</td><td>0.9</td><td>0.3</td><td>48.1</td><td>34.5</td></tr><tr><td class="text-start fw-bold">Home Splits</td><td>8</td><td>35.9</td><td class="fw-bold">22.6</td><td>6.5</td><td>8.0</td><td>0.9</td><td>0.6</td><td>46.8</td><td>19.1</td></tr><tr><td class="text-start fw-bold">Away Splits</td><td>15</td><td>35.4</td><td class="fw-bold">25.8</td><td>6.9</td><td>7.5</td><td>1.2</td><td>0.3</td><td>48.1</td><td>28.6</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -176,10 +176,10 @@
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
         <script>
-          const P_GAME_ID = "ORL-CHA-2026-12-29";
+          const P_GAME_ID = "";
           const P_TEAM = "ORL";
           const P_NAME = "Franz Wagner".toLowerCase().replace(/[.,']/g, '');
-          const P_DATE = "2026-12-29";
+          const P_DATE = "2026-12-30";
 
           function renderPlayerLive(game) {
             if (!game || !game.players || !game.players[P_TEAM]) return;

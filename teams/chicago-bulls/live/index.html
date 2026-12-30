@@ -22,11 +22,11 @@
 {
   "@context": "https://schema.org",
   "@type": "SportsEvent",
-  "name": "Chicago Bulls vs Atlanta Hawks",
-  "startDate": "2026-12-29T19:00:00-05:00",
+  "name": "Chicago Bulls vs Boston Celtics",
+  "startDate": "2026-12-30T20:00:00-05:00",
   "location": {
     "@type": "Place",
-    "name": "State Farm Arena"
+    "name": "United Center"
   }
 }
 </script>
@@ -121,7 +121,7 @@
                 <img src="/logos/CHI.svg" style="width:54px; height:54px; object-fit:contain;" alt="Chicago Bulls">
                 <div>
                     <h1 class="h4 fw-bold mb-0">Chicago Bulls Live Stats &amp; Box Score</h1>
-                    <div class="text-muted small" id="live-status-sub">@ Atlanta Hawks • 7:00 PM ET • State Farm Arena</div>
+                    <div class="text-muted small" id="live-status-sub">vs Boston Celtics • 8:00 PM ET • United Center</div>
                 </div>
             </div>
             <a href="/teams/chicago-bulls/lineup/" class="btn btn-sm btn-outline-primary fw-bold">📋 Starting Lineup</a>
@@ -143,9 +143,9 @@
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
         <script>
-          const GAME_ID = "CHI-ATL-2026-12-29";
+          const GAME_ID = "BOS-CHI-2026-12-30";
           const TEAM_ABBR = "CHI";
-          const SLATE_DATE = "2026-12-29";
+          const SLATE_DATE = "2026-12-30";
           const root = document.getElementById("live-root");
 
           function renderLiveBox(game) {

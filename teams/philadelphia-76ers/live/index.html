@@ -22,11 +22,11 @@
 {
   "@context": "https://schema.org",
   "@type": "SportsEvent",
-  "name": "Philadelphia 76ers vs Sacramento Kings",
-  "startDate": "2026-12-29T22:00:00-05:00",
+  "name": "Philadelphia 76ers vs Phoenix Suns",
+  "startDate": "2026-12-30T21:00:00-05:00",
   "location": {
     "@type": "Place",
-    "name": "Golden 1 Center"
+    "name": "Mortgage Matchup Center"
   }
 }
 </script>
@@ -121,7 +121,7 @@
                 <img src="/logos/PHI.svg" style="width:54px; height:54px; object-fit:contain;" alt="Philadelphia 76ers">
                 <div>
                     <h1 class="h4 fw-bold mb-0">Philadelphia 76ers Live Stats &amp; Box Score</h1>
-                    <div class="text-muted small" id="live-status-sub">@ Sacramento Kings • 10:00 PM ET • Golden 1 Center</div>
+                    <div class="text-muted small" id="live-status-sub">@ Phoenix Suns • 9:00 PM ET • Mortgage Matchup Center</div>
                 </div>
             </div>
             <a href="/teams/philadelphia-76ers/lineup/" class="btn btn-sm btn-outline-primary fw-bold">📋 Starting Lineup</a>
@@ -143,9 +143,9 @@
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
         <script>
-          const GAME_ID = "PHI-SAC-2026-12-29";
+          const GAME_ID = "PHI-PHX-2026-12-30";
           const TEAM_ABBR = "PHI";
-          const SLATE_DATE = "2026-12-29";
+          const SLATE_DATE = "2026-12-30";
           const root = document.getElementById("live-root");
 
           function renderLiveBox(game) {

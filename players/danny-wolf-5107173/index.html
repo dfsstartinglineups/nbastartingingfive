@@ -125,10 +125,10 @@
                 <div>
                     <h1 class="h3 fw-bold mb-1">Danny Wolf</h1>
                     <div class="text-muted mb-2">F • #2 • <a href="/teams/brooklyn-nets/lineup/" class="text-decoration-none fw-bold">Brooklyn Nets</a></div>
-                    <span class="badge bg-success">✅ CONFIRMED STARTER</span>
+                    <span class="badge bg-secondary">OFF-SLATE</span>
                 </div>
             </div>
-            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Danny Wolf</strong> is <strong>IN</strong> and confirmed in the starting lineup for the Brooklyn Nets at the Portland Trail Blazers (10:00 PM ET).</div>
+            <div class="alert alert-light border mb-0" style="font-size:0.9rem;">The Brooklyn Nets do not have a game scheduled for 2026-12-30. Review Danny Wolf's season averages and recent form below.</div>
         </div>
 
         <div id="player-live-card" class="lineup-card mb-4 d-none">
@@ -146,7 +146,7 @@
                     <thead class="table-light">
                         <tr><th class="text-start">Split</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG%</th><th>3P%</th></tr>
                     </thead>
-                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>27</td><td>24.1</td><td class="fw-bold">8.7</td><td>5.6</td><td>2.1</td><td>0.5</td><td>0.4</td><td>40.8</td><td>43.8</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>57</td><td>20.8</td><td class="fw-bold">8.9</td><td>4.9</td><td>2.2</td><td>0.5</td><td>0.6</td><td>40.5</td><td>32.2</td></tr><tr><td class="text-start fw-bold">Away Splits (Today)</td><td>12</td><td>25.4</td><td class="fw-bold">9.2</td><td>5.8</td><td>2.2</td><td>0.5</td><td>0.4</td><td>40.2</td><td>43.6</td></tr><tr><td class="text-start fw-bold">vs. POR (Last 3 Seasons)</td><td>2</td><td>24.5</td><td class="fw-bold">8.0</td><td>7.5</td><td>3.5</td><td>0.5</td><td>1.5</td><td>30.3</td><td>41.6</td></tr></tbody>
+                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>27</td><td>24.1</td><td class="fw-bold">8.7</td><td>5.6</td><td>2.1</td><td>0.5</td><td>0.4</td><td>40.8</td><td>43.8</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>57</td><td>20.8</td><td class="fw-bold">8.9</td><td>4.9</td><td>2.2</td><td>0.5</td><td>0.6</td><td>40.5</td><td>32.2</td></tr><tr><td class="text-start fw-bold">Home Splits</td><td>15</td><td>23.1</td><td class="fw-bold">8.3</td><td>5.5</td><td>2.1</td><td>0.5</td><td>0.4</td><td>41.4</td><td>43.9</td></tr><tr><td class="text-start fw-bold">Away Splits</td><td>12</td><td>25.4</td><td class="fw-bold">9.2</td><td>5.8</td><td>2.2</td><td>0.5</td><td>0.4</td><td>40.2</td><td>43.6</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -176,10 +176,10 @@
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
         <script>
-          const P_GAME_ID = "BKN-POR-2026-12-29";
+          const P_GAME_ID = "";
           const P_TEAM = "BKN";
           const P_NAME = "Danny Wolf".toLowerCase().replace(/[.,']/g, '');
-          const P_DATE = "2026-12-29";
+          const P_DATE = "2026-12-30";
 
           function renderPlayerLive(game) {
             if (!game || !game.players || !game.players[P_TEAM]) return;

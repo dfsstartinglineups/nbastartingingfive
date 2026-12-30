@@ -125,10 +125,10 @@
                 <div>
                     <h1 class="h3 fw-bold mb-1">Brice Sensabaugh</h1>
                     <div class="text-muted mb-2">F • #28 • <a href="/teams/utah-jazz/lineup/" class="text-decoration-none fw-bold">Utah Jazz</a></div>
-                    <span class="badge bg-secondary">OFF-SLATE</span>
+                    <span class="badge bg-secondary">ROTATION / BENCH</span>
                 </div>
             </div>
-            <div class="alert alert-light border mb-0" style="font-size:0.9rem;">The Utah Jazz do not have a game scheduled for 2026-12-29. Review Brice Sensabaugh's season averages and recent form below.</div>
+            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Brice Sensabaugh</strong> is not projected to start for the Utah Jazz against the New York Knicks (9:00 PM ET), and is expected to come off the bench.</div>
         </div>
 
         <div id="player-live-card" class="lineup-card mb-4 d-none">
@@ -146,7 +146,7 @@
                     <thead class="table-light">
                         <tr><th class="text-start">Split</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG%</th><th>3P%</th></tr>
                     </thead>
-                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>33</td><td>20.7</td><td class="fw-bold">11.6</td><td>3.7</td><td>1.6</td><td>0.6</td><td>0.3</td><td>48.0</td><td>41.7</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>75</td><td>23.5</td><td class="fw-bold">14.9</td><td>3.1</td><td>1.9</td><td>0.7</td><td>0.2</td><td>46.0</td><td>36.7</td></tr><tr><td class="text-start fw-bold">Home Splits</td><td>16</td><td>21.4</td><td class="fw-bold">13.3</td><td>3.9</td><td>1.6</td><td>0.5</td><td>0.2</td><td>54.2</td><td>49.4</td></tr><tr><td class="text-start fw-bold">Away Splits</td><td>17</td><td>20.0</td><td class="fw-bold">10.1</td><td>3.5</td><td>1.7</td><td>0.7</td><td>0.4</td><td>42.3</td><td>34.2</td></tr></tbody>
+                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>33</td><td>20.7</td><td class="fw-bold">11.6</td><td>3.7</td><td>1.6</td><td>0.6</td><td>0.3</td><td>48.0</td><td>41.7</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>75</td><td>23.5</td><td class="fw-bold">14.9</td><td>3.1</td><td>1.9</td><td>0.7</td><td>0.2</td><td>46.0</td><td>36.7</td></tr><tr><td class="text-start fw-bold">Home Splits (Today)</td><td>16</td><td>21.4</td><td class="fw-bold">13.3</td><td>3.9</td><td>1.6</td><td>0.5</td><td>0.2</td><td>54.2</td><td>49.4</td></tr><tr><td class="text-start fw-bold">vs. NYK (Last 3 Seasons)</td><td>4</td><td>20.2</td><td class="fw-bold">12.2</td><td>3.2</td><td>1.8</td><td>0.8</td><td>0.2</td><td>49.0</td><td>39.1</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -176,10 +176,10 @@
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
         <script>
-          const P_GAME_ID = "";
+          const P_GAME_ID = "NYK-UTA-2026-12-30";
           const P_TEAM = "UTA";
           const P_NAME = "Brice Sensabaugh".toLowerCase().replace(/[.,']/g, '');
-          const P_DATE = "2026-12-29";
+          const P_DATE = "2026-12-30";
 
           function renderPlayerLive(game) {
             if (!game || !game.players || !game.players[P_TEAM]) return;

@@ -125,10 +125,10 @@
                 <div>
                     <h1 class="h3 fw-bold mb-1">Giannis Antetokounmpo</h1>
                     <div class="text-muted mb-2">F • #7 • <a href="/teams/miami-heat/lineup/" class="text-decoration-none fw-bold">Miami Heat</a></div>
-                    <span class="badge bg-success">✅ CONFIRMED STARTER</span>
+                    <span class="badge bg-secondary">OFF-SLATE</span>
                 </div>
             </div>
-            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Giannis Antetokounmpo</strong> is <strong>IN</strong> and confirmed in the starting lineup for the Miami Heat at the Dallas Mavericks (8:00 PM ET).</div>
+            <div class="alert alert-light border mb-0" style="font-size:0.9rem;">The Miami Heat do not have a game scheduled for 2026-12-30. Review Giannis Antetokounmpo's season averages and recent form below.</div>
         </div>
 
         <div id="player-live-card" class="lineup-card mb-4 d-none">
@@ -146,7 +146,7 @@
                     <thead class="table-light">
                         <tr><th class="text-start">Split</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG%</th><th>3P%</th></tr>
                     </thead>
-                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>30</td><td>31.9</td><td class="fw-bold">27.2</td><td>12.3</td><td>5.1</td><td>1.0</td><td>1.3</td><td>59.7</td><td>32.3</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>36</td><td>28.9</td><td class="fw-bold">27.6</td><td>9.8</td><td>5.4</td><td>0.9</td><td>0.7</td><td>62.4</td><td>33.3</td></tr><tr><td class="text-start fw-bold">Away Splits (Today)</td><td>13</td><td>32.4</td><td class="fw-bold">25.0</td><td>13.5</td><td>4.2</td><td>1.0</td><td>1.1</td><td>55.1</td><td>15.4</td></tr><tr><td class="text-start fw-bold">vs. DAL (Last 3 Seasons)</td><td>4</td><td>33.2</td><td class="fw-bold">30.0</td><td>11.5</td><td>7.5</td><td>0.8</td><td>1.5</td><td>60.7</td><td>25.0</td></tr></tbody>
+                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>30</td><td>31.9</td><td class="fw-bold">27.2</td><td>12.3</td><td>5.1</td><td>1.0</td><td>1.3</td><td>59.7</td><td>32.3</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>36</td><td>28.9</td><td class="fw-bold">27.6</td><td>9.8</td><td>5.4</td><td>0.9</td><td>0.7</td><td>62.4</td><td>33.3</td></tr><tr><td class="text-start fw-bold">Home Splits</td><td>17</td><td>31.5</td><td class="fw-bold">28.9</td><td>11.5</td><td>5.8</td><td>0.9</td><td>1.5</td><td>63.1</td><td>43.6</td></tr><tr><td class="text-start fw-bold">Away Splits</td><td>13</td><td>32.4</td><td class="fw-bold">25.0</td><td>13.5</td><td>4.2</td><td>1.0</td><td>1.1</td><td>55.1</td><td>15.4</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -176,10 +176,10 @@
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
         <script>
-          const P_GAME_ID = "MIA-DAL-2026-12-29";
+          const P_GAME_ID = "";
           const P_TEAM = "MIA";
           const P_NAME = "Giannis Antetokounmpo".toLowerCase().replace(/[.,']/g, '');
-          const P_DATE = "2026-12-29";
+          const P_DATE = "2026-12-30";
 
           function renderPlayerLive(game) {
             if (!game || !game.players || !game.players[P_TEAM]) return;

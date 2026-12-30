@@ -128,7 +128,7 @@
                     <span class="badge bg-secondary">ROTATION / BENCH</span>
                 </div>
             </div>
-            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Anfernee Simons</strong> is not projected to start for the Philadelphia 76ers at the Sacramento Kings (10:00 PM ET), and is expected to come off the bench.</div>
+            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Anfernee Simons</strong> is not projected to start for the Philadelphia 76ers at the Phoenix Suns (9:00 PM ET), and is expected to come off the bench.</div>
         </div>
 
         <div id="player-live-card" class="lineup-card mb-4 d-none">
@@ -146,7 +146,7 @@
                     <thead class="table-light">
                         <tr><th class="text-start">Split</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG%</th><th>3P%</th></tr>
                     </thead>
-                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>32</td><td>21.5</td><td class="fw-bold">9.6</td><td>1.6</td><td>1.2</td><td>0.4</td><td>0.1</td><td>41.5</td><td>38.5</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>55</td><td>24.9</td><td class="fw-bold">14.3</td><td>2.5</td><td>2.4</td><td>0.5</td><td>0.1</td><td>44.0</td><td>38.5</td></tr><tr><td class="text-start fw-bold">Away Splits (Today)</td><td>15</td><td>21.3</td><td class="fw-bold">10.3</td><td>1.6</td><td>1.5</td><td>0.5</td><td>0.0</td><td>45.5</td><td>41.9</td></tr><tr><td class="text-start fw-bold">vs. SAC (Last 3 Seasons)</td><td>6</td><td>33.5</td><td class="fw-bold">18.9</td><td>2.2</td><td>4.7</td><td>0.5</td><td>0.0</td><td>45.4</td><td>39.6</td></tr></tbody>
+                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>32</td><td>21.5</td><td class="fw-bold">9.6</td><td>1.6</td><td>1.2</td><td>0.4</td><td>0.1</td><td>41.5</td><td>38.5</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>55</td><td>24.9</td><td class="fw-bold">14.3</td><td>2.5</td><td>2.4</td><td>0.5</td><td>0.1</td><td>44.0</td><td>38.5</td></tr><tr><td class="text-start fw-bold">Away Splits (Today)</td><td>15</td><td>21.3</td><td class="fw-bold">10.3</td><td>1.6</td><td>1.5</td><td>0.5</td><td>0.0</td><td>45.5</td><td>41.9</td></tr><tr><td class="text-start fw-bold">vs. PHX (Last 3 Seasons)</td><td>4</td><td>37.0</td><td class="fw-bold">17.3</td><td>4.5</td><td>7.0</td><td>1.8</td><td>0.3</td><td>35.2</td><td>28.9</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -176,10 +176,10 @@
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
         <script>
-          const P_GAME_ID = "PHI-SAC-2026-12-29";
+          const P_GAME_ID = "PHI-PHX-2026-12-30";
           const P_TEAM = "PHI";
           const P_NAME = "Anfernee Simons".toLowerCase().replace(/[.,']/g, '');
-          const P_DATE = "2026-12-29";
+          const P_DATE = "2026-12-30";
 
           function renderPlayerLive(game) {
             if (!game || !game.players || !game.players[P_TEAM]) return;

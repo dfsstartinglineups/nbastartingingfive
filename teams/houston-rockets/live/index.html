@@ -22,11 +22,11 @@
 {
   "@context": "https://schema.org",
   "@type": "SportsEvent",
-  "name": "Houston Rockets vs Los Angeles Lakers",
-  "startDate": "2026-12-29T22:30:00-05:00",
+  "name": "Houston Rockets vs Golden State Warriors",
+  "startDate": "2026-12-30T22:00:00-05:00",
   "location": {
     "@type": "Place",
-    "name": "crypto.com Arena"
+    "name": "Chase Center"
   }
 }
 </script>
@@ -121,7 +121,7 @@
                 <img src="/logos/HOU.svg" style="width:54px; height:54px; object-fit:contain;" alt="Houston Rockets">
                 <div>
                     <h1 class="h4 fw-bold mb-0">Houston Rockets Live Stats &amp; Box Score</h1>
-                    <div class="text-muted small" id="live-status-sub">@ Los Angeles Lakers • 10:30 PM ET • crypto.com Arena</div>
+                    <div class="text-muted small" id="live-status-sub">@ Golden State Warriors • 10:00 PM ET • Chase Center</div>
                 </div>
             </div>
             <a href="/teams/houston-rockets/lineup/" class="btn btn-sm btn-outline-primary fw-bold">📋 Starting Lineup</a>
@@ -143,9 +143,9 @@
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
         <script>
-          const GAME_ID = "HOU-LAL-2026-12-29";
+          const GAME_ID = "HOU-GSW-2026-12-30";
           const TEAM_ABBR = "HOU";
-          const SLATE_DATE = "2026-12-29";
+          const SLATE_DATE = "2026-12-30";
           const root = document.getElementById("live-root");
 
           function renderLiveBox(game) {

@@ -125,10 +125,10 @@
                 <div>
                     <h1 class="h3 fw-bold mb-1">Morez Johnson Jr.</h1>
                     <div class="text-muted mb-2">F • #14 • <a href="/teams/dallas-mavericks/lineup/" class="text-decoration-none fw-bold">Dallas Mavericks</a></div>
-                    <span class="badge bg-success">✅ CONFIRMED STARTER</span>
+                    <span class="badge bg-secondary">OFF-SLATE</span>
                 </div>
             </div>
-            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Morez Johnson Jr.</strong> is <strong>IN</strong> and confirmed in the starting lineup for the Dallas Mavericks against the Miami Heat (8:00 PM ET).</div>
+            <div class="alert alert-light border mb-0" style="font-size:0.9rem;">The Dallas Mavericks do not have a game scheduled for 2026-12-30. Review Morez Johnson Jr.'s season averages and recent form below.</div>
         </div>
 
         <div id="player-live-card" class="lineup-card mb-4 d-none">
@@ -146,7 +146,7 @@
                     <thead class="table-light">
                         <tr><th class="text-start">Split</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG%</th><th>3P%</th></tr>
                     </thead>
-                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>29</td><td>20.0</td><td class="fw-bold">7.4</td><td>5.4</td><td>1.6</td><td>0.7</td><td>0.3</td><td>47.0</td><td>17.9</td></tr><tr><td class="text-start fw-bold">Last Season</td><td colspan="9" class="text-muted small">No data available</td></tr><tr><td class="text-start fw-bold">Home Splits (Today)</td><td>15</td><td>19.7</td><td class="fw-bold">7.7</td><td>5.5</td><td>1.8</td><td>0.7</td><td>0.4</td><td>47.9</td><td>16.7</td></tr><tr><td class="text-start fw-bold">vs. MIA (Last 3 Seasons)</td><td>1</td><td>15.0</td><td class="fw-bold">6.0</td><td>2.0</td><td>1.0</td><td>0.0</td><td>0.0</td><td>75.0</td><td>0.0</td></tr></tbody>
+                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>29</td><td>20.0</td><td class="fw-bold">7.4</td><td>5.4</td><td>1.6</td><td>0.7</td><td>0.3</td><td>47.0</td><td>17.9</td></tr><tr><td class="text-start fw-bold">Last Season</td><td colspan="9" class="text-muted small">No data available</td></tr><tr><td class="text-start fw-bold">Home Splits</td><td>15</td><td>19.7</td><td class="fw-bold">7.7</td><td>5.5</td><td>1.8</td><td>0.7</td><td>0.4</td><td>47.9</td><td>16.7</td></tr><tr><td class="text-start fw-bold">Away Splits</td><td>14</td><td>20.4</td><td class="fw-bold">7.1</td><td>5.2</td><td>1.4</td><td>0.7</td><td>0.3</td><td>46.0</td><td>18.8</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -176,10 +176,10 @@
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
         <script>
-          const P_GAME_ID = "MIA-DAL-2026-12-29";
+          const P_GAME_ID = "";
           const P_TEAM = "DAL";
           const P_NAME = "Morez Johnson Jr.".toLowerCase().replace(/[.,']/g, '');
-          const P_DATE = "2026-12-29";
+          const P_DATE = "2026-12-30";
 
           function renderPlayerLive(game) {
             if (!game || !game.players || !game.players[P_TEAM]) return;

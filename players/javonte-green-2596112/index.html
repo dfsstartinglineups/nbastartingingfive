@@ -125,10 +125,10 @@
                 <div>
                     <h1 class="h3 fw-bold mb-1">Javonte Green</h1>
                     <div class="text-muted mb-2">G • #31 • <a href="/teams/detroit-pistons/lineup/" class="text-decoration-none fw-bold">Detroit Pistons</a></div>
-                    <span class="badge bg-secondary">OFF-SLATE</span>
+                    <span class="badge bg-secondary">ROTATION / BENCH</span>
                 </div>
             </div>
-            <div class="alert alert-light border mb-0" style="font-size:0.9rem;">The Detroit Pistons do not have a game scheduled for 2026-12-29. Review Javonte Green's season averages and recent form below.</div>
+            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Javonte Green</strong> is not projected to start for the Detroit Pistons against the New Orleans Pelicans (7:00 PM ET), and is expected to come off the bench.</div>
         </div>
 
         <div id="player-live-card" class="lineup-card mb-4 d-none">
@@ -146,7 +146,7 @@
                     <thead class="table-light">
                         <tr><th class="text-start">Split</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG%</th><th>3P%</th></tr>
                     </thead>
-                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>27</td><td>16.8</td><td class="fw-bold">6.2</td><td>2.4</td><td>0.4</td><td>0.8</td><td>0.3</td><td>39.4</td><td>29.5</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>82</td><td>17.6</td><td class="fw-bold">6.9</td><td>2.8</td><td>0.7</td><td>1.2</td><td>0.3</td><td>44.7</td><td>38.1</td></tr><tr><td class="text-start fw-bold">Home Splits</td><td>12</td><td>15.4</td><td class="fw-bold">7.3</td><td>2.7</td><td>0.6</td><td>0.8</td><td>0.0</td><td>43.9</td><td>35.0</td></tr><tr><td class="text-start fw-bold">Away Splits</td><td>15</td><td>17.9</td><td class="fw-bold">5.3</td><td>2.2</td><td>0.3</td><td>0.9</td><td>0.5</td><td>35.2</td><td>25.5</td></tr></tbody>
+                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>27</td><td>16.8</td><td class="fw-bold">6.2</td><td>2.4</td><td>0.4</td><td>0.8</td><td>0.3</td><td>39.4</td><td>29.5</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>82</td><td>17.6</td><td class="fw-bold">6.9</td><td>2.8</td><td>0.7</td><td>1.2</td><td>0.3</td><td>44.7</td><td>38.1</td></tr><tr><td class="text-start fw-bold">Home Splits (Today)</td><td>12</td><td>15.4</td><td class="fw-bold">7.3</td><td>2.7</td><td>0.6</td><td>0.8</td><td>0.0</td><td>43.9</td><td>35.0</td></tr><tr><td class="text-start fw-bold">vs. NOP (Last 3 Seasons)</td><td>3</td><td>23.0</td><td class="fw-bold">11.3</td><td>3.3</td><td>0.3</td><td>2.0</td><td>0.7</td><td>69.4</td><td>58.8</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -176,10 +176,10 @@
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
         <script>
-          const P_GAME_ID = "";
+          const P_GAME_ID = "NOP-DET-2026-12-30";
           const P_TEAM = "DET";
           const P_NAME = "Javonte Green".toLowerCase().replace(/[.,']/g, '');
-          const P_DATE = "2026-12-29";
+          const P_DATE = "2026-12-30";
 
           function renderPlayerLive(game) {
             if (!game || !game.players || !game.players[P_TEAM]) return;

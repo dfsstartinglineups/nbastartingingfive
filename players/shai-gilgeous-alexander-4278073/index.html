@@ -125,10 +125,10 @@
                 <div>
                     <h1 class="h3 fw-bold mb-1">Shai Gilgeous-Alexander</h1>
                     <div class="text-muted mb-2">G • #2 • <a href="/teams/oklahoma-city-thunder/lineup/" class="text-decoration-none fw-bold">Oklahoma City Thunder</a></div>
-                    <span class="badge bg-success">✅ CONFIRMED STARTER</span>
+                    <span class="badge bg-secondary">OFF-SLATE</span>
                 </div>
             </div>
-            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Shai Gilgeous-Alexander</strong> is <strong>IN</strong> and confirmed in the starting lineup for the Oklahoma City Thunder against the Milwaukee Bucks (8:00 PM ET).</div>
+            <div class="alert alert-light border mb-0" style="font-size:0.9rem;">The Oklahoma City Thunder do not have a game scheduled for 2026-12-30. Review Shai Gilgeous-Alexander's season averages and recent form below.</div>
         </div>
 
         <div id="player-live-card" class="lineup-card mb-4 d-none">
@@ -146,7 +146,7 @@
                     <thead class="table-light">
                         <tr><th class="text-start">Split</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG%</th><th>3P%</th></tr>
                     </thead>
-                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>30</td><td>34.5</td><td class="fw-bold">30.7</td><td>4.1</td><td>5.2</td><td>1.0</td><td>1.0</td><td>46.4</td><td>36.3</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>68</td><td>33.2</td><td class="fw-bold">31.1</td><td>4.3</td><td>6.6</td><td>1.4</td><td>0.8</td><td>55.3</td><td>38.6</td></tr><tr><td class="text-start fw-bold">Home Splits (Today)</td><td>13</td><td>34.8</td><td class="fw-bold">30.8</td><td>3.7</td><td>6.0</td><td>1.0</td><td>1.1</td><td>47.0</td><td>32.5</td></tr><tr><td class="text-start fw-bold">vs. MIL (Last 3 Seasons)</td><td>4</td><td>31.0</td><td class="fw-bold">34.0</td><td>3.0</td><td>8.2</td><td>0.2</td><td>0.2</td><td>61.3</td><td>51.8</td></tr></tbody>
+                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>30</td><td>34.5</td><td class="fw-bold">30.7</td><td>4.1</td><td>5.2</td><td>1.0</td><td>1.0</td><td>46.4</td><td>36.3</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>68</td><td>33.2</td><td class="fw-bold">31.1</td><td>4.3</td><td>6.6</td><td>1.4</td><td>0.8</td><td>55.3</td><td>38.6</td></tr><tr><td class="text-start fw-bold">Home Splits</td><td>13</td><td>34.8</td><td class="fw-bold">30.8</td><td>3.7</td><td>6.0</td><td>1.0</td><td>1.1</td><td>47.0</td><td>32.5</td></tr><tr><td class="text-start fw-bold">Away Splits</td><td>17</td><td>34.3</td><td class="fw-bold">30.6</td><td>4.5</td><td>4.5</td><td>1.1</td><td>0.9</td><td>46.0</td><td>39.2</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -176,10 +176,10 @@
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
         <script>
-          const P_GAME_ID = "MIL-OKC-2026-12-29";
+          const P_GAME_ID = "";
           const P_TEAM = "OKC";
           const P_NAME = "Shai Gilgeous-Alexander".toLowerCase().replace(/[.,']/g, '');
-          const P_DATE = "2026-12-29";
+          const P_DATE = "2026-12-30";
 
           function renderPlayerLive(game) {
             if (!game || !game.players || !game.players[P_TEAM]) return;

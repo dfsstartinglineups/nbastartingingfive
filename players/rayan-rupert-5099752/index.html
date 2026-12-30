@@ -128,7 +128,7 @@
                     <span class="badge bg-secondary">ROTATION / BENCH</span>
                 </div>
             </div>
-            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Rayan Rupert</strong> is not projected to start for the Philadelphia 76ers at the Sacramento Kings (10:00 PM ET), and is expected to come off the bench.</div>
+            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Rayan Rupert</strong> is not projected to start for the Philadelphia 76ers at the Phoenix Suns (9:00 PM ET), and is expected to come off the bench.</div>
         </div>
 
         <div id="player-live-card" class="lineup-card mb-4 d-none">
@@ -146,7 +146,7 @@
                     <thead class="table-light">
                         <tr><th class="text-start">Split</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG%</th><th>3P%</th></tr>
                     </thead>
-                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>6</td><td>7.3</td><td class="fw-bold">2.3</td><td>2.3</td><td>0.7</td><td>0.5</td><td>0.0</td><td>42.9</td><td>12.5</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>64</td><td>16.8</td><td class="fw-bold">5.2</td><td>2.9</td><td>1.1</td><td>0.9</td><td>0.1</td><td>39.3</td><td>32.4</td></tr><tr><td class="text-start fw-bold">Away Splits (Today)</td><td>2</td><td>13.5</td><td class="fw-bold">5.0</td><td>3.5</td><td>0.5</td><td>0.5</td><td>0.0</td><td>44.4</td><td>20.0</td></tr><tr><td class="text-start fw-bold">vs. SAC (Last 3 Seasons)</td><td>6</td><td>10.8</td><td class="fw-bold">3.0</td><td>2.0</td><td>0.5</td><td>0.7</td><td>0.0</td><td>52.5</td><td>0.0</td></tr></tbody>
+                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>6</td><td>7.3</td><td class="fw-bold">2.3</td><td>2.3</td><td>0.7</td><td>0.5</td><td>0.0</td><td>42.9</td><td>12.5</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>64</td><td>16.8</td><td class="fw-bold">5.2</td><td>2.9</td><td>1.1</td><td>0.9</td><td>0.1</td><td>39.3</td><td>32.4</td></tr><tr><td class="text-start fw-bold">Away Splits (Today)</td><td>2</td><td>13.5</td><td class="fw-bold">5.0</td><td>3.5</td><td>0.5</td><td>0.5</td><td>0.0</td><td>44.4</td><td>20.0</td></tr><tr><td class="text-start fw-bold">vs. PHX (Last 3 Seasons)</td><td>3</td><td>6.3</td><td class="fw-bold">1.7</td><td>0.7</td><td>0.0</td><td>0.3</td><td>0.0</td><td>33.3</td><td>0.0</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -176,10 +176,10 @@
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
         <script>
-          const P_GAME_ID = "PHI-SAC-2026-12-29";
+          const P_GAME_ID = "PHI-PHX-2026-12-30";
           const P_TEAM = "PHI";
           const P_NAME = "Rayan Rupert".toLowerCase().replace(/[.,']/g, '');
-          const P_DATE = "2026-12-29";
+          const P_DATE = "2026-12-30";
 
           function renderPlayerLive(game) {
             if (!game || !game.players || !game.players[P_TEAM]) return;

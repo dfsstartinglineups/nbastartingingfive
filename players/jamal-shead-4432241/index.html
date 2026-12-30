@@ -125,10 +125,10 @@
                 <div>
                     <h1 class="h3 fw-bold mb-1">Jamal Shead</h1>
                     <div class="text-muted mb-2">G • #23 • <a href="/teams/toronto-raptors/lineup/" class="text-decoration-none fw-bold">Toronto Raptors</a></div>
-                    <span class="badge bg-secondary">OFF-SLATE</span>
+                    <span class="badge bg-secondary">ROTATION / BENCH</span>
                 </div>
             </div>
-            <div class="alert alert-light border mb-0" style="font-size:0.9rem;">The Toronto Raptors do not have a game scheduled for 2026-12-29. Review Jamal Shead's season averages and recent form below.</div>
+            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Jamal Shead</strong> is not projected to start for the Toronto Raptors against the Washington Wizards (7:30 PM ET), and is expected to come off the bench.</div>
         </div>
 
         <div id="player-live-card" class="lineup-card mb-4 d-none">
@@ -146,7 +146,7 @@
                     <thead class="table-light">
                         <tr><th class="text-start">Split</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG%</th><th>3P%</th></tr>
                     </thead>
-                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>32</td><td>23.5</td><td class="fw-bold">7.6</td><td>1.9</td><td>5.8</td><td>0.9</td><td>0.3</td><td>36.2</td><td>26.7</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>82</td><td>22.6</td><td class="fw-bold">6.6</td><td>1.7</td><td>5.4</td><td>0.9</td><td>0.2</td><td>36.7</td><td>32.1</td></tr><tr><td class="text-start fw-bold">Home Splits</td><td>16</td><td>24.0</td><td class="fw-bold">7.7</td><td>2.1</td><td>6.6</td><td>0.8</td><td>0.3</td><td>37.2</td><td>28.0</td></tr><tr><td class="text-start fw-bold">Away Splits</td><td>16</td><td>23.1</td><td class="fw-bold">7.4</td><td>1.7</td><td>4.9</td><td>1.1</td><td>0.3</td><td>35.1</td><td>25.5</td></tr></tbody>
+                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>32</td><td>23.5</td><td class="fw-bold">7.6</td><td>1.9</td><td>5.8</td><td>0.9</td><td>0.3</td><td>36.2</td><td>26.7</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>82</td><td>22.6</td><td class="fw-bold">6.6</td><td>1.7</td><td>5.4</td><td>0.9</td><td>0.2</td><td>36.7</td><td>32.1</td></tr><tr><td class="text-start fw-bold">Home Splits (Today)</td><td>16</td><td>24.0</td><td class="fw-bold">7.7</td><td>2.1</td><td>6.6</td><td>0.8</td><td>0.3</td><td>37.2</td><td>28.0</td></tr><tr><td class="text-start fw-bold">vs. WAS (Last 3 Seasons)</td><td>10</td><td>23.5</td><td class="fw-bold">9.1</td><td>2.3</td><td>4.9</td><td>0.5</td><td>0.3</td><td>46.2</td><td>29.6</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -176,10 +176,10 @@
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
         <script>
-          const P_GAME_ID = "";
+          const P_GAME_ID = "WAS-TOR-2026-12-30";
           const P_TEAM = "TOR";
           const P_NAME = "Jamal Shead".toLowerCase().replace(/[.,']/g, '');
-          const P_DATE = "2026-12-29";
+          const P_DATE = "2026-12-30";
 
           function renderPlayerLive(game) {
             if (!game || !game.players || !game.players[P_TEAM]) return;

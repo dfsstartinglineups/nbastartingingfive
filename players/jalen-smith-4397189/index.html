@@ -128,7 +128,7 @@
                     <span class="badge bg-secondary">ROTATION / BENCH</span>
                 </div>
             </div>
-            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Jalen Smith</strong> is not projected to start for the Chicago Bulls at the Atlanta Hawks (7:00 PM ET), and is expected to come off the bench.</div>
+            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Jalen Smith</strong> is not projected to start for the Chicago Bulls against the Boston Celtics (8:00 PM ET), and is expected to come off the bench.</div>
         </div>
 
         <div id="player-live-card" class="lineup-card mb-4 d-none">
@@ -146,7 +146,7 @@
                     <thead class="table-light">
                         <tr><th class="text-start">Split</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG%</th><th>3P%</th></tr>
                     </thead>
-                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>24</td><td>25.5</td><td class="fw-bold">12.8</td><td>7.5</td><td>2.4</td><td>0.7</td><td>0.9</td><td>50.2</td><td>36.6</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>53</td><td>20.7</td><td class="fw-bold">10.2</td><td>6.7</td><td>1.2</td><td>0.5</td><td>0.8</td><td>48.3</td><td>37.3</td></tr><tr><td class="text-start fw-bold">Away Splits (Today)</td><td>10</td><td>22.6</td><td class="fw-bold">11.5</td><td>7.9</td><td>1.5</td><td>0.6</td><td>0.8</td><td>51.2</td><td>33.3</td></tr><tr><td class="text-start fw-bold">vs. ATL (Last 3 Seasons)</td><td>8</td><td>15.0</td><td class="fw-bold">7.4</td><td>5.5</td><td>1.4</td><td>0.4</td><td>0.4</td><td>36.6</td><td>38.4</td></tr></tbody>
+                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>24</td><td>25.5</td><td class="fw-bold">12.8</td><td>7.5</td><td>2.4</td><td>0.7</td><td>0.9</td><td>50.2</td><td>36.6</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>53</td><td>20.7</td><td class="fw-bold">10.2</td><td>6.7</td><td>1.2</td><td>0.5</td><td>0.8</td><td>48.3</td><td>37.3</td></tr><tr><td class="text-start fw-bold">Home Splits (Today)</td><td>14</td><td>27.6</td><td class="fw-bold">13.8</td><td>7.2</td><td>3.0</td><td>0.7</td><td>0.9</td><td>49.7</td><td>38.4</td></tr><tr><td class="text-start fw-bold">vs. BOS (Last 3 Seasons)</td><td>7</td><td>20.5</td><td class="fw-bold">5.6</td><td>8.4</td><td>0.9</td><td>0.2</td><td>0.9</td><td>32.5</td><td>17.8</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -176,10 +176,10 @@
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
         <script>
-          const P_GAME_ID = "CHI-ATL-2026-12-29";
+          const P_GAME_ID = "BOS-CHI-2026-12-30";
           const P_TEAM = "CHI";
           const P_NAME = "Jalen Smith".toLowerCase().replace(/[.,']/g, '');
-          const P_DATE = "2026-12-29";
+          const P_DATE = "2026-12-30";
 
           function renderPlayerLive(game) {
             if (!game || !game.players || !game.players[P_TEAM]) return;

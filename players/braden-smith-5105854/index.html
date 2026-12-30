@@ -125,10 +125,10 @@
                 <div>
                     <h1 class="h3 fw-bold mb-1">Braden Smith</h1>
                     <div class="text-muted mb-2">G • #3 • <a href="/teams/indiana-pacers/lineup/" class="text-decoration-none fw-bold">Indiana Pacers</a></div>
-                    <span class="badge bg-secondary">ROTATION / BENCH</span>
+                    <span class="badge bg-secondary">OFF-SLATE</span>
                 </div>
             </div>
-            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Braden Smith</strong> is not projected to start for the Indiana Pacers against the LA Clippers (7:00 PM ET), and is expected to come off the bench.</div>
+            <div class="alert alert-light border mb-0" style="font-size:0.9rem;">The Indiana Pacers do not have a game scheduled for 2026-12-30. Review Braden Smith's season averages and recent form below.</div>
         </div>
 
         <div id="player-live-card" class="lineup-card mb-4 d-none">
@@ -146,7 +146,7 @@
                     <thead class="table-light">
                         <tr><th class="text-start">Split</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG%</th><th>3P%</th></tr>
                     </thead>
-                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>18</td><td>14.7</td><td class="fw-bold">3.9</td><td>1.5</td><td>3.0</td><td>0.8</td><td>0.2</td><td>40.9</td><td>38.1</td></tr><tr><td class="text-start fw-bold">Last Season</td><td colspan="9" class="text-muted small">No data available</td></tr><tr><td class="text-start fw-bold">Home Splits (Today)</td><td>9</td><td>14.4</td><td class="fw-bold">4.1</td><td>1.8</td><td>2.6</td><td>0.7</td><td>0.2</td><td>42.4</td><td>41.7</td></tr><tr><td class="text-start fw-bold">vs. LAC (Last 3 Seasons)</td><td colspan="9" class="text-muted small">No data available</td></tr></tbody>
+                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>18</td><td>14.7</td><td class="fw-bold">3.9</td><td>1.5</td><td>3.0</td><td>0.8</td><td>0.2</td><td>40.9</td><td>38.1</td></tr><tr><td class="text-start fw-bold">Last Season</td><td colspan="9" class="text-muted small">No data available</td></tr><tr><td class="text-start fw-bold">Home Splits</td><td>9</td><td>14.4</td><td class="fw-bold">4.1</td><td>1.8</td><td>2.6</td><td>0.7</td><td>0.2</td><td>42.4</td><td>41.7</td></tr><tr><td class="text-start fw-bold">Away Splits</td><td>8</td><td>15.4</td><td class="fw-bold">4.3</td><td>1.4</td><td>3.6</td><td>0.9</td><td>0.3</td><td>44.8</td><td>37.5</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -176,10 +176,10 @@
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
         <script>
-          const P_GAME_ID = "LAC-IND-2026-12-29";
+          const P_GAME_ID = "";
           const P_TEAM = "IND";
           const P_NAME = "Braden Smith".toLowerCase().replace(/[.,']/g, '');
-          const P_DATE = "2026-12-29";
+          const P_DATE = "2026-12-30";
 
           function renderPlayerLive(game) {
             if (!game || !game.players || !game.players[P_TEAM]) return;
