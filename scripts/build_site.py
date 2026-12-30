@@ -686,9 +686,11 @@ def build_daily_slate(today_str, espn_data, existing_daily, bbm_starters, bbm_ne
             dt_est = dt_utc.astimezone(ny_tz)
             game_time = dt_est.strftime("%I:%M %p ET").lstrip("0")
             iso_date = dt_est.isoformat()
+            end_iso_date = (dt_est + timedelta(hours=2, minutes=30)).isoformat()
         except Exception:
             game_time = "TBD"
             iso_date = today_str
+            end_iso_date = today_str
 
         fresh_spread, fresh_total = "TBD", "TBD"
         if comp.get("odds"):
@@ -700,7 +702,11 @@ def build_daily_slate(today_str, espn_data, existing_daily, bbm_starters, bbm_ne
         total_str = old_meta.get("total", "TBD") if (fresh_total == "TBD" and old_meta.get("total", "TBD") != "TBD") else fresh_total
 
         status_type = (ev.get("status") or {}).get("type") or {}
-        venue_name = (comp.get("venue") or {}).get("fullName", "TBD")
+        venue_obj = comp.get("venue") or {}
+        venue_addr = venue_obj.get("address") or {}
+        venue_name = venue_obj.get("fullName", "NBA Arena")
+        venue_city = venue_addr.get("city", "")
+        venue_state = venue_addr.get("state", "")
 
         rosters = {}
         for abbr in [away_abbr, home_abbr]:
@@ -724,10 +730,13 @@ def build_daily_slate(today_str, espn_data, existing_daily, bbm_starters, bbm_ne
             "espn_id": str(ev.get("id", "")),
             "date": today_str,
             "iso_date": iso_date,
+            "end_iso_date": end_iso_date,
             "teams": [away_abbr, home_abbr],
             "status_state": status_type.get("state", "pre"),
             "status_detail": status_type.get("shortDetail", game_time),
             "venue": venue_name,
+            "venue_city": venue_city,
+            "venue_state": venue_state,
             "meta": {"spread": spread_str, "total": total_str, "time": game_time},
             "rosters": rosters,
         })
@@ -871,7 +880,7 @@ def render_page_shell(title, description, canonical_url, body_html, schema_dict=
 </html>"""
 
 # ==========================================================
-# 8. PLAYER MATCHER & COURT GRAPHIC RENDERERS (MINI & FULL)
+# 8. PLAYER MATCHER, SCHEMA BUILDER & COURT RENDERERS
 # ==========================================================
 def build_player_lookup(master_data):
     lookup = {}
@@ -884,11 +893,9 @@ def find_player_match(raw_name, team_abbr, player_lookup, master_data):
     if not norm:
         return None
 
-    # Pass 1: Exact normalized name match
     if norm in player_lookup:
         return player_lookup[norm]
 
-    # Pass 2: Same team + same last name + same first initial (catches Nic/Nicolas, Lu/Luguentz, Cam/Cameron, etc.)
     parts = norm.split()
     if len(parts) >= 2:
         first_init = parts[0][0]
@@ -901,6 +908,79 @@ def find_player_match(raw_name, team_abbr, player_lookup, master_data):
                 return p
 
     return None
+
+def build_game_event_schema(g, player_lookup, master_data):
+    away_abbr, home_abbr = g["teams"][0], g["teams"][1]
+    away_info = NBA_TEAMS.get(away_abbr, {"full_name": away_abbr, "slug": away_abbr.lower()})
+    home_info = NBA_TEAMS.get(home_abbr, {"full_name": home_abbr, "slug": home_abbr.lower()})
+
+    def build_team_node(abbr, info):
+        r_node = (g.get("rosters") or {}).get(abbr) or {}
+        is_off = r_node.get("is_official", False)
+        status_label = "Official" if is_off else "Projected"
+        athletes = []
+        for p in (r_node.get("players") or [])[:5]:
+            p_name = p.get("name", "TBD")
+            if p_name == "Waiting for Lineup":
+                continue
+            matched = find_player_match(p_name, abbr, player_lookup, master_data)
+            ath_node = {"@type": "Person", "name": p_name}
+            if matched:
+                ath_node["url"] = f"{DOMAIN}/players/{matched['slug']}/"
+            athletes.append(ath_node)
+
+        return {
+            "@type": "SportsTeam",
+            "name": info["full_name"],
+            "url": f"{DOMAIN}/teams/{info['slug']}/lineup/",
+            "description": f"{status_label} Starting Lineup for {info['full_name']} ({g.get('date', '')})",
+            "additionalProperty": {
+                "@type": "PropertyValue",
+                "name": "Lineup Status",
+                "value": status_label,
+            },
+            "athlete": athletes,
+        }, status_label
+
+    away_node, away_status = build_team_node(away_abbr, away_info)
+    home_node, home_status = build_team_node(home_abbr, home_info)
+
+    address_obj = {
+        "@type": "PostalAddress",
+        "addressCountry": "CA" if home_abbr == "TOR" else "US",
+    }
+    if g.get("venue_city"):
+        address_obj["addressLocality"] = g["venue_city"]
+    if g.get("venue_state"):
+        address_obj["addressRegion"] = g["venue_state"]
+
+    return {
+        "@type": "SportsEvent",
+        "name": f"{away_info['full_name']} at {home_info['full_name']} Starting Lineups",
+        "description": f"{away_status} {away_info['full_name']} starting 5 vs. {home_status} {home_info['full_name']} starting 5 on {g.get('date', '')}.",
+        "startDate": g.get("iso_date", g.get("date", "")),
+        "endDate": g.get("end_iso_date", g.get("iso_date", g.get("date", ""))),
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "image": [
+            f"{DOMAIN}/x-social-share.png",
+            f"{DOMAIN}/logos/{away_abbr}.svg",
+            f"{DOMAIN}/logos/{home_abbr}.svg",
+        ],
+        "location": {
+            "@type": "Place",
+            "name": g.get("venue", "NBA Arena"),
+            "address": address_obj,
+        },
+        "organizer": {
+            "@type": "Organization",
+            "name": "National Basketball Association (NBA)",
+            "url": "https://www.nba.com",
+        },
+        "awayTeam": away_node,
+        "homeTeam": home_node,
+        "competitor": [away_node, home_node],
+    }
 
 def render_mini_court_html(team_abbr, players, is_official, player_lookup, master_data):
     t_info = NBA_TEAMS.get(team_abbr, {"primary": "#17408B", "secondary": "#C9082A"})
@@ -1018,8 +1098,8 @@ def generate_home_page(daily_data, player_lookup, master_data):
     cards_html = []
     for g in games:
         away_abbr, home_abbr = g["teams"][0], g["teams"][1]
-        away_info = NBA_TEAMS.get(away_abbr, {"name": away_abbr, "slug": away_abbr.lower()})
-        home_info = NBA_TEAMS.get(home_abbr, {"name": home_abbr, "slug": home_abbr.lower()})
+        away_info = NBA_TEAMS.get(away_abbr, {"name": away_abbr, "slug": away_abbr.lower(), "primary": "#cccccc"})
+        home_info = NBA_TEAMS.get(home_abbr, {"name": home_abbr, "slug": home_abbr.lower(), "primary": "#cccccc"})
         away_color = away_info.get("primary", "#cccccc")
         home_color = home_info.get("primary", "#cccccc")
         meta = g.get("meta") or {}
@@ -1084,7 +1164,14 @@ def generate_home_page(daily_data, player_lookup, master_data):
         <div class="card-body py-2">{news_html}</div>
     </div>"""
 
-    schema = {"@context": "https://schema.org", "@type": "WebSite", "name": "NBA Starting Five", "url": f"{DOMAIN}/"}
+    event_schemas = [build_game_event_schema(g, player_lookup, master_data) for g in games]
+    schema = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "WebSite", "name": "NBA Starting Five", "url": f"{DOMAIN}/"},
+            *event_schemas,
+        ],
+    }
     html = render_page_shell(
         title="NBA Starting Five | Today's NBA Lineups, Injury News & Live Scores",
         description="Confirmed NBA starting lineups, real-time injury updates, odds, and live box scores for every NBA team.",
@@ -1133,9 +1220,16 @@ def generate_team_pages(daily_data, master_data, player_lookup):
         <div class="list-group list-group-flush">{roster_links}</div></div>"""
 
         hub_url = f"{DOMAIN}/teams/{slug}/"
+        hub_schema = {
+            "@context": "https://schema.org",
+            "@type": "SportsTeam",
+            "name": full_name,
+            "url": hub_url,
+            "logo": f"{DOMAIN}/logos/{abbr}.svg",
+        }
         write_if_changed(
             os.path.join(TEAMS_DIR, slug, "index.html"),
-            render_page_shell(f"{full_name} Hub | Lineup, Roster & Live Scores", f"{full_name} starting lineup, active roster, and live game tracker.", hub_url, hub_body),
+            render_page_shell(f"{full_name} Hub | Lineup, Roster & Live Scores", f"{full_name} starting lineup, active roster, and live game tracker.", hub_url, hub_body, schema_dict=hub_schema),
         )
         urls.append(hub_url)
 
@@ -1151,17 +1245,18 @@ def generate_team_pages(daily_data, master_data, player_lookup):
             lineup_block = render_full_court_card_html(
                 abbr, r_node.get("players", []), r_node.get("is_official", False), card_matchup, player_lookup, master_data
             )
-            schema = {
-                "@context": "https://schema.org",
-                "@type": "SportsEvent",
-                "name": f"{full_name} vs {opp_full}",
-                "startDate": game.get("iso_date", today_str),
-                "location": {"@type": "Place", "name": game.get("venue", "NBA Arena")},
-            }
+            schema = {"@context": "https://schema.org", **build_game_event_schema(game, player_lookup, master_data)}
         else:
             lineup_block = '<div class="lineup-card p-5 text-center text-muted fw-bold">No game scheduled for today. Check back on game day for the tactical starting 5.</div>'
             matchup_note = f"Off-Slate ({today_str})"
-            schema = None
+            schema = {
+                "@context": "https://schema.org",
+                "@type": "SportsTeam",
+                "name": full_name,
+                "url": f"{DOMAIN}/teams/{slug}/lineup/",
+                "logo": f"{DOMAIN}/logos/{abbr}.svg",
+                "description": f"{full_name} starting lineup and roster (Off-Slate {today_str}).",
+            }
 
         lineup_body = f"""
         <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
@@ -1339,29 +1434,37 @@ def generate_player_pages(daily_data, master_data, player_lookup):
         else:
             matchup_phrase = ""
 
-        # Dynamic Blurb & Badge
+        # Dynamic Blurb, Badge & Schema Status
         if inj_badge == "OUT":
+            schema_status = "Out"
             badge = '<span class="badge bg-danger">❌ OUT</span>'
             blurb = f"<strong>{name}</strong> has been ruled <strong>OUT</strong> for today's game{(' ' + matchup_phrase) if matchup_phrase else ''}{(' (' + inj_desc + ')') if inj_desc else ''}."
         elif inj_badge == "D":
+            schema_status = "Doubtful"
             badge = '<span class="badge bg-danger">⚠️ DOUBTFUL</span>'
             blurb = f"<strong>{name}</strong> is listed as <strong>DOUBTFUL</strong>{(' ' + matchup_phrase) if matchup_phrase else ''}{(' due to ' + inj_desc) if inj_desc else ''}."
         elif inj_badge == "Q":
+            schema_status = "Questionable"
             badge = '<span class="badge bg-warning text-dark">❓ QUESTIONABLE</span>'
             blurb = f"<strong>{name}</strong> is listed as <strong>QUESTIONABLE</strong>{(' ' + matchup_phrase) if matchup_phrase else ''}{(' (' + inj_desc + ')') if inj_desc else ''}. Check back closer to tip-off for official confirmation."
         elif inj_badge == "P":
+            schema_status = "Probable"
             badge = '<span class="badge bg-info text-dark">✅ PROBABLE</span>'
             blurb = f"<strong>{name}</strong> is listed as <strong>PROBABLE</strong> to play{(' ' + matchup_phrase) if matchup_phrase else ''}{(' (' + inj_desc + ')') if inj_desc else ''}."
         elif st and st["verified"]:
+            schema_status = "Official Starter"
             badge = '<span class="badge bg-success">✅ CONFIRMED STARTER</span>'
             blurb = f"<strong>{name}</strong> is <strong>IN</strong> and confirmed in the starting lineup for the {team_name} {matchup_phrase}."
         elif st:
+            schema_status = "Projected Starter"
             badge = '<span class="badge bg-warning text-dark">⚠️ PROJECTED STARTER</span>'
             blurb = f"<strong>{name}</strong> is currently <strong>PROJECTED</strong> to start for the {team_name} {matchup_phrase}."
         elif game:
+            schema_status = "Bench / Rotation"
             badge = '<span class="badge bg-secondary">ROTATION / BENCH</span>'
             blurb = f"<strong>{name}</strong> is not projected to start for the {team_name} {matchup_phrase}, and is expected to come off the bench."
         else:
+            schema_status = "Off-Slate"
             badge = '<span class="badge bg-secondary">OFF-SLATE</span>'
             blurb = f"The {team_name} do not have a game scheduled for {today_str}. Review {name}'s season averages and recent form below."
 
@@ -1496,13 +1599,20 @@ def generate_player_pages(daily_data, master_data, player_lookup):
         </script>"""
 
         p_url = f"{DOMAIN}/players/{slug}/"
+        clean_blurb = re.sub(r"<[^>]+>", "", blurb)
         schema = {
             "@context": "https://schema.org",
             "@type": "Athlete",
             "name": name,
             "url": p_url,
             "image": p.get("photo", ""),
-            "memberOf": {"@type": "SportsTeam", "name": team_name},
+            "description": clean_blurb,
+            "memberOf": {"@type": "SportsTeam", "name": team_name, "url": f"{DOMAIN}/teams/{team_slug}/lineup/"},
+            "additionalProperty": {
+                "@type": "PropertyValue",
+                "name": "Lineup Status",
+                "value": schema_status,
+            },
         }
         write_if_changed(
             os.path.join(PLAYERS_DIR, slug, "index.html"),
