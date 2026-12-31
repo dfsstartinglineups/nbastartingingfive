@@ -21,135 +21,11 @@
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SportsEvent",
-  "name": "Philadelphia 76ers at Phoenix Suns Starting Lineups",
-  "description": "Projected Philadelphia 76ers starting 5 vs. Projected Phoenix Suns starting 5 on 2026-12-30.",
-  "startDate": "2026-12-30T21:00:00-05:00",
-  "endDate": "2026-12-30T23:30:00-05:00",
-  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-  "eventStatus": "https://schema.org/EventScheduled",
-  "image": [
-    "https://nbastartingfive.com/x-social-share.png",
-    "https://nbastartingfive.com/logos/PHI.svg",
-    "https://nbastartingfive.com/logos/PHX.svg"
-  ],
-  "location": {
-    "@type": "Place",
-    "name": "Mortgage Matchup Center",
-    "address": {
-      "@type": "PostalAddress",
-      "addressCountry": "US",
-      "addressLocality": "Phoenix",
-      "addressRegion": "AZ"
-    }
-  },
-  "organizer": {
-    "@type": "Organization",
-    "name": "National Basketball Association (NBA)",
-    "url": "https://www.nba.com"
-  },
-  "awayTeam": {
-    "@type": "SportsTeam",
-    "name": "Philadelphia 76ers",
-    "url": "https://nbastartingfive.com/teams/philadelphia-76ers/lineup/",
-    "description": "Projected Starting Lineup for Philadelphia 76ers (2026-12-30)",
-    "additionalProperty": {
-      "@type": "PropertyValue",
-      "name": "Lineup Status",
-      "value": "Projected"
-    },
-    "athlete": []
-  },
-  "homeTeam": {
-    "@type": "SportsTeam",
-    "name": "Phoenix Suns",
-    "url": "https://nbastartingfive.com/teams/phoenix-suns/lineup/",
-    "description": "Projected Starting Lineup for Phoenix Suns (2026-12-30)",
-    "additionalProperty": {
-      "@type": "PropertyValue",
-      "name": "Lineup Status",
-      "value": "Projected"
-    },
-    "athlete": [
-      {
-        "@type": "Person",
-        "name": "Dejounte Murray",
-        "url": "https://nbastartingfive.com/players/dejounte-murray-3907497/"
-      },
-      {
-        "@type": "Person",
-        "name": "Devin Booker",
-        "url": "https://nbastartingfive.com/players/devin-booker-3136193/"
-      },
-      {
-        "@type": "Person",
-        "name": "Miles Bridges",
-        "url": "https://nbastartingfive.com/players/miles-bridges-4066383/"
-      },
-      {
-        "@type": "Person",
-        "name": "Ryan Dunn",
-        "url": "https://nbastartingfive.com/players/ryan-dunn-4888725/"
-      },
-      {
-        "@type": "Person",
-        "name": "Khaman Maluach",
-        "url": "https://nbastartingfive.com/players/khaman-maluach-5203685/"
-      }
-    ]
-  },
-  "competitor": [
-    {
-      "@type": "SportsTeam",
-      "name": "Philadelphia 76ers",
-      "url": "https://nbastartingfive.com/teams/philadelphia-76ers/lineup/",
-      "description": "Projected Starting Lineup for Philadelphia 76ers (2026-12-30)",
-      "additionalProperty": {
-        "@type": "PropertyValue",
-        "name": "Lineup Status",
-        "value": "Projected"
-      },
-      "athlete": []
-    },
-    {
-      "@type": "SportsTeam",
-      "name": "Phoenix Suns",
-      "url": "https://nbastartingfive.com/teams/phoenix-suns/lineup/",
-      "description": "Projected Starting Lineup for Phoenix Suns (2026-12-30)",
-      "additionalProperty": {
-        "@type": "PropertyValue",
-        "name": "Lineup Status",
-        "value": "Projected"
-      },
-      "athlete": [
-        {
-          "@type": "Person",
-          "name": "Dejounte Murray",
-          "url": "https://nbastartingfive.com/players/dejounte-murray-3907497/"
-        },
-        {
-          "@type": "Person",
-          "name": "Devin Booker",
-          "url": "https://nbastartingfive.com/players/devin-booker-3136193/"
-        },
-        {
-          "@type": "Person",
-          "name": "Miles Bridges",
-          "url": "https://nbastartingfive.com/players/miles-bridges-4066383/"
-        },
-        {
-          "@type": "Person",
-          "name": "Ryan Dunn",
-          "url": "https://nbastartingfive.com/players/ryan-dunn-4888725/"
-        },
-        {
-          "@type": "Person",
-          "name": "Khaman Maluach",
-          "url": "https://nbastartingfive.com/players/khaman-maluach-5203685/"
-        }
-      ]
-    }
-  ]
+  "@type": "SportsTeam",
+  "name": "Phoenix Suns",
+  "url": "https://nbastartingfive.com/teams/phoenix-suns/lineup/",
+  "logo": "https://nbastartingfive.com/logos/PHX.svg",
+  "description": "Phoenix Suns starting lineup and roster (Off-Slate 2026-12-30)."
 }
 </script>
     <style>
@@ -243,7 +119,7 @@
                 <img src="/logos/PHX.svg" style="width:54px; height:54px; object-fit:contain;" alt="Phoenix Suns">
                 <div>
                     <h1 class="h4 fw-bold mb-0">Phoenix Suns Live Stats &amp; Box Score</h1>
-                    <div class="text-muted small" id="live-status-sub">vs Philadelphia 76ers • 9:00 PM ET • Mortgage Matchup Center</div>
+                    <div class="text-muted small" id="live-status-sub">Off-Slate (2026-12-30)</div>
                 </div>
             </div>
             <a href="/teams/phoenix-suns/lineup/" class="btn btn-sm btn-outline-primary fw-bold">📋 Starting Lineup</a>
@@ -265,7 +141,7 @@
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
         <script>
-          const GAME_ID = "PHI-PHX-2026-12-30";
+          const GAME_ID = "";
           const TEAM_ABBR = "PHX";
           const SLATE_DATE = "2026-12-30";
           const root = document.getElementById("live-root");

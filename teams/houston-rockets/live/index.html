@@ -21,83 +21,11 @@
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SportsEvent",
-  "name": "Houston Rockets at Golden State Warriors Starting Lineups",
-  "description": "Projected Houston Rockets starting 5 vs. Projected Golden State Warriors starting 5 on 2026-12-30.",
-  "startDate": "2026-12-30T22:00:00-05:00",
-  "endDate": "2026-12-31T00:30:00-05:00",
-  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-  "eventStatus": "https://schema.org/EventScheduled",
-  "image": [
-    "https://nbastartingfive.com/x-social-share.png",
-    "https://nbastartingfive.com/logos/HOU.svg",
-    "https://nbastartingfive.com/logos/GSW.svg"
-  ],
-  "location": {
-    "@type": "Place",
-    "name": "Chase Center",
-    "address": {
-      "@type": "PostalAddress",
-      "addressCountry": "US",
-      "addressLocality": "San Francisco",
-      "addressRegion": "CA"
-    }
-  },
-  "organizer": {
-    "@type": "Organization",
-    "name": "National Basketball Association (NBA)",
-    "url": "https://www.nba.com"
-  },
-  "awayTeam": {
-    "@type": "SportsTeam",
-    "name": "Houston Rockets",
-    "url": "https://nbastartingfive.com/teams/houston-rockets/lineup/",
-    "description": "Projected Starting Lineup for Houston Rockets (2026-12-30)",
-    "additionalProperty": {
-      "@type": "PropertyValue",
-      "name": "Lineup Status",
-      "value": "Projected"
-    },
-    "athlete": []
-  },
-  "homeTeam": {
-    "@type": "SportsTeam",
-    "name": "Golden State Warriors",
-    "url": "https://nbastartingfive.com/teams/golden-state-warriors/lineup/",
-    "description": "Projected Starting Lineup for Golden State Warriors (2026-12-30)",
-    "additionalProperty": {
-      "@type": "PropertyValue",
-      "name": "Lineup Status",
-      "value": "Projected"
-    },
-    "athlete": []
-  },
-  "competitor": [
-    {
-      "@type": "SportsTeam",
-      "name": "Houston Rockets",
-      "url": "https://nbastartingfive.com/teams/houston-rockets/lineup/",
-      "description": "Projected Starting Lineup for Houston Rockets (2026-12-30)",
-      "additionalProperty": {
-        "@type": "PropertyValue",
-        "name": "Lineup Status",
-        "value": "Projected"
-      },
-      "athlete": []
-    },
-    {
-      "@type": "SportsTeam",
-      "name": "Golden State Warriors",
-      "url": "https://nbastartingfive.com/teams/golden-state-warriors/lineup/",
-      "description": "Projected Starting Lineup for Golden State Warriors (2026-12-30)",
-      "additionalProperty": {
-        "@type": "PropertyValue",
-        "name": "Lineup Status",
-        "value": "Projected"
-      },
-      "athlete": []
-    }
-  ]
+  "@type": "SportsTeam",
+  "name": "Houston Rockets",
+  "url": "https://nbastartingfive.com/teams/houston-rockets/lineup/",
+  "logo": "https://nbastartingfive.com/logos/HOU.svg",
+  "description": "Houston Rockets starting lineup and roster (Off-Slate 2026-12-30)."
 }
 </script>
     <style>
@@ -191,7 +119,7 @@
                 <img src="/logos/HOU.svg" style="width:54px; height:54px; object-fit:contain;" alt="Houston Rockets">
                 <div>
                     <h1 class="h4 fw-bold mb-0">Houston Rockets Live Stats &amp; Box Score</h1>
-                    <div class="text-muted small" id="live-status-sub">@ Golden State Warriors • 10:00 PM ET • Chase Center</div>
+                    <div class="text-muted small" id="live-status-sub">Off-Slate (2026-12-30)</div>
                 </div>
             </div>
             <a href="/teams/houston-rockets/lineup/" class="btn btn-sm btn-outline-primary fw-bold">📋 Starting Lineup</a>
@@ -213,7 +141,7 @@
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
         <script>
-          const GAME_ID = "HOU-GSW-2026-12-30";
+          const GAME_ID = "";
           const TEAM_ABBR = "HOU";
           const SLATE_DATE = "2026-12-30";
           const root = document.getElementById("live-root");
