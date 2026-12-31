@@ -1309,6 +1309,36 @@ def generate_team_pages(daily_data, master_data, player_lookup):
               root.innerHTML = '<div class="py-3 text-muted">No active live stats for this game yet. Check back at tip-off.</div>';
               return;
             }}
+
+            // 1. Build Last 5 Plays from Firebase play_by_play.full_log
+            const plays = (game.play_by_play && Array.isArray(game.play_by_play.full_log))
+              ? game.play_by_play.full_log.slice(0, 5)
+              : [];
+
+            let pbpHtml = '';
+            if (plays.length > 0) {{
+              const playRows = plays.map((p, idx) => {{
+                const bg = idx % 2 === 0 ? 'bg-light' : 'bg-white';
+                const weight = (p.text && p.text.includes(' makes ')) ? 'fw-bold' : '';
+                const qLabel = p.period ? (Number(p.period) > 4 ? `OT${{Number(p.period) - 4}}` : `${{p.period}}Q`) : '';
+                return `
+                  <div class="d-flex align-items-start px-3 py-1 border-bottom ${{bg}}" style="font-size: 0.78rem;">
+                    <span class="fw-bold text-secondary me-2 text-end flex-shrink-0" style="width: 62px;">${{qLabel}} ${{p.time || ''}}</span>
+                    <span class="text-dark text-start ${{weight}}" style="line-height: 1.3;">${{p.text || ''}}</span>
+                  </div>`;
+              }}).join('');
+
+              pbpHtml = `
+                <div class="border-bottom">
+                  <div class="px-3 py-1 bg-secondary bg-opacity-10 border-bottom d-flex justify-content-between align-items-center">
+                    <span class="fw-bold text-uppercase text-muted" style="font-size: 0.68rem;">⚡ Latest Plays</span>
+                    <span class="text-muted" style="font-size: 0.65rem;">Last 5</span>
+                  </div>
+                  ${{playRows}}
+                </div>`;
+            }}
+
+            // 2. Build Player Box Score Rows
             const players = (game.players && game.players[TEAM_ABBR]) ? Object.entries(game.players[TEAM_ABBR]) : [];
             const rows = players.map(([name, s]) => `
               <tr>
@@ -1317,12 +1347,14 @@ def generate_team_pages(daily_data, master_data, player_lookup):
                 <td>${{s.REB ?? 0}}</td><td>${{s.AST ?? 0}}</td>
                 <td>${{s.STL ?? 0}}</td><td>${{s.BLK ?? 0}}</td><td>${{s.TO ?? 0}}</td>
               </tr>`).join('');
+
             root.className = "lineup-card overflow-hidden";
             root.innerHTML = `
               <div class="p-3 bg-dark text-white d-flex justify-content-between align-items-center">
                 <span class="fw-bold fs-5">Score: ${{game.away_score ?? 0}} - ${{game.home_score ?? 0}}</span>
                 <span class="badge bg-success">${{game.clock || game.status}}</span>
               </div>
+              ${{pbpHtml}}
               <div class="table-responsive">
                 <table class="table table-sm table-striped text-center mb-0">
                   <thead class="table-light"><tr><th class="text-start">Player</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>TO</th></tr></thead>
