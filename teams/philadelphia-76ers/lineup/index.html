@@ -21,11 +21,135 @@
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SportsTeam",
-  "name": "Philadelphia 76ers",
-  "url": "https://nbastartingfive.com/teams/philadelphia-76ers/lineup/",
-  "logo": "https://nbastartingfive.com/logos/PHI.svg",
-  "description": "Philadelphia 76ers starting lineup and roster (Off-Slate 2026-12-30)."
+  "@type": "SportsEvent",
+  "name": "Philadelphia 76ers at Phoenix Suns Starting Lineups",
+  "description": "Projected Philadelphia 76ers starting 5 vs. Projected Phoenix Suns starting 5 on 2026-12-30.",
+  "startDate": "2026-12-30T21:00:00-05:00",
+  "endDate": "2026-12-30T23:30:00-05:00",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "image": [
+    "https://nbastartingfive.com/x-social-share.png",
+    "https://nbastartingfive.com/logos/PHI.svg",
+    "https://nbastartingfive.com/logos/PHX.svg"
+  ],
+  "location": {
+    "@type": "Place",
+    "name": "Mortgage Matchup Center",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "US",
+      "addressLocality": "Phoenix",
+      "addressRegion": "AZ"
+    }
+  },
+  "organizer": {
+    "@type": "Organization",
+    "name": "National Basketball Association (NBA)",
+    "url": "https://www.nba.com"
+  },
+  "awayTeam": {
+    "@type": "SportsTeam",
+    "name": "Philadelphia 76ers",
+    "url": "https://nbastartingfive.com/teams/philadelphia-76ers/lineup/",
+    "description": "Projected Starting Lineup for Philadelphia 76ers (2026-12-30)",
+    "additionalProperty": {
+      "@type": "PropertyValue",
+      "name": "Lineup Status",
+      "value": "Projected"
+    },
+    "athlete": []
+  },
+  "homeTeam": {
+    "@type": "SportsTeam",
+    "name": "Phoenix Suns",
+    "url": "https://nbastartingfive.com/teams/phoenix-suns/lineup/",
+    "description": "Projected Starting Lineup for Phoenix Suns (2026-12-30)",
+    "additionalProperty": {
+      "@type": "PropertyValue",
+      "name": "Lineup Status",
+      "value": "Projected"
+    },
+    "athlete": [
+      {
+        "@type": "Person",
+        "name": "Dejounte Murray",
+        "url": "https://nbastartingfive.com/players/dejounte-murray-3907497/"
+      },
+      {
+        "@type": "Person",
+        "name": "Devin Booker",
+        "url": "https://nbastartingfive.com/players/devin-booker-3136193/"
+      },
+      {
+        "@type": "Person",
+        "name": "Miles Bridges",
+        "url": "https://nbastartingfive.com/players/miles-bridges-4066383/"
+      },
+      {
+        "@type": "Person",
+        "name": "Ryan Dunn",
+        "url": "https://nbastartingfive.com/players/ryan-dunn-4888725/"
+      },
+      {
+        "@type": "Person",
+        "name": "Khaman Maluach",
+        "url": "https://nbastartingfive.com/players/khaman-maluach-5203685/"
+      }
+    ]
+  },
+  "competitor": [
+    {
+      "@type": "SportsTeam",
+      "name": "Philadelphia 76ers",
+      "url": "https://nbastartingfive.com/teams/philadelphia-76ers/lineup/",
+      "description": "Projected Starting Lineup for Philadelphia 76ers (2026-12-30)",
+      "additionalProperty": {
+        "@type": "PropertyValue",
+        "name": "Lineup Status",
+        "value": "Projected"
+      },
+      "athlete": []
+    },
+    {
+      "@type": "SportsTeam",
+      "name": "Phoenix Suns",
+      "url": "https://nbastartingfive.com/teams/phoenix-suns/lineup/",
+      "description": "Projected Starting Lineup for Phoenix Suns (2026-12-30)",
+      "additionalProperty": {
+        "@type": "PropertyValue",
+        "name": "Lineup Status",
+        "value": "Projected"
+      },
+      "athlete": [
+        {
+          "@type": "Person",
+          "name": "Dejounte Murray",
+          "url": "https://nbastartingfive.com/players/dejounte-murray-3907497/"
+        },
+        {
+          "@type": "Person",
+          "name": "Devin Booker",
+          "url": "https://nbastartingfive.com/players/devin-booker-3136193/"
+        },
+        {
+          "@type": "Person",
+          "name": "Miles Bridges",
+          "url": "https://nbastartingfive.com/players/miles-bridges-4066383/"
+        },
+        {
+          "@type": "Person",
+          "name": "Ryan Dunn",
+          "url": "https://nbastartingfive.com/players/ryan-dunn-4888725/"
+        },
+        {
+          "@type": "Person",
+          "name": "Khaman Maluach",
+          "url": "https://nbastartingfive.com/players/khaman-maluach-5203685/"
+        }
+      ]
+    }
+  ]
 }
 </script>
     <style>
@@ -117,14 +241,87 @@
         <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
             <div>
                 <h1 class="h4 fw-bold mb-0">Philadelphia 76ers Starting Lineup</h1>
-                <div class="text-muted small">Off-Slate (2026-12-30)</div>
+                <div class="text-muted small">@ Phoenix Suns • 9:00 PM ET • Mortgage Matchup Center</div>
             </div>
             <div class="d-flex gap-2">
                 <a href="/teams/philadelphia-76ers/" class="btn btn-sm btn-outline-secondary fw-bold">Team Hub</a>
                 <a href="/teams/philadelphia-76ers/live/" class="btn btn-sm btn-success fw-bold">🟢 Live Stats</a>
             </div>
         </div>
-        <div class="mb-4"><div class="lineup-card p-5 text-center text-muted fw-bold">No game scheduled for today. Check back on game day for the tactical starting 5.</div></div>
+        <div class="mb-4">
+    <div class="full-court-card" style="--team-primary:#006bb6; --team-secondary:#ed174c;">
+        <div class="fc-glow"></div>
+        <div class="fc-header">
+            <div>
+                <div class="fc-starting-tag" style="color:rgba(0,0,0,0.45);">PROJECTED 5</div>
+                <div class="fc-team-title" data-text="76ers">76ers</div>
+                <div class="fc-matchup">@ Suns  |  2026-12-30</div>
+            </div>
+            <img class="fc-logo" src="/logos/PHI.svg" alt="76ers">
+        </div>
+        <div class="fc-court-scene">
+            <div class="fc-court">
+                <div class="fc-half-circle"></div>
+                <div class="fc-3pt"></div>
+                <div class="fc-corner-l"></div>
+                <div class="fc-corner-r"></div>
+                <div class="fc-ft-circle"></div>
+                <div class="fc-paint"></div>
+                <img class="fc-watermark" src="/logos/PHI.svg" alt="">
+                
+            <div class="fc-player-node" style="left:50%; top:17%;" title="Waiting for Lineup">
+                <div class="fc-photo-wrap">
+                    <div class="fc-pos-badge">PG</div>
+                    
+                    <div class="fc-photo-ring card-bg-refractor">
+                        <img src="data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>" alt="Waiting for Lineup" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="fc-nameplate">Waiting for Lineup</div>
+            </div>
+            <div class="fc-player-node" style="left:19%; top:44%;" title="Waiting for Lineup">
+                <div class="fc-photo-wrap">
+                    <div class="fc-pos-badge">SG</div>
+                    
+                    <div class="fc-photo-ring card-bg-refractor">
+                        <img src="data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>" alt="Waiting for Lineup" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="fc-nameplate">Waiting for Lineup</div>
+            </div>
+            <div class="fc-player-node" style="left:81%; top:44%;" title="Waiting for Lineup">
+                <div class="fc-photo-wrap">
+                    <div class="fc-pos-badge">SF</div>
+                    
+                    <div class="fc-photo-ring card-bg-refractor">
+                        <img src="data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>" alt="Waiting for Lineup" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="fc-nameplate">Waiting for Lineup</div>
+            </div>
+            <div class="fc-player-node" style="left:33%; top:77%;" title="Waiting for Lineup">
+                <div class="fc-photo-wrap">
+                    <div class="fc-pos-badge">PF</div>
+                    
+                    <div class="fc-photo-ring card-bg-refractor">
+                        <img src="data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>" alt="Waiting for Lineup" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="fc-nameplate">Waiting for Lineup</div>
+            </div>
+            <div class="fc-player-node" style="left:67%; top:77%;" title="Waiting for Lineup">
+                <div class="fc-photo-wrap">
+                    <div class="fc-pos-badge">C</div>
+                    
+                    <div class="fc-photo-ring card-bg-refractor">
+                        <img src="data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>" alt="Waiting for Lineup" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' fill='%23888888' xmlns='http://www.w3.org/2000/svg'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>'">
+                    </div>
+                </div>
+                <div class="fc-nameplate">Waiting for Lineup</div>
+            </div>
+            </div>
+        </div>
+    </div></div>
 </main>
 <footer class="mt-5 py-4 bg-light border-top">
     <div class="container text-center">
