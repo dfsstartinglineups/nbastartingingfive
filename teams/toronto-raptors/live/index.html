@@ -21,11 +21,83 @@
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SportsTeam",
-  "name": "Toronto Raptors",
-  "url": "https://nbastartingfive.com/teams/toronto-raptors/lineup/",
-  "logo": "https://nbastartingfive.com/logos/TOR.svg",
-  "description": "Toronto Raptors starting lineup and roster (Off-Slate 2026-12-30)."
+  "@type": "SportsEvent",
+  "name": "Washington Wizards at Toronto Raptors Starting Lineups",
+  "description": "Projected Washington Wizards starting 5 vs. Projected Toronto Raptors starting 5 on 2026-12-30.",
+  "startDate": "2026-12-30T19:30:00-05:00",
+  "endDate": "2026-12-30T22:00:00-05:00",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "image": [
+    "https://nbastartingfive.com/x-social-share.png",
+    "https://nbastartingfive.com/logos/WAS.svg",
+    "https://nbastartingfive.com/logos/TOR.svg"
+  ],
+  "location": {
+    "@type": "Place",
+    "name": "Scotiabank Arena",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "CA",
+      "addressLocality": "Toronto",
+      "addressRegion": "ON"
+    }
+  },
+  "organizer": {
+    "@type": "Organization",
+    "name": "National Basketball Association (NBA)",
+    "url": "https://www.nba.com"
+  },
+  "awayTeam": {
+    "@type": "SportsTeam",
+    "name": "Washington Wizards",
+    "url": "https://nbastartingfive.com/teams/washington-wizards/lineup/",
+    "description": "Projected Starting Lineup for Washington Wizards (2026-12-30)",
+    "additionalProperty": {
+      "@type": "PropertyValue",
+      "name": "Lineup Status",
+      "value": "Projected"
+    },
+    "athlete": []
+  },
+  "homeTeam": {
+    "@type": "SportsTeam",
+    "name": "Toronto Raptors",
+    "url": "https://nbastartingfive.com/teams/toronto-raptors/lineup/",
+    "description": "Projected Starting Lineup for Toronto Raptors (2026-12-30)",
+    "additionalProperty": {
+      "@type": "PropertyValue",
+      "name": "Lineup Status",
+      "value": "Projected"
+    },
+    "athlete": []
+  },
+  "competitor": [
+    {
+      "@type": "SportsTeam",
+      "name": "Washington Wizards",
+      "url": "https://nbastartingfive.com/teams/washington-wizards/lineup/",
+      "description": "Projected Starting Lineup for Washington Wizards (2026-12-30)",
+      "additionalProperty": {
+        "@type": "PropertyValue",
+        "name": "Lineup Status",
+        "value": "Projected"
+      },
+      "athlete": []
+    },
+    {
+      "@type": "SportsTeam",
+      "name": "Toronto Raptors",
+      "url": "https://nbastartingfive.com/teams/toronto-raptors/lineup/",
+      "description": "Projected Starting Lineup for Toronto Raptors (2026-12-30)",
+      "additionalProperty": {
+        "@type": "PropertyValue",
+        "name": "Lineup Status",
+        "value": "Projected"
+      },
+      "athlete": []
+    }
+  ]
 }
 </script>
     <style>
@@ -119,7 +191,7 @@
                 <img src="/logos/TOR.svg" style="width:54px; height:54px; object-fit:contain;" alt="Toronto Raptors">
                 <div>
                     <h1 class="h4 fw-bold mb-0">Toronto Raptors Live Stats &amp; Box Score</h1>
-                    <div class="text-muted small" id="live-status-sub">Off-Slate (2026-12-30)</div>
+                    <div class="text-muted small" id="live-status-sub">vs Washington Wizards • 7:30 PM ET • Scotiabank Arena</div>
                 </div>
             </div>
             <a href="/teams/toronto-raptors/lineup/" class="btn btn-sm btn-outline-primary fw-bold">📋 Starting Lineup</a>
@@ -141,7 +213,7 @@
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
         <script>
-          const GAME_ID = "";
+          const GAME_ID = "WAS-TOR-2026-12-30";
           const TEAM_ABBR = "TOR";
           const SLATE_DATE = "2026-12-30";
           const root = document.getElementById("live-root");
