@@ -25,7 +25,7 @@
   "name": "AJ Dybantsa",
   "url": "https://nbastartingfive.com/players/aj-dybantsa-5142718/",
   "image": "https://a.espncdn.com/i/headshots/nba/players/full/5142718.png",
-  "description": "AJ Dybantsa is not projected to start for the Washington Wizards at the Toronto Raptors (7:30 PM ET), and is expected to come off the bench.",
+  "description": "The Washington Wizards do not have a game scheduled for 2026-12-31. Review AJ Dybantsa's season averages and recent form below.",
   "memberOf": {
     "@type": "SportsTeam",
     "name": "Washington Wizards",
@@ -34,7 +34,7 @@
   "additionalProperty": {
     "@type": "PropertyValue",
     "name": "Lineup Status",
-    "value": "Bench / Rotation"
+    "value": "Off-Slate"
   }
 }
 </script>
@@ -132,10 +132,10 @@
                 <div>
                     <h1 class="h3 fw-bold mb-1">AJ Dybantsa</h1>
                     <div class="text-muted mb-2">F • #4 • <a href="/teams/washington-wizards/lineup/" class="text-decoration-none fw-bold">Washington Wizards</a></div>
-                    <span class="badge bg-secondary">ROTATION / BENCH</span>
+                    <span class="badge bg-secondary">OFF-SLATE</span>
                 </div>
             </div>
-            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>AJ Dybantsa</strong> is not projected to start for the Washington Wizards at the Toronto Raptors (7:30 PM ET), and is expected to come off the bench.</div>
+            <div class="alert alert-light border mb-0" style="font-size:0.9rem;">The Washington Wizards do not have a game scheduled for 2026-12-31. Review AJ Dybantsa's season averages and recent form below.</div>
         </div>
 
         <div id="player-live-card" class="lineup-card mb-4 d-none">
@@ -153,7 +153,7 @@
                     <thead class="table-light">
                         <tr><th class="text-start">Split</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG%</th><th>3P%</th></tr>
                     </thead>
-                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>29</td><td>34.4</td><td class="fw-bold">17.2</td><td>7.0</td><td>3.2</td><td>1.0</td><td>0.5</td><td>42.4</td><td>27.8</td></tr><tr><td class="text-start fw-bold">Last Season</td><td colspan="9" class="text-muted small">No data available</td></tr><tr><td class="text-start fw-bold">Away Splits (Today)</td><td>15</td><td>34.1</td><td class="fw-bold">17.8</td><td>7.1</td><td>3.1</td><td>1.2</td><td>0.5</td><td>45.1</td><td>29.6</td></tr><tr><td class="text-start fw-bold">vs. TOR (Last 3 Seasons)</td><td>2</td><td>37.0</td><td class="fw-bold">23.0</td><td>9.0</td><td>3.5</td><td>1.0</td><td>0.5</td><td>56.3</td><td>14.3</td></tr></tbody>
+                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>29</td><td>34.4</td><td class="fw-bold">17.2</td><td>7.0</td><td>3.2</td><td>1.0</td><td>0.5</td><td>42.4</td><td>27.8</td></tr><tr><td class="text-start fw-bold">Last Season</td><td colspan="9" class="text-muted small">No data available</td></tr><tr><td class="text-start fw-bold">Home Splits</td><td>14</td><td>34.7</td><td class="fw-bold">16.6</td><td>7.0</td><td>3.4</td><td>0.8</td><td>0.5</td><td>39.3</td><td>25.9</td></tr><tr><td class="text-start fw-bold">Away Splits</td><td>15</td><td>34.1</td><td class="fw-bold">17.8</td><td>7.1</td><td>3.1</td><td>1.2</td><td>0.5</td><td>45.1</td><td>29.6</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -183,10 +183,10 @@
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
         <script>
-          const P_GAME_ID = "WAS-TOR-2026-12-30";
+          const P_GAME_ID = "";
           const P_TEAM = "WAS";
           const P_NAME = "AJ Dybantsa".toLowerCase().replace(/[.,']/g, '');
-          const P_DATE = "2026-12-30";
+          const P_DATE = "2026-12-31";
 
           function renderPlayerLive(game) {
             if (!game || !game.players || !game.players[P_TEAM]) return;

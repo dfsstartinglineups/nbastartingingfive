@@ -25,7 +25,7 @@
   "name": "Cason Wallace",
   "url": "https://nbastartingfive.com/players/cason-wallace-4683692/",
   "image": "https://a.espncdn.com/i/headshots/nba/players/full/4683692.png",
-  "description": "The Oklahoma City Thunder do not have a game scheduled for 2026-12-30. Review Cason Wallace's season averages and recent form below.",
+  "description": "Cason Wallace is not projected to start for the Oklahoma City Thunder against the Miami Heat (8:00 PM ET), and is expected to come off the bench.",
   "memberOf": {
     "@type": "SportsTeam",
     "name": "Oklahoma City Thunder",
@@ -34,7 +34,7 @@
   "additionalProperty": {
     "@type": "PropertyValue",
     "name": "Lineup Status",
-    "value": "Off-Slate"
+    "value": "Bench / Rotation"
   }
 }
 </script>
@@ -132,10 +132,10 @@
                 <div>
                     <h1 class="h3 fw-bold mb-1">Cason Wallace</h1>
                     <div class="text-muted mb-2">G • #22 • <a href="/teams/oklahoma-city-thunder/lineup/" class="text-decoration-none fw-bold">Oklahoma City Thunder</a></div>
-                    <span class="badge bg-secondary">OFF-SLATE</span>
+                    <span class="badge bg-secondary">ROTATION / BENCH</span>
                 </div>
             </div>
-            <div class="alert alert-light border mb-0" style="font-size:0.9rem;">The Oklahoma City Thunder do not have a game scheduled for 2026-12-30. Review Cason Wallace's season averages and recent form below.</div>
+            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Cason Wallace</strong> is not projected to start for the Oklahoma City Thunder against the Miami Heat (8:00 PM ET), and is expected to come off the bench.</div>
         </div>
 
         <div id="player-live-card" class="lineup-card mb-4 d-none">
@@ -153,7 +153,7 @@
                     <thead class="table-light">
                         <tr><th class="text-start">Split</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG%</th><th>3P%</th></tr>
                     </thead>
-                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>3</td><td>16.3</td><td class="fw-bold">6.3</td><td>2.7</td><td>1.3</td><td>2.3</td><td>0.0</td><td>40.0</td><td>30.0</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>77</td><td>26.6</td><td class="fw-bold">8.6</td><td>3.1</td><td>2.6</td><td>1.9</td><td>0.4</td><td>43.2</td><td>35.1</td></tr><tr><td class="text-start fw-bold">Home Splits</td><td>2</td><td>15.0</td><td class="fw-bold">6.5</td><td>2.5</td><td>1.0</td><td>3.0</td><td>0.0</td><td>41.7</td><td>50.0</td></tr><tr><td class="text-start fw-bold">Away Splits</td><td>1</td><td>19.0</td><td class="fw-bold">6.0</td><td>3.0</td><td>2.0</td><td>1.0</td><td>0.0</td><td>37.5</td><td>0.0</td></tr></tbody>
+                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>3</td><td>16.3</td><td class="fw-bold">6.3</td><td>2.7</td><td>1.3</td><td>2.3</td><td>0.0</td><td>40.0</td><td>30.0</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>77</td><td>26.6</td><td class="fw-bold">8.6</td><td>3.1</td><td>2.6</td><td>1.9</td><td>0.4</td><td>43.2</td><td>35.1</td></tr><tr><td class="text-start fw-bold">Home Splits (Today)</td><td>2</td><td>15.0</td><td class="fw-bold">6.5</td><td>2.5</td><td>1.0</td><td>3.0</td><td>0.0</td><td>41.7</td><td>50.0</td></tr><tr><td class="text-start fw-bold">vs. MIA (Last 3 Seasons)</td><td>3</td><td>23.7</td><td class="fw-bold">4.7</td><td>4.0</td><td>3.0</td><td>0.3</td><td>0.7</td><td>40.9</td><td>13.3</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -183,10 +183,10 @@
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
         <script>
-          const P_GAME_ID = "";
+          const P_GAME_ID = "MIA-OKC-2026-12-31";
           const P_TEAM = "OKC";
           const P_NAME = "Cason Wallace".toLowerCase().replace(/[.,']/g, '');
-          const P_DATE = "2026-12-30";
+          const P_DATE = "2026-12-31";
 
           function renderPlayerLive(game) {
             if (!game || !game.players || !game.players[P_TEAM]) return;

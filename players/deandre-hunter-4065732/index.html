@@ -25,7 +25,7 @@
   "name": "De'Andre Hunter",
   "url": "https://nbastartingfive.com/players/deandre-hunter-4065732/",
   "image": "https://a.espncdn.com/i/headshots/nba/players/full/4065732.png",
-  "description": "The Sacramento Kings do not have a game scheduled for 2026-12-30. Review De'Andre Hunter's season averages and recent form below.",
+  "description": "De'Andre Hunter is currently PROJECTED to start for the Sacramento Kings against the Brooklyn Nets (6:00 PM ET).",
   "memberOf": {
     "@type": "SportsTeam",
     "name": "Sacramento Kings",
@@ -34,7 +34,7 @@
   "additionalProperty": {
     "@type": "PropertyValue",
     "name": "Lineup Status",
-    "value": "Off-Slate"
+    "value": "Projected Starter"
   }
 }
 </script>
@@ -132,10 +132,10 @@
                 <div>
                     <h1 class="h3 fw-bold mb-1">De'Andre Hunter</h1>
                     <div class="text-muted mb-2">F • #15 • <a href="/teams/sacramento-kings/lineup/" class="text-decoration-none fw-bold">Sacramento Kings</a></div>
-                    <span class="badge bg-secondary">OFF-SLATE</span>
+                    <span class="badge bg-warning text-dark">⚠️ PROJECTED STARTER</span>
                 </div>
             </div>
-            <div class="alert alert-light border mb-0" style="font-size:0.9rem;">The Sacramento Kings do not have a game scheduled for 2026-12-30. Review De'Andre Hunter's season averages and recent form below.</div>
+            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>De'Andre Hunter</strong> is currently <strong>PROJECTED</strong> to start for the Sacramento Kings against the Brooklyn Nets (6:00 PM ET).</div>
         </div>
 
         <div id="player-live-card" class="lineup-card mb-4 d-none">
@@ -153,7 +153,7 @@
                     <thead class="table-light">
                         <tr><th class="text-start">Split</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG%</th><th>3P%</th></tr>
                     </thead>
-                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>29</td><td>33.8</td><td class="fw-bold">14.1</td><td>4.6</td><td>2.0</td><td>0.6</td><td>0.2</td><td>44.1</td><td>38.8</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>45</td><td>26.1</td><td class="fw-bold">13.7</td><td>4.1</td><td>2.0</td><td>0.7</td><td>0.1</td><td>41.5</td><td>30.5</td></tr><tr><td class="text-start fw-bold">Home Splits</td><td>16</td><td>33.9</td><td class="fw-bold">11.8</td><td>3.9</td><td>2.1</td><td>0.6</td><td>0.1</td><td>37.4</td><td>30.7</td></tr><tr><td class="text-start fw-bold">Away Splits</td><td>13</td><td>33.7</td><td class="fw-bold">17.0</td><td>5.5</td><td>1.9</td><td>0.5</td><td>0.5</td><td>51.3</td><td>46.8</td></tr></tbody>
+                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>29</td><td>33.8</td><td class="fw-bold">14.1</td><td>4.6</td><td>2.0</td><td>0.6</td><td>0.2</td><td>44.1</td><td>38.8</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>45</td><td>26.1</td><td class="fw-bold">13.7</td><td>4.1</td><td>2.0</td><td>0.7</td><td>0.1</td><td>41.5</td><td>30.5</td></tr><tr><td class="text-start fw-bold">Home Splits (Today)</td><td>16</td><td>33.9</td><td class="fw-bold">11.8</td><td>3.9</td><td>2.1</td><td>0.6</td><td>0.1</td><td>37.4</td><td>30.7</td></tr><tr><td class="text-start fw-bold">vs. BKN (Last 3 Seasons)</td><td>2</td><td>26.0</td><td class="fw-bold">10.5</td><td>5.0</td><td>1.0</td><td>1.0</td><td>0.5</td><td>30.0</td><td>50.0</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -183,10 +183,10 @@
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
         <script>
-          const P_GAME_ID = "";
+          const P_GAME_ID = "BKN-SAC-2026-12-31";
           const P_TEAM = "SAC";
           const P_NAME = "De'Andre Hunter".toLowerCase().replace(/[.,']/g, '');
-          const P_DATE = "2026-12-30";
+          const P_DATE = "2026-12-31";
 
           function renderPlayerLive(game) {
             if (!game || !game.players || !game.players[P_TEAM]) return;

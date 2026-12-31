@@ -25,7 +25,7 @@
   "name": "Marcus Smart",
   "url": "https://nbastartingfive.com/players/marcus-smart-2990992/",
   "image": "https://a.espncdn.com/i/headshots/nba/players/full/2990992.png",
-  "description": "Marcus Smart is not projected to start for the Houston Rockets at the Golden State Warriors (10:00 PM ET), and is expected to come off the bench.",
+  "description": "The Houston Rockets do not have a game scheduled for 2026-12-31. Review Marcus Smart's season averages and recent form below.",
   "memberOf": {
     "@type": "SportsTeam",
     "name": "Houston Rockets",
@@ -34,7 +34,7 @@
   "additionalProperty": {
     "@type": "PropertyValue",
     "name": "Lineup Status",
-    "value": "Bench / Rotation"
+    "value": "Off-Slate"
   }
 }
 </script>
@@ -132,10 +132,10 @@
                 <div>
                     <h1 class="h3 fw-bold mb-1">Marcus Smart</h1>
                     <div class="text-muted mb-2">G • #36 • <a href="/teams/houston-rockets/lineup/" class="text-decoration-none fw-bold">Houston Rockets</a></div>
-                    <span class="badge bg-secondary">ROTATION / BENCH</span>
+                    <span class="badge bg-secondary">OFF-SLATE</span>
                 </div>
             </div>
-            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Marcus Smart</strong> is not projected to start for the Houston Rockets at the Golden State Warriors (10:00 PM ET), and is expected to come off the bench.</div>
+            <div class="alert alert-light border mb-0" style="font-size:0.9rem;">The Houston Rockets do not have a game scheduled for 2026-12-31. Review Marcus Smart's season averages and recent form below.</div>
         </div>
 
         <div id="player-live-card" class="lineup-card mb-4 d-none">
@@ -153,7 +153,7 @@
                     <thead class="table-light">
                         <tr><th class="text-start">Split</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG%</th><th>3P%</th></tr>
                     </thead>
-                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>26</td><td>22.1</td><td class="fw-bold">7.2</td><td>2.6</td><td>2.8</td><td>0.8</td><td>0.4</td><td>36.9</td><td>30.9</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>62</td><td>28.5</td><td class="fw-bold">9.3</td><td>2.8</td><td>3.0</td><td>1.4</td><td>0.4</td><td>39.5</td><td>33.1</td></tr><tr><td class="text-start fw-bold">Away Splits (Today)</td><td>11</td><td>21.1</td><td class="fw-bold">7.8</td><td>2.5</td><td>2.5</td><td>1.0</td><td>0.5</td><td>41.1</td><td>31.8</td></tr><tr><td class="text-start fw-bold">vs. GSW (Last 3 Seasons)</td><td>5</td><td>24.2</td><td class="fw-bold">9.4</td><td>3.0</td><td>2.4</td><td>0.6</td><td>0.8</td><td>55.7</td><td>43.3</td></tr></tbody>
+                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>26</td><td>22.1</td><td class="fw-bold">7.2</td><td>2.6</td><td>2.8</td><td>0.8</td><td>0.4</td><td>36.9</td><td>30.9</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>62</td><td>28.5</td><td class="fw-bold">9.3</td><td>2.8</td><td>3.0</td><td>1.4</td><td>0.4</td><td>39.5</td><td>33.1</td></tr><tr><td class="text-start fw-bold">Home Splits</td><td>15</td><td>22.9</td><td class="fw-bold">6.8</td><td>2.6</td><td>3.1</td><td>0.6</td><td>0.3</td><td>33.7</td><td>30.3</td></tr><tr><td class="text-start fw-bold">Away Splits</td><td>11</td><td>21.1</td><td class="fw-bold">7.8</td><td>2.5</td><td>2.5</td><td>1.0</td><td>0.5</td><td>41.1</td><td>31.8</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -183,10 +183,10 @@
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
         <script>
-          const P_GAME_ID = "HOU-GSW-2026-12-30";
+          const P_GAME_ID = "";
           const P_TEAM = "HOU";
           const P_NAME = "Marcus Smart".toLowerCase().replace(/[.,']/g, '');
-          const P_DATE = "2026-12-30";
+          const P_DATE = "2026-12-31";
 
           function renderPlayerLive(game) {
             if (!game || !game.players || !game.players[P_TEAM]) return;

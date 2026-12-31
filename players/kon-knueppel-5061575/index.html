@@ -25,7 +25,7 @@
   "name": "Kon Knueppel",
   "url": "https://nbastartingfive.com/players/kon-knueppel-5061575/",
   "image": "https://a.espncdn.com/i/headshots/nba/players/full/5061575.png",
-  "description": "The Charlotte Hornets do not have a game scheduled for 2026-12-30. Review Kon Knueppel's season averages and recent form below.",
+  "description": "Kon Knueppel is not projected to start for the Charlotte Hornets against the San Antonio Spurs (1:00 PM ET), and is expected to come off the bench.",
   "memberOf": {
     "@type": "SportsTeam",
     "name": "Charlotte Hornets",
@@ -34,7 +34,7 @@
   "additionalProperty": {
     "@type": "PropertyValue",
     "name": "Lineup Status",
-    "value": "Off-Slate"
+    "value": "Bench / Rotation"
   }
 }
 </script>
@@ -132,10 +132,10 @@
                 <div>
                     <h1 class="h3 fw-bold mb-1">Kon Knueppel</h1>
                     <div class="text-muted mb-2">G • #7 • <a href="/teams/charlotte-hornets/lineup/" class="text-decoration-none fw-bold">Charlotte Hornets</a></div>
-                    <span class="badge bg-secondary">OFF-SLATE</span>
+                    <span class="badge bg-secondary">ROTATION / BENCH</span>
                 </div>
             </div>
-            <div class="alert alert-light border mb-0" style="font-size:0.9rem;">The Charlotte Hornets do not have a game scheduled for 2026-12-30. Review Kon Knueppel's season averages and recent form below.</div>
+            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Kon Knueppel</strong> is not projected to start for the Charlotte Hornets against the San Antonio Spurs (1:00 PM ET), and is expected to come off the bench.</div>
         </div>
 
         <div id="player-live-card" class="lineup-card mb-4 d-none">
@@ -153,7 +153,7 @@
                     <thead class="table-light">
                         <tr><th class="text-start">Split</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG%</th><th>3P%</th></tr>
                     </thead>
-                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>1</td><td>6.0</td><td class="fw-bold">3.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>81</td><td>31.5</td><td class="fw-bold">18.5</td><td>5.3</td><td>3.4</td><td>0.7</td><td>0.2</td><td>47.5</td><td>42.5</td></tr><tr><td class="text-start fw-bold">Home Splits</td><td colspan="9" class="text-muted small">No data available</td></tr><tr><td class="text-start fw-bold">Away Splits</td><td>1</td><td>6.0</td><td class="fw-bold">3.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td></tr></tbody>
+                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>1</td><td>6.0</td><td class="fw-bold">3.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>81</td><td>31.5</td><td class="fw-bold">18.5</td><td>5.3</td><td>3.4</td><td>0.7</td><td>0.2</td><td>47.5</td><td>42.5</td></tr><tr><td class="text-start fw-bold">Home Splits (Today)</td><td colspan="9" class="text-muted small">No data available</td></tr><tr><td class="text-start fw-bold">vs. SAS (Last 3 Seasons)</td><td>2</td><td>33.5</td><td class="fw-bold">16.5</td><td>6.0</td><td>3.5</td><td>0.5</td><td>0.0</td><td>44.0</td><td>28.6</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -183,10 +183,10 @@
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
         <script>
-          const P_GAME_ID = "";
+          const P_GAME_ID = "SAS-CHA-2026-12-31";
           const P_TEAM = "CHA";
           const P_NAME = "Kon Knueppel".toLowerCase().replace(/[.,']/g, '');
-          const P_DATE = "2026-12-30";
+          const P_DATE = "2026-12-31";
 
           function renderPlayerLive(game) {
             if (!game || !game.players || !game.players[P_TEAM]) return;

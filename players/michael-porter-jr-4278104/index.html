@@ -25,7 +25,7 @@
   "name": "Michael Porter Jr.",
   "url": "https://nbastartingfive.com/players/michael-porter-jr-4278104/",
   "image": "https://a.espncdn.com/i/headshots/nba/players/full/4278104.png",
-  "description": "Michael Porter Jr. is currently PROJECTED to start for the New Orleans Pelicans at the Detroit Pistons (7:00 PM ET).",
+  "description": "Michael Porter Jr. is currently PROJECTED to start for the New Orleans Pelicans against the Los Angeles Lakers (8:00 PM ET).",
   "memberOf": {
     "@type": "SportsTeam",
     "name": "New Orleans Pelicans",
@@ -135,7 +135,7 @@
                     <span class="badge bg-warning text-dark">⚠️ PROJECTED STARTER</span>
                 </div>
             </div>
-            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Michael Porter Jr.</strong> is currently <strong>PROJECTED</strong> to start for the New Orleans Pelicans at the Detroit Pistons (7:00 PM ET).</div>
+            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Michael Porter Jr.</strong> is currently <strong>PROJECTED</strong> to start for the New Orleans Pelicans against the Los Angeles Lakers (8:00 PM ET).</div>
         </div>
 
         <div id="player-live-card" class="lineup-card mb-4 d-none">
@@ -153,7 +153,7 @@
                     <thead class="table-light">
                         <tr><th class="text-start">Split</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG%</th><th>3P%</th></tr>
                     </thead>
-                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>31</td><td>32.9</td><td class="fw-bold">19.0</td><td>6.9</td><td>1.9</td><td>1.0</td><td>0.3</td><td>44.7</td><td>37.2</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>9</td><td>30.7</td><td class="fw-bold">15.9</td><td>6.6</td><td>2.1</td><td>0.6</td><td>0.3</td><td>38.6</td><td>28.8</td></tr><tr><td class="text-start fw-bold">Away Splits (Today)</td><td>17</td><td>33.5</td><td class="fw-bold">20.6</td><td>6.8</td><td>1.8</td><td>1.1</td><td>0.2</td><td>47.3</td><td>40.1</td></tr><tr><td class="text-start fw-bold">vs. DET (Last 3 Seasons)</td><td>6</td><td>31.8</td><td class="fw-bold">24.0</td><td>6.5</td><td>1.0</td><td>0.7</td><td>0.3</td><td>51.5</td><td>48.9</td></tr></tbody>
+                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>31</td><td>32.9</td><td class="fw-bold">19.0</td><td>6.9</td><td>1.9</td><td>1.0</td><td>0.3</td><td>44.7</td><td>37.2</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>9</td><td>30.7</td><td class="fw-bold">15.9</td><td>6.6</td><td>2.1</td><td>0.6</td><td>0.3</td><td>38.6</td><td>28.8</td></tr><tr><td class="text-start fw-bold">Home Splits (Today)</td><td>14</td><td>32.3</td><td class="fw-bold">17.1</td><td>7.1</td><td>2.1</td><td>0.9</td><td>0.4</td><td>41.6</td><td>33.3</td></tr><tr><td class="text-start fw-bold">vs. LAL (Last 3 Seasons)</td><td>6</td><td>32.0</td><td class="fw-bold">16.0</td><td>6.5</td><td>2.0</td><td>1.2</td><td>0.2</td><td>45.4</td><td>28.3</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -183,10 +183,10 @@
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
         <script>
-          const P_GAME_ID = "NOP-DET-2026-12-30";
+          const P_GAME_ID = "LAL-NOP-2026-12-31";
           const P_TEAM = "NOP";
           const P_NAME = "Michael Porter Jr.".toLowerCase().replace(/[.,']/g, '');
-          const P_DATE = "2026-12-30";
+          const P_DATE = "2026-12-31";
 
           function renderPlayerLive(game) {
             if (!game || !game.players || !game.players[P_TEAM]) return;

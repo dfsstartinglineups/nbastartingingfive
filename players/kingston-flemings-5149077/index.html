@@ -25,7 +25,7 @@
   "name": "Kingston Flemings",
   "url": "https://nbastartingfive.com/players/kingston-flemings-5149077/",
   "image": "https://a.espncdn.com/i/headshots/nba/players/full/5149077.png",
-  "description": "The Atlanta Hawks do not have a game scheduled for 2026-12-30. Review Kingston Flemings's season averages and recent form below.",
+  "description": "Kingston Flemings is currently PROJECTED to start for the Atlanta Hawks against the Milwaukee Bucks (3:00 PM ET).",
   "memberOf": {
     "@type": "SportsTeam",
     "name": "Atlanta Hawks",
@@ -34,7 +34,7 @@
   "additionalProperty": {
     "@type": "PropertyValue",
     "name": "Lineup Status",
-    "value": "Off-Slate"
+    "value": "Projected Starter"
   }
 }
 </script>
@@ -132,10 +132,10 @@
                 <div>
                     <h1 class="h3 fw-bold mb-1">Kingston Flemings</h1>
                     <div class="text-muted mb-2">G • #4 • <a href="/teams/atlanta-hawks/lineup/" class="text-decoration-none fw-bold">Atlanta Hawks</a></div>
-                    <span class="badge bg-secondary">OFF-SLATE</span>
+                    <span class="badge bg-warning text-dark">⚠️ PROJECTED STARTER</span>
                 </div>
             </div>
-            <div class="alert alert-light border mb-0" style="font-size:0.9rem;">The Atlanta Hawks do not have a game scheduled for 2026-12-30. Review Kingston Flemings's season averages and recent form below.</div>
+            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Kingston Flemings</strong> is currently <strong>PROJECTED</strong> to start for the Atlanta Hawks against the Milwaukee Bucks (3:00 PM ET).</div>
         </div>
 
         <div id="player-live-card" class="lineup-card mb-4 d-none">
@@ -153,7 +153,7 @@
                     <thead class="table-light">
                         <tr><th class="text-start">Split</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG%</th><th>3P%</th></tr>
                     </thead>
-                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>28</td><td>26.4</td><td class="fw-bold">9.4</td><td>2.9</td><td>5.2</td><td>1.0</td><td>0.2</td><td>47.8</td><td>30.4</td></tr><tr><td class="text-start fw-bold">Last Season</td><td colspan="9" class="text-muted small">No data available</td></tr><tr><td class="text-start fw-bold">Home Splits</td><td>15</td><td>26.8</td><td class="fw-bold">10.1</td><td>2.9</td><td>5.1</td><td>0.9</td><td>0.3</td><td>50.4</td><td>31.4</td></tr><tr><td class="text-start fw-bold">Away Splits</td><td>13</td><td>26.0</td><td class="fw-bold">8.5</td><td>3.0</td><td>5.3</td><td>1.0</td><td>0.1</td><td>44.4</td><td>28.6</td></tr></tbody>
+                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>28</td><td>26.4</td><td class="fw-bold">9.4</td><td>2.9</td><td>5.2</td><td>1.0</td><td>0.2</td><td>47.8</td><td>30.4</td></tr><tr><td class="text-start fw-bold">Last Season</td><td colspan="9" class="text-muted small">No data available</td></tr><tr><td class="text-start fw-bold">Home Splits (Today)</td><td>15</td><td>26.8</td><td class="fw-bold">10.1</td><td>2.9</td><td>5.1</td><td>0.9</td><td>0.3</td><td>50.4</td><td>31.4</td></tr><tr><td class="text-start fw-bold">vs. MIL (Last 3 Seasons)</td><td colspan="9" class="text-muted small">No data available</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -183,10 +183,10 @@
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
         <script>
-          const P_GAME_ID = "";
+          const P_GAME_ID = "MIL-ATL-2026-12-31";
           const P_TEAM = "ATL";
           const P_NAME = "Kingston Flemings".toLowerCase().replace(/[.,']/g, '');
-          const P_DATE = "2026-12-30";
+          const P_DATE = "2026-12-31";
 
           function renderPlayerLive(game) {
             if (!game || !game.players || !game.players[P_TEAM]) return;

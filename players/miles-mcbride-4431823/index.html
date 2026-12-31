@@ -25,7 +25,7 @@
   "name": "Miles McBride",
   "url": "https://nbastartingfive.com/players/miles-mcbride-4431823/",
   "image": "https://a.espncdn.com/i/headshots/nba/players/full/4431823.png",
-  "description": "Miles McBride is not projected to start for the New York Knicks at the Utah Jazz (9:00 PM ET), and is expected to come off the bench.",
+  "description": "Miles McBride is not projected to start for the New York Knicks at the Phoenix Suns (9:00 PM ET), and is expected to come off the bench.",
   "memberOf": {
     "@type": "SportsTeam",
     "name": "New York Knicks",
@@ -135,7 +135,7 @@
                     <span class="badge bg-secondary">ROTATION / BENCH</span>
                 </div>
             </div>
-            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Miles McBride</strong> is not projected to start for the New York Knicks at the Utah Jazz (9:00 PM ET), and is expected to come off the bench.</div>
+            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Miles McBride</strong> is not projected to start for the New York Knicks at the Phoenix Suns (9:00 PM ET), and is expected to come off the bench.</div>
         </div>
 
         <div id="player-live-card" class="lineup-card mb-4 d-none">
@@ -153,7 +153,7 @@
                     <thead class="table-light">
                         <tr><th class="text-start">Split</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG%</th><th>3P%</th></tr>
                     </thead>
-                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>21</td><td>18.0</td><td class="fw-bold">6.7</td><td>1.8</td><td>1.0</td><td>0.7</td><td>0.3</td><td>39.3</td><td>37.8</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>41</td><td>26.3</td><td class="fw-bold">12.0</td><td>2.4</td><td>2.6</td><td>0.9</td><td>0.2</td><td>42.3</td><td>41.3</td></tr><tr><td class="text-start fw-bold">Away Splits (Today)</td><td>11</td><td>18.5</td><td class="fw-bold">6.5</td><td>2.2</td><td>0.5</td><td>0.6</td><td>0.4</td><td>39.1</td><td>37.3</td></tr><tr><td class="text-start fw-bold">vs. UTA (Last 3 Seasons)</td><td>1</td><td>22.0</td><td class="fw-bold">22.0</td><td>3.0</td><td>2.0</td><td>0.0</td><td>1.0</td><td>63.6</td><td>70.0</td></tr></tbody>
+                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>21</td><td>18.0</td><td class="fw-bold">6.7</td><td>1.8</td><td>1.0</td><td>0.7</td><td>0.3</td><td>39.3</td><td>37.8</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>41</td><td>26.3</td><td class="fw-bold">12.0</td><td>2.4</td><td>2.6</td><td>0.9</td><td>0.2</td><td>42.3</td><td>41.3</td></tr><tr><td class="text-start fw-bold">Away Splits (Today)</td><td>11</td><td>18.5</td><td class="fw-bold">6.5</td><td>2.2</td><td>0.5</td><td>0.6</td><td>0.4</td><td>39.1</td><td>37.3</td></tr><tr><td class="text-start fw-bold">vs. PHX (Last 3 Seasons)</td><td>3</td><td>30.7</td><td class="fw-bold">16.0</td><td>1.3</td><td>3.0</td><td>2.3</td><td>0.0</td><td>49.0</td><td>43.3</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -183,10 +183,10 @@
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
         <script>
-          const P_GAME_ID = "NYK-UTA-2026-12-30";
+          const P_GAME_ID = "NYK-PHX-2026-12-31";
           const P_TEAM = "NYK";
           const P_NAME = "Miles McBride".toLowerCase().replace(/[.,']/g, '');
-          const P_DATE = "2026-12-30";
+          const P_DATE = "2026-12-31";
 
           function renderPlayerLive(game) {
             if (!game || !game.players || !game.players[P_TEAM]) return;

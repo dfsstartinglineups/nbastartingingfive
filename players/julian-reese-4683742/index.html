@@ -25,7 +25,7 @@
   "name": "Julian Reese",
   "url": "https://nbastartingfive.com/players/julian-reese-4683742/",
   "image": "https://a.espncdn.com/i/headshots/nba/players/full/4683742.png",
-  "description": "Julian Reese is not projected to start for the New Orleans Pelicans at the Detroit Pistons (7:00 PM ET), and is expected to come off the bench.",
+  "description": "Julian Reese is not projected to start for the New Orleans Pelicans against the Los Angeles Lakers (8:00 PM ET), and is expected to come off the bench.",
   "memberOf": {
     "@type": "SportsTeam",
     "name": "New Orleans Pelicans",
@@ -135,7 +135,7 @@
                     <span class="badge bg-secondary">ROTATION / BENCH</span>
                 </div>
             </div>
-            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Julian Reese</strong> is not projected to start for the New Orleans Pelicans at the Detroit Pistons (7:00 PM ET), and is expected to come off the bench.</div>
+            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Julian Reese</strong> is not projected to start for the New Orleans Pelicans against the Los Angeles Lakers (8:00 PM ET), and is expected to come off the bench.</div>
         </div>
 
         <div id="player-live-card" class="lineup-card mb-4 d-none">
@@ -153,7 +153,7 @@
                     <thead class="table-light">
                         <tr><th class="text-start">Split</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG%</th><th>3P%</th></tr>
                     </thead>
-                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>6</td><td>5.3</td><td class="fw-bold">1.0</td><td>1.0</td><td>0.2</td><td>0.2</td><td>0.3</td><td>40.0</td><td>0.0</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>13</td><td>30.9</td><td class="fw-bold">11.8</td><td>10.5</td><td>1.8</td><td>1.4</td><td>0.6</td><td>52.9</td><td>0.0</td></tr><tr><td class="text-start fw-bold">Away Splits (Today)</td><td>2</td><td>6.5</td><td class="fw-bold">1.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.5</td><td>33.3</td><td>0.0</td></tr><tr><td class="text-start fw-bold">vs. DET (Last 3 Seasons)</td><td colspan="9" class="text-muted small">No data available</td></tr></tbody>
+                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>6</td><td>5.3</td><td class="fw-bold">1.0</td><td>1.0</td><td>0.2</td><td>0.2</td><td>0.3</td><td>40.0</td><td>0.0</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>13</td><td>30.9</td><td class="fw-bold">11.8</td><td>10.5</td><td>1.8</td><td>1.4</td><td>0.6</td><td>52.9</td><td>0.0</td></tr><tr><td class="text-start fw-bold">Home Splits (Today)</td><td>4</td><td>4.8</td><td class="fw-bold">1.0</td><td>1.5</td><td>0.3</td><td>0.3</td><td>0.3</td><td>50.0</td><td>0.0</td></tr><tr><td class="text-start fw-bold">vs. LAL (Last 3 Seasons)</td><td colspan="9" class="text-muted small">No data available</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -183,10 +183,10 @@
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
         <script>
-          const P_GAME_ID = "NOP-DET-2026-12-30";
+          const P_GAME_ID = "LAL-NOP-2026-12-31";
           const P_TEAM = "NOP";
           const P_NAME = "Julian Reese".toLowerCase().replace(/[.,']/g, '');
-          const P_DATE = "2026-12-30";
+          const P_DATE = "2026-12-31";
 
           function renderPlayerLive(game) {
             if (!game || !game.players || !game.players[P_TEAM]) return;

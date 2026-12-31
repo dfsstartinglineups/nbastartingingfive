@@ -25,7 +25,7 @@
   "name": "Luka Doncic",
   "url": "https://nbastartingfive.com/players/luka-doncic-3945274/",
   "image": "https://a.espncdn.com/i/headshots/nba/players/full/3945274.png",
-  "description": "The Los Angeles Lakers do not have a game scheduled for 2026-12-30. Review Luka Doncic's season averages and recent form below.",
+  "description": "Luka Doncic is currently PROJECTED to start for the Los Angeles Lakers at the New Orleans Pelicans (8:00 PM ET).",
   "memberOf": {
     "@type": "SportsTeam",
     "name": "Los Angeles Lakers",
@@ -34,7 +34,7 @@
   "additionalProperty": {
     "@type": "PropertyValue",
     "name": "Lineup Status",
-    "value": "Off-Slate"
+    "value": "Projected Starter"
   }
 }
 </script>
@@ -132,10 +132,10 @@
                 <div>
                     <h1 class="h3 fw-bold mb-1">Luka Doncic</h1>
                     <div class="text-muted mb-2">G • #77 • <a href="/teams/los-angeles-lakers/lineup/" class="text-decoration-none fw-bold">Los Angeles Lakers</a></div>
-                    <span class="badge bg-secondary">OFF-SLATE</span>
+                    <span class="badge bg-warning text-dark">⚠️ PROJECTED STARTER</span>
                 </div>
             </div>
-            <div class="alert alert-light border mb-0" style="font-size:0.9rem;">The Los Angeles Lakers do not have a game scheduled for 2026-12-30. Review Luka Doncic's season averages and recent form below.</div>
+            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Luka Doncic</strong> is currently <strong>PROJECTED</strong> to start for the Los Angeles Lakers at the New Orleans Pelicans (8:00 PM ET).</div>
         </div>
 
         <div id="player-live-card" class="lineup-card mb-4 d-none">
@@ -153,7 +153,7 @@
                     <thead class="table-light">
                         <tr><th class="text-start">Split</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG%</th><th>3P%</th></tr>
                     </thead>
-                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>26</td><td>35.9</td><td class="fw-bold">36.2</td><td>6.3</td><td>7.9</td><td>1.7</td><td>0.5</td><td>45.9</td><td>36.1</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>64</td><td>35.8</td><td class="fw-bold">33.5</td><td>7.7</td><td>8.3</td><td>1.6</td><td>0.5</td><td>47.6</td><td>36.6</td></tr><tr><td class="text-start fw-bold">Home Splits</td><td>13</td><td>35.1</td><td class="fw-bold">34.8</td><td>5.9</td><td>7.8</td><td>1.6</td><td>0.4</td><td>45.4</td><td>34.9</td></tr><tr><td class="text-start fw-bold">Away Splits</td><td>13</td><td>36.6</td><td class="fw-bold">37.5</td><td>6.8</td><td>7.9</td><td>1.8</td><td>0.6</td><td>46.3</td><td>37.3</td></tr></tbody>
+                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>26</td><td>35.9</td><td class="fw-bold">36.2</td><td>6.3</td><td>7.9</td><td>1.7</td><td>0.5</td><td>45.9</td><td>36.1</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>64</td><td>35.8</td><td class="fw-bold">33.5</td><td>7.7</td><td>8.3</td><td>1.6</td><td>0.5</td><td>47.6</td><td>36.6</td></tr><tr><td class="text-start fw-bold">Away Splits (Today)</td><td>13</td><td>36.6</td><td class="fw-bold">37.5</td><td>6.8</td><td>7.9</td><td>1.8</td><td>0.6</td><td>46.3</td><td>37.3</td></tr><tr><td class="text-start fw-bold">vs. NOP (Last 3 Seasons)</td><td>8</td><td>36.0</td><td class="fw-bold">31.4</td><td>7.8</td><td>9.1</td><td>1.8</td><td>0.9</td><td>47.9</td><td>37.4</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -183,10 +183,10 @@
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
         <script>
-          const P_GAME_ID = "";
+          const P_GAME_ID = "LAL-NOP-2026-12-31";
           const P_TEAM = "LAL";
           const P_NAME = "Luka Doncic".toLowerCase().replace(/[.,']/g, '');
-          const P_DATE = "2026-12-30";
+          const P_DATE = "2026-12-31";
 
           function renderPlayerLive(game) {
             if (!game || !game.players || !game.players[P_TEAM]) return;

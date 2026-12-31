@@ -25,7 +25,7 @@
   "name": "Terance Mann",
   "url": "https://nbastartingfive.com/players/terance-mann-3907823/",
   "image": "https://a.espncdn.com/i/headshots/nba/players/full/3907823.png",
-  "description": "Terance Mann is not projected to start for the New Orleans Pelicans at the Detroit Pistons (7:00 PM ET), and is expected to come off the bench.",
+  "description": "Terance Mann is not projected to start for the New Orleans Pelicans against the Los Angeles Lakers (8:00 PM ET), and is expected to come off the bench.",
   "memberOf": {
     "@type": "SportsTeam",
     "name": "New Orleans Pelicans",
@@ -135,7 +135,7 @@
                     <span class="badge bg-secondary">ROTATION / BENCH</span>
                 </div>
             </div>
-            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Terance Mann</strong> is not projected to start for the New Orleans Pelicans at the Detroit Pistons (7:00 PM ET), and is expected to come off the bench.</div>
+            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Terance Mann</strong> is not projected to start for the New Orleans Pelicans against the Los Angeles Lakers (8:00 PM ET), and is expected to come off the bench.</div>
         </div>
 
         <div id="player-live-card" class="lineup-card mb-4 d-none">
@@ -153,7 +153,7 @@
                     <thead class="table-light">
                         <tr><th class="text-start">Split</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG%</th><th>3P%</th></tr>
                     </thead>
-                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>15</td><td>10.1</td><td class="fw-bold">1.5</td><td>0.7</td><td>0.7</td><td>0.4</td><td>0.1</td><td>39.1</td><td>28.6</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>3</td><td>8.0</td><td class="fw-bold">2.7</td><td>0.7</td><td>0.3</td><td>0.0</td><td>0.0</td><td>100.0</td><td>100.0</td></tr><tr><td class="text-start fw-bold">Away Splits (Today)</td><td>10</td><td>10.2</td><td class="fw-bold">1.8</td><td>0.7</td><td>0.7</td><td>0.4</td><td>0.0</td><td>41.2</td><td>36.4</td></tr><tr><td class="text-start fw-bold">vs. DET (Last 3 Seasons)</td><td>5</td><td>19.6</td><td class="fw-bold">3.6</td><td>1.8</td><td>1.6</td><td>0.2</td><td>0.4</td><td>67.7</td><td>10.0</td></tr></tbody>
+                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>15</td><td>10.1</td><td class="fw-bold">1.5</td><td>0.7</td><td>0.7</td><td>0.4</td><td>0.1</td><td>39.1</td><td>28.6</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>3</td><td>8.0</td><td class="fw-bold">2.7</td><td>0.7</td><td>0.3</td><td>0.0</td><td>0.0</td><td>100.0</td><td>100.0</td></tr><tr><td class="text-start fw-bold">Home Splits (Today)</td><td>5</td><td>9.8</td><td class="fw-bold">0.8</td><td>0.8</td><td>0.8</td><td>0.4</td><td>0.2</td><td>33.3</td><td>0.0</td></tr><tr><td class="text-start fw-bold">vs. LAL (Last 3 Seasons)</td><td>2</td><td>17.0</td><td class="fw-bold">2.5</td><td>2.5</td><td>1.5</td><td>1.0</td><td>0.5</td><td>25.0</td><td>25.0</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -183,10 +183,10 @@
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
         <script>
-          const P_GAME_ID = "NOP-DET-2026-12-30";
+          const P_GAME_ID = "LAL-NOP-2026-12-31";
           const P_TEAM = "NOP";
           const P_NAME = "Terance Mann".toLowerCase().replace(/[.,']/g, '');
-          const P_DATE = "2026-12-30";
+          const P_DATE = "2026-12-31";
 
           function renderPlayerLive(game) {
             if (!game || !game.players || !game.players[P_TEAM]) return;

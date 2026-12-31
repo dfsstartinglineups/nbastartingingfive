@@ -25,7 +25,7 @@
   "name": "Khaman Maluach",
   "url": "https://nbastartingfive.com/players/khaman-maluach-5203685/",
   "image": "https://a.espncdn.com/i/headshots/nba/players/full/5203685.png",
-  "description": "Khaman Maluach is currently PROJECTED to start for the Phoenix Suns against the Philadelphia 76ers (9:00 PM ET).",
+  "description": "Khaman Maluach is currently PROJECTED to start for the Phoenix Suns against the New York Knicks (9:00 PM ET).",
   "memberOf": {
     "@type": "SportsTeam",
     "name": "Phoenix Suns",
@@ -135,7 +135,7 @@
                     <span class="badge bg-warning text-dark">⚠️ PROJECTED STARTER</span>
                 </div>
             </div>
-            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Khaman Maluach</strong> is currently <strong>PROJECTED</strong> to start for the Phoenix Suns against the Philadelphia 76ers (9:00 PM ET).</div>
+            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Khaman Maluach</strong> is currently <strong>PROJECTED</strong> to start for the Phoenix Suns against the New York Knicks (9:00 PM ET).</div>
         </div>
 
         <div id="player-live-card" class="lineup-card mb-4 d-none">
@@ -153,7 +153,7 @@
                     <thead class="table-light">
                         <tr><th class="text-start">Split</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG%</th><th>3P%</th></tr>
                     </thead>
-                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>32</td><td>20.3</td><td class="fw-bold">7.5</td><td>6.5</td><td>0.8</td><td>0.4</td><td>1.0</td><td>60.6</td><td>20.0</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>46</td><td>8.9</td><td class="fw-bold">3.0</td><td>2.9</td><td>0.1</td><td>0.1</td><td>0.7</td><td>53.3</td><td>23.8</td></tr><tr><td class="text-start fw-bold">Home Splits (Today)</td><td>17</td><td>20.2</td><td class="fw-bold">6.9</td><td>6.8</td><td>1.1</td><td>0.4</td><td>0.9</td><td>54.3</td><td>25.0</td></tr><tr><td class="text-start fw-bold">vs. PHI (Last 3 Seasons)</td><td colspan="9" class="text-muted small">No data available</td></tr></tbody>
+                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>32</td><td>20.3</td><td class="fw-bold">7.5</td><td>6.5</td><td>0.8</td><td>0.4</td><td>1.0</td><td>60.6</td><td>20.0</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>46</td><td>8.9</td><td class="fw-bold">3.0</td><td>2.9</td><td>0.1</td><td>0.1</td><td>0.7</td><td>53.3</td><td>23.8</td></tr><tr><td class="text-start fw-bold">Home Splits (Today)</td><td>17</td><td>20.2</td><td class="fw-bold">6.9</td><td>6.8</td><td>1.1</td><td>0.4</td><td>0.9</td><td>54.3</td><td>25.0</td></tr><tr><td class="text-start fw-bold">vs. NYK (Last 3 Seasons)</td><td colspan="9" class="text-muted small">No data available</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -183,10 +183,10 @@
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
         <script>
-          const P_GAME_ID = "PHI-PHX-2026-12-30";
+          const P_GAME_ID = "NYK-PHX-2026-12-31";
           const P_TEAM = "PHX";
           const P_NAME = "Khaman Maluach".toLowerCase().replace(/[.,']/g, '');
-          const P_DATE = "2026-12-30";
+          const P_DATE = "2026-12-31";
 
           function renderPlayerLive(game) {
             if (!game || !game.players || !game.players[P_TEAM]) return;

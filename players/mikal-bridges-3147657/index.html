@@ -25,7 +25,7 @@
   "name": "Mikal Bridges",
   "url": "https://nbastartingfive.com/players/mikal-bridges-3147657/",
   "image": "https://a.espncdn.com/i/headshots/nba/players/full/3147657.png",
-  "description": "Mikal Bridges is currently PROJECTED to start for the New York Knicks at the Utah Jazz (9:00 PM ET).",
+  "description": "Mikal Bridges is currently PROJECTED to start for the New York Knicks at the Phoenix Suns (9:00 PM ET).",
   "memberOf": {
     "@type": "SportsTeam",
     "name": "New York Knicks",
@@ -135,7 +135,7 @@
                     <span class="badge bg-warning text-dark">⚠️ PROJECTED STARTER</span>
                 </div>
             </div>
-            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Mikal Bridges</strong> is currently <strong>PROJECTED</strong> to start for the New York Knicks at the Utah Jazz (9:00 PM ET).</div>
+            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Mikal Bridges</strong> is currently <strong>PROJECTED</strong> to start for the New York Knicks at the Phoenix Suns (9:00 PM ET).</div>
         </div>
 
         <div id="player-live-card" class="lineup-card mb-4 d-none">
@@ -153,7 +153,7 @@
                     <thead class="table-light">
                         <tr><th class="text-start">Split</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG%</th><th>3P%</th></tr>
                     </thead>
-                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>32</td><td>30.6</td><td class="fw-bold">11.9</td><td>3.6</td><td>3.0</td><td>1.1</td><td>0.6</td><td>44.2</td><td>32.6</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>82</td><td>32.8</td><td class="fw-bold">14.4</td><td>3.8</td><td>3.7</td><td>1.3</td><td>0.8</td><td>49.0</td><td>37.1</td></tr><tr><td class="text-start fw-bold">Away Splits (Today)</td><td>16</td><td>31.5</td><td class="fw-bold">13.3</td><td>3.9</td><td>3.1</td><td>1.3</td><td>0.6</td><td>44.8</td><td>32.7</td></tr><tr><td class="text-start fw-bold">vs. UTA (Last 3 Seasons)</td><td>5</td><td>32.8</td><td class="fw-bold">15.2</td><td>3.0</td><td>1.8</td><td>0.6</td><td>0.8</td><td>47.4</td><td>25.7</td></tr></tbody>
+                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>32</td><td>30.6</td><td class="fw-bold">11.9</td><td>3.6</td><td>3.0</td><td>1.1</td><td>0.6</td><td>44.2</td><td>32.6</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>82</td><td>32.8</td><td class="fw-bold">14.4</td><td>3.8</td><td>3.7</td><td>1.3</td><td>0.8</td><td>49.0</td><td>37.1</td></tr><tr><td class="text-start fw-bold">Away Splits (Today)</td><td>16</td><td>31.5</td><td class="fw-bold">13.3</td><td>3.9</td><td>3.1</td><td>1.3</td><td>0.6</td><td>44.8</td><td>32.7</td></tr><tr><td class="text-start fw-bold">vs. PHX (Last 3 Seasons)</td><td>4</td><td>37.5</td><td class="fw-bold">16.0</td><td>5.0</td><td>3.5</td><td>0.8</td><td>0.8</td><td>49.5</td><td>46.5</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -183,10 +183,10 @@
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
         <script>
-          const P_GAME_ID = "NYK-UTA-2026-12-30";
+          const P_GAME_ID = "NYK-PHX-2026-12-31";
           const P_TEAM = "NYK";
           const P_NAME = "Mikal Bridges".toLowerCase().replace(/[.,']/g, '');
-          const P_DATE = "2026-12-30";
+          const P_DATE = "2026-12-31";
 
           function renderPlayerLive(game) {
             if (!game || !game.players || !game.players[P_TEAM]) return;

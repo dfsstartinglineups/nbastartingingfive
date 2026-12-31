@@ -25,7 +25,7 @@
   "name": "Jordan Walsh",
   "url": "https://nbastartingfive.com/players/jordan-walsh-4683689/",
   "image": "https://a.espncdn.com/i/headshots/nba/players/full/4683689.png",
-  "description": "Jordan Walsh is not projected to start for the Boston Celtics at the Chicago Bulls (8:00 PM ET), and is expected to come off the bench.",
+  "description": "The Boston Celtics do not have a game scheduled for 2026-12-31. Review Jordan Walsh's season averages and recent form below.",
   "memberOf": {
     "@type": "SportsTeam",
     "name": "Boston Celtics",
@@ -34,7 +34,7 @@
   "additionalProperty": {
     "@type": "PropertyValue",
     "name": "Lineup Status",
-    "value": "Bench / Rotation"
+    "value": "Off-Slate"
   }
 }
 </script>
@@ -132,10 +132,10 @@
                 <div>
                     <h1 class="h3 fw-bold mb-1">Jordan Walsh</h1>
                     <div class="text-muted mb-2">G • #27 • <a href="/teams/boston-celtics/lineup/" class="text-decoration-none fw-bold">Boston Celtics</a></div>
-                    <span class="badge bg-secondary">ROTATION / BENCH</span>
+                    <span class="badge bg-secondary">OFF-SLATE</span>
                 </div>
             </div>
-            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Jordan Walsh</strong> is not projected to start for the Boston Celtics at the Chicago Bulls (8:00 PM ET), and is expected to come off the bench.</div>
+            <div class="alert alert-light border mb-0" style="font-size:0.9rem;">The Boston Celtics do not have a game scheduled for 2026-12-31. Review Jordan Walsh's season averages and recent form below.</div>
         </div>
 
         <div id="player-live-card" class="lineup-card mb-4 d-none">
@@ -153,7 +153,7 @@
                     <thead class="table-light">
                         <tr><th class="text-start">Split</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG%</th><th>3P%</th></tr>
                     </thead>
-                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>30</td><td>15.7</td><td class="fw-bold">5.8</td><td>3.2</td><td>0.5</td><td>0.6</td><td>0.2</td><td>48.9</td><td>36.6</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>68</td><td>17.8</td><td class="fw-bold">5.4</td><td>4.0</td><td>0.8</td><td>0.7</td><td>0.5</td><td>50.9</td><td>38.4</td></tr><tr><td class="text-start fw-bold">Away Splits (Today)</td><td>15</td><td>13.2</td><td class="fw-bold">4.6</td><td>2.7</td><td>0.5</td><td>0.7</td><td>0.2</td><td>50.9</td><td>31.0</td></tr><tr><td class="text-start fw-bold">vs. CHI (Last 3 Seasons)</td><td>8</td><td>12.4</td><td class="fw-bold">4.6</td><td>2.4</td><td>0.5</td><td>0.8</td><td>0.3</td><td>43.3</td><td>12.5</td></tr></tbody>
+                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>30</td><td>15.7</td><td class="fw-bold">5.8</td><td>3.2</td><td>0.5</td><td>0.6</td><td>0.2</td><td>48.9</td><td>36.6</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>68</td><td>17.8</td><td class="fw-bold">5.4</td><td>4.0</td><td>0.8</td><td>0.7</td><td>0.5</td><td>50.9</td><td>38.4</td></tr><tr><td class="text-start fw-bold">Home Splits</td><td>15</td><td>18.1</td><td class="fw-bold">7.1</td><td>3.7</td><td>0.6</td><td>0.5</td><td>0.1</td><td>47.5</td><td>39.6</td></tr><tr><td class="text-start fw-bold">Away Splits</td><td>15</td><td>13.2</td><td class="fw-bold">4.6</td><td>2.7</td><td>0.5</td><td>0.7</td><td>0.2</td><td>50.9</td><td>31.0</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -183,10 +183,10 @@
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
         <script>
-          const P_GAME_ID = "BOS-CHI-2026-12-30";
+          const P_GAME_ID = "";
           const P_TEAM = "BOS";
           const P_NAME = "Jordan Walsh".toLowerCase().replace(/[.,']/g, '');
-          const P_DATE = "2026-12-30";
+          const P_DATE = "2026-12-31";
 
           function renderPlayerLive(game) {
             if (!game || !game.players || !game.players[P_TEAM]) return;

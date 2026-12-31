@@ -25,7 +25,7 @@
   "name": "Jonathan Isaac",
   "url": "https://nbastartingfive.com/players/jonathan-isaac-4065654/",
   "image": "https://a.espncdn.com/i/headshots/nba/players/full/4065654.png",
-  "description": "The Orlando Magic do not have a game scheduled for 2026-12-30. Review Jonathan Isaac's season averages and recent form below.",
+  "description": "Jonathan Isaac is not projected to start for the Orlando Magic at the Indiana Pacers (3:00 PM ET), and is expected to come off the bench.",
   "memberOf": {
     "@type": "SportsTeam",
     "name": "Orlando Magic",
@@ -34,7 +34,7 @@
   "additionalProperty": {
     "@type": "PropertyValue",
     "name": "Lineup Status",
-    "value": "Off-Slate"
+    "value": "Bench / Rotation"
   }
 }
 </script>
@@ -132,10 +132,10 @@
                 <div>
                     <h1 class="h3 fw-bold mb-1">Jonathan Isaac</h1>
                     <div class="text-muted mb-2">F • #1 • <a href="/teams/orlando-magic/lineup/" class="text-decoration-none fw-bold">Orlando Magic</a></div>
-                    <span class="badge bg-secondary">OFF-SLATE</span>
+                    <span class="badge bg-secondary">ROTATION / BENCH</span>
                 </div>
             </div>
-            <div class="alert alert-light border mb-0" style="font-size:0.9rem;">The Orlando Magic do not have a game scheduled for 2026-12-30. Review Jonathan Isaac's season averages and recent form below.</div>
+            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Jonathan Isaac</strong> is not projected to start for the Orlando Magic at the Indiana Pacers (3:00 PM ET), and is expected to come off the bench.</div>
         </div>
 
         <div id="player-live-card" class="lineup-card mb-4 d-none">
@@ -153,7 +153,7 @@
                     <thead class="table-light">
                         <tr><th class="text-start">Split</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG%</th><th>3P%</th></tr>
                     </thead>
-                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>52</td><td>10.0</td><td class="fw-bold">2.6</td><td>2.5</td><td>0.4</td><td>0.4</td><td>0.6</td><td>42.2</td><td>18.4</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>71</td><td>15.4</td><td class="fw-bold">5.4</td><td>4.4</td><td>0.6</td><td>0.9</td><td>1.1</td><td>41.4</td><td>25.8</td></tr><tr><td class="text-start fw-bold">Home Splits</td><td>27</td><td>8.8</td><td class="fw-bold">2.2</td><td>2.1</td><td>0.4</td><td>0.4</td><td>0.4</td><td>46.5</td><td>18.8</td></tr><tr><td class="text-start fw-bold">Away Splits</td><td>23</td><td>11.8</td><td class="fw-bold">3.0</td><td>3.1</td><td>0.4</td><td>0.4</td><td>0.8</td><td>40.0</td><td>15.8</td></tr></tbody>
+                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>52</td><td>10.0</td><td class="fw-bold">2.6</td><td>2.5</td><td>0.4</td><td>0.4</td><td>0.6</td><td>42.2</td><td>18.4</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>71</td><td>15.4</td><td class="fw-bold">5.4</td><td>4.4</td><td>0.6</td><td>0.9</td><td>1.1</td><td>41.4</td><td>25.8</td></tr><tr><td class="text-start fw-bold">Away Splits (Today)</td><td>23</td><td>11.8</td><td class="fw-bold">3.0</td><td>3.1</td><td>0.4</td><td>0.4</td><td>0.8</td><td>40.0</td><td>15.8</td></tr><tr><td class="text-start fw-bold">vs. IND (Last 3 Seasons)</td><td>5</td><td>16.2</td><td class="fw-bold">7.4</td><td>4.2</td><td>2.2</td><td>0.2</td><td>1.4</td><td>77.5</td><td>30.0</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -183,10 +183,10 @@
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
         <script>
-          const P_GAME_ID = "";
+          const P_GAME_ID = "ORL-IND-2026-12-31";
           const P_TEAM = "ORL";
           const P_NAME = "Jonathan Isaac".toLowerCase().replace(/[.,']/g, '');
-          const P_DATE = "2026-12-30";
+          const P_DATE = "2026-12-31";
 
           function renderPlayerLive(game) {
             if (!game || !game.players || !game.players[P_TEAM]) return;

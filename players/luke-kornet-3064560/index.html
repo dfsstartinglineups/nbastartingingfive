@@ -25,7 +25,7 @@
   "name": "Luke Kornet",
   "url": "https://nbastartingfive.com/players/luke-kornet-3064560/",
   "image": "https://a.espncdn.com/i/headshots/nba/players/full/3064560.png",
-  "description": "The San Antonio Spurs do not have a game scheduled for 2026-12-30. Review Luke Kornet's season averages and recent form below.",
+  "description": "Luke Kornet is not projected to start for the San Antonio Spurs at the Charlotte Hornets (1:00 PM ET), and is expected to come off the bench.",
   "memberOf": {
     "@type": "SportsTeam",
     "name": "San Antonio Spurs",
@@ -34,7 +34,7 @@
   "additionalProperty": {
     "@type": "PropertyValue",
     "name": "Lineup Status",
-    "value": "Off-Slate"
+    "value": "Bench / Rotation"
   }
 }
 </script>
@@ -132,10 +132,10 @@
                 <div>
                     <h1 class="h3 fw-bold mb-1">Luke Kornet</h1>
                     <div class="text-muted mb-2">C • #7 • <a href="/teams/san-antonio-spurs/lineup/" class="text-decoration-none fw-bold">San Antonio Spurs</a></div>
-                    <span class="badge bg-secondary">OFF-SLATE</span>
+                    <span class="badge bg-secondary">ROTATION / BENCH</span>
                 </div>
             </div>
-            <div class="alert alert-light border mb-0" style="font-size:0.9rem;">The San Antonio Spurs do not have a game scheduled for 2026-12-30. Review Luke Kornet's season averages and recent form below.</div>
+            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Luke Kornet</strong> is not projected to start for the San Antonio Spurs at the Charlotte Hornets (1:00 PM ET), and is expected to come off the bench.</div>
         </div>
 
         <div id="player-live-card" class="lineup-card mb-4 d-none">
@@ -153,7 +153,7 @@
                     <thead class="table-light">
                         <tr><th class="text-start">Split</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG%</th><th>3P%</th></tr>
                     </thead>
-                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>32</td><td>14.9</td><td class="fw-bold">3.7</td><td>3.7</td><td>1.1</td><td>0.2</td><td>0.5</td><td>56.0</td><td>0.0</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>68</td><td>21.0</td><td class="fw-bold">6.5</td><td>6.1</td><td>1.9</td><td>0.5</td><td>1.0</td><td>64.3</td><td>0.0</td></tr><tr><td class="text-start fw-bold">Home Splits</td><td>17</td><td>14.7</td><td class="fw-bold">3.2</td><td>3.2</td><td>1.2</td><td>0.2</td><td>0.6</td><td>65.5</td><td>0.0</td></tr><tr><td class="text-start fw-bold">Away Splits</td><td>15</td><td>15.2</td><td class="fw-bold">4.2</td><td>4.3</td><td>1.0</td><td>0.1</td><td>0.3</td><td>50.0</td><td>0.0</td></tr></tbody>
+                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>32</td><td>14.9</td><td class="fw-bold">3.7</td><td>3.7</td><td>1.1</td><td>0.2</td><td>0.5</td><td>56.0</td><td>0.0</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>68</td><td>21.0</td><td class="fw-bold">6.5</td><td>6.1</td><td>1.9</td><td>0.5</td><td>1.0</td><td>64.3</td><td>0.0</td></tr><tr><td class="text-start fw-bold">Away Splits (Today)</td><td>15</td><td>15.2</td><td class="fw-bold">4.2</td><td>4.3</td><td>1.0</td><td>0.1</td><td>0.3</td><td>50.0</td><td>0.0</td></tr><tr><td class="text-start fw-bold">vs. CHA (Last 3 Seasons)</td><td>6</td><td>23.4</td><td class="fw-bold">8.9</td><td>5.5</td><td>1.7</td><td>0.7</td><td>1.5</td><td>81.8</td><td>0.0</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -183,10 +183,10 @@
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
         <script>
-          const P_GAME_ID = "";
+          const P_GAME_ID = "SAS-CHA-2026-12-31";
           const P_TEAM = "SAS";
           const P_NAME = "Luke Kornet".toLowerCase().replace(/[.,']/g, '');
-          const P_DATE = "2026-12-30";
+          const P_DATE = "2026-12-31";
 
           function renderPlayerLive(game) {
             if (!game || !game.players || !game.players[P_TEAM]) return;

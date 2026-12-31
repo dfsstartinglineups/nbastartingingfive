@@ -25,7 +25,7 @@
   "name": "Gabe Vincent",
   "url": "https://nbastartingfive.com/players/gabe-vincent-3137259/",
   "image": "https://a.espncdn.com/i/headshots/nba/players/full/3137259.png",
-  "description": "The Sacramento Kings do not have a game scheduled for 2026-12-30. Review Gabe Vincent's season averages and recent form below.",
+  "description": "Gabe Vincent is not projected to start for the Sacramento Kings against the Brooklyn Nets (6:00 PM ET), and is expected to come off the bench.",
   "memberOf": {
     "@type": "SportsTeam",
     "name": "Sacramento Kings",
@@ -34,7 +34,7 @@
   "additionalProperty": {
     "@type": "PropertyValue",
     "name": "Lineup Status",
-    "value": "Off-Slate"
+    "value": "Bench / Rotation"
   }
 }
 </script>
@@ -132,10 +132,10 @@
                 <div>
                     <h1 class="h3 fw-bold mb-1">Gabe Vincent</h1>
                     <div class="text-muted mb-2">G • #10 • <a href="/teams/sacramento-kings/lineup/" class="text-decoration-none fw-bold">Sacramento Kings</a></div>
-                    <span class="badge bg-secondary">OFF-SLATE</span>
+                    <span class="badge bg-secondary">ROTATION / BENCH</span>
                 </div>
             </div>
-            <div class="alert alert-light border mb-0" style="font-size:0.9rem;">The Sacramento Kings do not have a game scheduled for 2026-12-30. Review Gabe Vincent's season averages and recent form below.</div>
+            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Gabe Vincent</strong> is not projected to start for the Sacramento Kings against the Brooklyn Nets (6:00 PM ET), and is expected to come off the bench.</div>
         </div>
 
         <div id="player-live-card" class="lineup-card mb-4 d-none">
@@ -153,7 +153,7 @@
                     <thead class="table-light">
                         <tr><th class="text-start">Split</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG%</th><th>3P%</th></tr>
                     </thead>
-                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>14</td><td>12.1</td><td class="fw-bold">3.9</td><td>0.7</td><td>1.4</td><td>0.6</td><td>0.1</td><td>28.8</td><td>27.5</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>53</td><td>16.6</td><td class="fw-bold">4.4</td><td>1.0</td><td>1.4</td><td>0.5</td><td>0.1</td><td>35.2</td><td>34.1</td></tr><tr><td class="text-start fw-bold">Home Splits</td><td>8</td><td>10.8</td><td class="fw-bold">2.3</td><td>1.0</td><td>1.0</td><td>0.5</td><td>0.1</td><td>20.7</td><td>26.3</td></tr><tr><td class="text-start fw-bold">Away Splits</td><td>6</td><td>13.8</td><td class="fw-bold">6.0</td><td>0.3</td><td>2.0</td><td>0.7</td><td>0.0</td><td>35.1</td><td>28.6</td></tr></tbody>
+                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>14</td><td>12.1</td><td class="fw-bold">3.9</td><td>0.7</td><td>1.4</td><td>0.6</td><td>0.1</td><td>28.8</td><td>27.5</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>53</td><td>16.6</td><td class="fw-bold">4.4</td><td>1.0</td><td>1.4</td><td>0.5</td><td>0.1</td><td>35.2</td><td>34.1</td></tr><tr><td class="text-start fw-bold">Home Splits (Today)</td><td>8</td><td>10.8</td><td class="fw-bold">2.3</td><td>1.0</td><td>1.0</td><td>0.5</td><td>0.1</td><td>20.7</td><td>26.3</td></tr><tr><td class="text-start fw-bold">vs. BKN (Last 3 Seasons)</td><td>6</td><td>19.8</td><td class="fw-bold">7.7</td><td>1.0</td><td>2.7</td><td>1.2</td><td>0.5</td><td>42.2</td><td>40.9</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -183,10 +183,10 @@
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
         <script>
-          const P_GAME_ID = "";
+          const P_GAME_ID = "BKN-SAC-2026-12-31";
           const P_TEAM = "SAC";
           const P_NAME = "Gabe Vincent".toLowerCase().replace(/[.,']/g, '');
-          const P_DATE = "2026-12-30";
+          const P_DATE = "2026-12-31";
 
           function renderPlayerLive(game) {
             if (!game || !game.players || !game.players[P_TEAM]) return;

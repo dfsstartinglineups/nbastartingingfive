@@ -25,7 +25,7 @@
   "name": "Landry Shamet",
   "url": "https://nbastartingfive.com/players/landry-shamet-3914044/",
   "image": "https://a.espncdn.com/i/headshots/nba/players/full/3914044.png",
-  "description": "Landry Shamet is not projected to start for the New York Knicks at the Utah Jazz (9:00 PM ET), and is expected to come off the bench.",
+  "description": "Landry Shamet is not projected to start for the New York Knicks at the Phoenix Suns (9:00 PM ET), and is expected to come off the bench.",
   "memberOf": {
     "@type": "SportsTeam",
     "name": "New York Knicks",
@@ -135,7 +135,7 @@
                     <span class="badge bg-secondary">ROTATION / BENCH</span>
                 </div>
             </div>
-            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Landry Shamet</strong> is not projected to start for the New York Knicks at the Utah Jazz (9:00 PM ET), and is expected to come off the bench.</div>
+            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Landry Shamet</strong> is not projected to start for the New York Knicks at the Phoenix Suns (9:00 PM ET), and is expected to come off the bench.</div>
         </div>
 
         <div id="player-live-card" class="lineup-card mb-4 d-none">
@@ -153,7 +153,7 @@
                     <thead class="table-light">
                         <tr><th class="text-start">Split</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG%</th><th>3P%</th></tr>
                     </thead>
-                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>28</td><td>28.2</td><td class="fw-bold">11.4</td><td>2.4</td><td>1.9</td><td>0.6</td><td>0.1</td><td>47.3</td><td>44.7</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>51</td><td>23.0</td><td class="fw-bold">9.3</td><td>1.8</td><td>1.4</td><td>0.6</td><td>0.2</td><td>43.7</td><td>39.2</td></tr><tr><td class="text-start fw-bold">Away Splits (Today)</td><td>14</td><td>27.4</td><td class="fw-bold">10.9</td><td>2.6</td><td>1.6</td><td>0.9</td><td>0.3</td><td>46.4</td><td>42.9</td></tr><tr><td class="text-start fw-bold">vs. UTA (Last 3 Seasons)</td><td>2</td><td>21.0</td><td class="fw-bold">4.5</td><td>2.0</td><td>2.0</td><td>1.0</td><td>0.0</td><td>80.0</td><td>25.0</td></tr></tbody>
+                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>28</td><td>28.2</td><td class="fw-bold">11.4</td><td>2.4</td><td>1.9</td><td>0.6</td><td>0.1</td><td>47.3</td><td>44.7</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>51</td><td>23.0</td><td class="fw-bold">9.3</td><td>1.8</td><td>1.4</td><td>0.6</td><td>0.2</td><td>43.7</td><td>39.2</td></tr><tr><td class="text-start fw-bold">Away Splits (Today)</td><td>14</td><td>27.4</td><td class="fw-bold">10.9</td><td>2.6</td><td>1.6</td><td>0.9</td><td>0.3</td><td>46.4</td><td>42.9</td></tr><tr><td class="text-start fw-bold">vs. PHX (Last 3 Seasons)</td><td>2</td><td>14.0</td><td class="fw-bold">5.0</td><td>1.0</td><td>0.0</td><td>0.0</td><td>0.5</td><td>50.0</td><td>25.0</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -183,10 +183,10 @@
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
         <script>
-          const P_GAME_ID = "NYK-UTA-2026-12-30";
+          const P_GAME_ID = "NYK-PHX-2026-12-31";
           const P_TEAM = "NYK";
           const P_NAME = "Landry Shamet".toLowerCase().replace(/[.,']/g, '');
-          const P_DATE = "2026-12-30";
+          const P_DATE = "2026-12-31";
 
           function renderPlayerLive(game) {
             if (!game || !game.players || !game.players[P_TEAM]) return;

@@ -25,7 +25,7 @@
   "name": "Mark Williams",
   "url": "https://nbastartingfive.com/players/mark-williams-4701232/",
   "image": "https://a.espncdn.com/i/headshots/nba/players/full/4701232.png",
-  "description": "Mark Williams is not projected to start for the Phoenix Suns against the Philadelphia 76ers (9:00 PM ET), and is expected to come off the bench.",
+  "description": "Mark Williams is not projected to start for the Phoenix Suns against the New York Knicks (9:00 PM ET), and is expected to come off the bench.",
   "memberOf": {
     "@type": "SportsTeam",
     "name": "Phoenix Suns",
@@ -135,7 +135,7 @@
                     <span class="badge bg-secondary">ROTATION / BENCH</span>
                 </div>
             </div>
-            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Mark Williams</strong> is not projected to start for the Phoenix Suns against the Philadelphia 76ers (9:00 PM ET), and is expected to come off the bench.</div>
+            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Mark Williams</strong> is not projected to start for the Phoenix Suns against the New York Knicks (9:00 PM ET), and is expected to come off the bench.</div>
         </div>
 
         <div id="player-live-card" class="lineup-card mb-4 d-none">
@@ -153,7 +153,7 @@
                     <thead class="table-light">
                         <tr><th class="text-start">Split</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG%</th><th>3P%</th></tr>
                     </thead>
-                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>60</td><td>23.6</td><td class="fw-bold">11.7</td><td>8.0</td><td>1.0</td><td>0.9</td><td>0.9</td><td>64.4</td><td>100.0</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>44</td><td>26.6</td><td class="fw-bold">15.3</td><td>10.2</td><td>2.5</td><td>0.7</td><td>1.2</td><td>60.4</td><td>0.0</td></tr><tr><td class="text-start fw-bold">Home Splits (Today)</td><td>30</td><td>23.8</td><td class="fw-bold">10.9</td><td>7.5</td><td>0.9</td><td>0.7</td><td>1.0</td><td>66.5</td><td>0.0</td></tr><tr><td class="text-start fw-bold">vs. PHI (Last 3 Seasons)</td><td>6</td><td>20.7</td><td class="fw-bold">6.8</td><td>7.7</td><td>1.2</td><td>0.7</td><td>0.7</td><td>54.8</td><td>0.0</td></tr></tbody>
+                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td>60</td><td>23.6</td><td class="fw-bold">11.7</td><td>8.0</td><td>1.0</td><td>0.9</td><td>0.9</td><td>64.4</td><td>100.0</td></tr><tr><td class="text-start fw-bold">Last Season</td><td>44</td><td>26.6</td><td class="fw-bold">15.3</td><td>10.2</td><td>2.5</td><td>0.7</td><td>1.2</td><td>60.4</td><td>0.0</td></tr><tr><td class="text-start fw-bold">Home Splits (Today)</td><td>30</td><td>23.8</td><td class="fw-bold">10.9</td><td>7.5</td><td>0.9</td><td>0.7</td><td>1.0</td><td>66.5</td><td>0.0</td></tr><tr><td class="text-start fw-bold">vs. NYK (Last 3 Seasons)</td><td>6</td><td>23.7</td><td class="fw-bold">12.2</td><td>7.8</td><td>1.2</td><td>0.2</td><td>1.5</td><td>65.9</td><td>0.0</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -183,10 +183,10 @@
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
         <script>
-          const P_GAME_ID = "PHI-PHX-2026-12-30";
+          const P_GAME_ID = "NYK-PHX-2026-12-31";
           const P_TEAM = "PHX";
           const P_NAME = "Mark Williams".toLowerCase().replace(/[.,']/g, '');
-          const P_DATE = "2026-12-30";
+          const P_DATE = "2026-12-31";
 
           function renderPlayerLive(game) {
             if (!game || !game.players || !game.players[P_TEAM]) return;
