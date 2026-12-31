@@ -162,10 +162,9 @@
               const playRows = plays.map((p, idx) => {
                 const bg = idx % 2 === 0 ? 'bg-light' : 'bg-white';
                 const weight = (p.text && p.text.includes(' makes ')) ? 'fw-bold' : '';
-                const qLabel = p.period ? (Number(p.period) > 4 ? `OT${Number(p.period) - 4}` : `${p.period}Q`) : '';
                 return `
                   <div class="d-flex align-items-start px-3 py-1 border-bottom ${bg}" style="font-size: 0.78rem;">
-                    <span class="fw-bold text-secondary me-2 text-end flex-shrink-0" style="width: 62px;">${qLabel} ${p.time || ''}</span>
+                    <span class="fw-bold text-secondary me-2 text-end flex-shrink-0 text-nowrap" style="width: 62px;">${p.time || ''}</span>
                     <span class="text-dark text-start ${weight}" style="line-height: 1.3;">${p.text || ''}</span>
                   </div>`;
               }).join('');
