@@ -25,7 +25,7 @@
   "name": "Tarik Biberovic",
   "url": "https://nbastartingfive.com/players/tarik-biberovic-5148538/",
   "image": "https://a.espncdn.com/i/headshots/nba/players/full/5148538.png",
-  "description": "Tarik Biberovic is not projected to start for the Dallas Mavericks at the Houston Rockets (8:30 PM ET), and is expected to come off the bench.",
+  "description": "Tarik Biberovic is not projected to start for the Dallas Mavericks at the Atlanta Hawks (7:30 PM ET), and is expected to come off the bench.",
   "memberOf": {
     "@type": "SportsTeam",
     "name": "Dallas Mavericks",
@@ -135,7 +135,7 @@
                     <span class="badge bg-secondary">ROTATION / BENCH</span>
                 </div>
             </div>
-            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Tarik Biberovic</strong> is not projected to start for the Dallas Mavericks at the Houston Rockets (8:30 PM ET), and is expected to come off the bench.</div>
+            <div class="alert alert-light border mb-0" style="font-size:0.9rem;"><strong>Tarik Biberovic</strong> is not projected to start for the Dallas Mavericks at the Atlanta Hawks (7:30 PM ET), and is expected to come off the bench.</div>
         </div>
 
         <div id="player-live-card" class="lineup-card mb-4 d-none">
@@ -153,7 +153,7 @@
                     <thead class="table-light">
                         <tr><th class="text-start">Split</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG%</th><th>3P%</th></tr>
                     </thead>
-                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td colspan="9" class="text-muted small">No data available</td></tr><tr><td class="text-start fw-bold">Last Season</td><td colspan="9" class="text-muted small">No data available</td></tr><tr><td class="text-start fw-bold">Away Splits (Today)</td><td colspan="9" class="text-muted small">No data available</td></tr><tr><td class="text-start fw-bold">vs. HOU (Last 3 Seasons)</td><td colspan="9" class="text-muted small">No data available</td></tr></tbody>
+                    <tbody><tr><td class="text-start fw-bold">Current Season</td><td colspan="9" class="text-muted small">No data available</td></tr><tr><td class="text-start fw-bold">Last Season</td><td colspan="9" class="text-muted small">No data available</td></tr><tr><td class="text-start fw-bold">Away Splits (Today)</td><td colspan="9" class="text-muted small">No data available</td></tr><tr><td class="text-start fw-bold">vs. ATL (Last 3 Seasons)</td><td colspan="9" class="text-muted small">No data available</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -183,10 +183,10 @@
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
         <script>
-          const P_GAME_ID = "DAL-HOU-2027-01-01";
+          const P_GAME_ID = "DAL-ATL-2027-01-02";
           const P_TEAM = "DAL";
           const P_NAME = "Tarik Biberovic".toLowerCase().replace(/[.,']/g, '');
-          const P_DATE = "2027-01-01";
+          const P_DATE = "2027-01-02";
 
           function renderPlayerLive(game) {
             if (!game || !game.players || !game.players[P_TEAM]) return;
